@@ -1,117 +1,98 @@
-(function () {
-  "use strict";
-
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* Nav state */
-  var nav = document.getElementById("nav");
-  function onNavScroll() {
-    if (window.scrollY > 40) nav.classList.add("scrolled");
-    else nav.classList.remove("scrolled");
+(() => {
+  const q = new URLSearchParams(location.search);
+  const FLAT = q.has('flat');
+  if (FLAT) {
+    document.body.classList.add('flat');
+    document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
   }
-  window.addEventListener("scroll", onNavScroll, { passive: true });
-  onNavScroll();
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Reveal on scroll */
-  var revealEls = document.querySelectorAll(".reveal");
-  revealEls.forEach(function (el) {
-    el.style.setProperty("--rd", (el.getAttribute("data-d") || "0") + "s");
-  });
+  // hero word cascade
+  const h = document.getElementById('heroHeadline');
+  if (h && !FLAT && !RM) {
+    const nodes = [...h.childNodes];
+    h.textContent = '';
+    let i = 0;
+    const wrap = (text, grad) => {
+      text.split(/(\s+)/).forEach(tok => {
+        if (!tok.trim()) { h.appendChild(document.createTextNode(tok)); return; }
+        const w = document.createElement('span');
+        w.className = 'w';
+        const inner = document.createElement('i');
+        if (grad) inner.className = 'grad-aurora';
+        inner.style.animationDelay = (0.12 + i * 0.07) + 's';
+        inner.textContent = tok;
+        w.appendChild(inner);
+        h.appendChild(w);
+        i++;
+      });
+    };
+    nodes.forEach(n => {
+      if (n.nodeType === 3) wrap(n.textContent, false);
+      else wrap(n.textContent, true);
+    });
+  }
 
-  var revealIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        revealIO.unobserve(entry.target);
+  // nav appears after slight scroll or immediately at top after load
+  const nav = document.getElementById('nav');
+  const navCheck = () => nav.classList.toggle('show', scrollY > 40 || FLAT);
+  addEventListener('scroll', navCheck, { passive: true });
+  setTimeout(() => { if (scrollY <= 40) nav.classList.add('show'); }, 900);
+  navCheck();
+
+  // reveals
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        const d = parseFloat(e.target.dataset.d || 0);
+        setTimeout(() => e.target.classList.add('in'), FLAT ? 0 : d * 1000);
+        io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-  revealEls.forEach(function (el) { revealIO.observe(el); });
+  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  /* Piece captions + parallax */
-  var pieces = Array.prototype.slice.call(document.querySelectorAll("[data-plx]"));
-  var pieceIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        pieceIO.unobserve(entry.target);
-      }
+  // frame zoom-in on approach
+  const zio = new IntersectionObserver(es => {
+    es.forEach(e => {
+      e.target.classList.toggle('zoomed', e.isIntersecting || FLAT);
     });
   }, { threshold: 0.25 });
-  pieces.forEach(function (p) { pieceIO.observe(p.closest(".piece") || p); });
+  document.querySelectorAll('.frame.zoom').forEach(el => zio.observe(el));
 
-  var drift = document.querySelector("[data-drift]");
-  var heroCore = document.getElementById("heroCore");
-  var hero = document.getElementById("hero");
-
-  if (!reduceMotion) {
-    var ticking = false;
-    var vh = window.innerHeight;
-    window.addEventListener("resize", function () { vh = window.innerHeight; }, { passive: true });
-
-    function frame() {
+  // rAF parallax + drift
+  const plx = [...document.querySelectorAll('[data-plx] .frame img')];
+  const drifts = [...document.querySelectorAll('[data-drift]')];
+  const blobs = [...document.querySelectorAll('.blob')];
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
       ticking = false;
-      var sy = window.scrollY;
+      if (FLAT || RM) return;
+      const vh = innerHeight;
+      plx.forEach(img => {
+        const r = img.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5ish
+        img.style.transform = `scale(1.12) translateY(${p * -6}%)`;
+      });
+      drifts.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - vh / 2) / vh;
+        el.style.transform = `translateX(${p * -8}vw)`;
+      });
+      const y = scrollY;
+      if (blobs[0]) blobs[0].style.translate = `0 ${y * 0.06}px`;
+      if (blobs[1]) blobs[1].style.translate = `0 ${y * -0.04}px`;
+      if (blobs[2]) blobs[2].style.translate = `0 ${y * 0.03}px`;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-      /* Hero: content drifts up slower than scroll and fades */
-      if (sy < vh * 1.2) {
-        var p = Math.min(sy / vh, 1);
-        heroCore.style.transform = "translate3d(0," + (sy * 0.32) + "px,0)";
-        heroCore.style.opacity = String(1 - p * 0.9);
-      }
-
-      /* Image parallax: inner img shifts against scroll direction */
-      for (var i = 0; i < pieces.length; i++) {
-        var host = pieces[i].closest(".piece") || pieces[i];
-        var r = host.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > vh + 80) continue;
-        var img = pieces[i].querySelector(".frame img");
-        if (!img) continue;
-        /* progress: -1 (below) .. 1 (above) */
-        var prog = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-        var shift = prog * r.height * 0.065;
-        img.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)";
-      }
-
-      /* Giant interlude type drifts horizontally */
-      if (drift) {
-        var gr = drift.parentElement.getBoundingClientRect();
-        if (gr.bottom > 0 && gr.top < vh) {
-          var gp = (gr.top + gr.height / 2 - vh / 2) / vh;
-          drift.style.transform = "translate3d(" + (gp * 9).toFixed(2) + "vw,0,0)";
-        }
-      }
-    }
-
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(frame); }
-    }, { passive: true });
-    frame();
-
-    /* debug capture hook: ?y=NNN scrolls instantly, ?probe=1 writes height into title */
-    var q = new URLSearchParams(location.search);
-    if (q.has("probe")) document.title = "H" + String(document.documentElement.scrollHeight);
-    if (q.has("flat")) {
-      var st = document.createElement("style");
-      st.textContent = ".hero{min-height:844px}.piece.bleed{height:844px}.piece.pair figure{height:620px}.interlude .giant{font-size:180px}";
-      document.head.appendChild(st);
-    }
-    if (q.has("allin")) {
-      document.querySelectorAll(".reveal, .piece").forEach(function (el) { el.classList.add("in"); });
-      document.querySelectorAll("img[loading=lazy]").forEach(function (im) { im.loading = "eager"; });
-    }
-    if (q.has("dbg")) {
-      setTimeout(function () {
-        var inCount = document.querySelectorAll(".reveal.in").length;
-        var img = document.querySelector(".piece .frame img");
-        document.title = ["Y" + window.scrollY, "IN" + inCount, "IMG" + (img ? img.naturalWidth : "none")].join(" ");
-      }, 500);
-    }
-    if (q.has("y")) {
-      var yy = parseInt(q.get("y"), 10) || 0;
-      document.documentElement.style.scrollBehavior = "auto";
-      setTimeout(function () { window.scrollTo(0, yy); frame(); }, 60);
-      setTimeout(function () { window.scrollTo(0, yy); frame(); }, 300);
-    }
-  }
+  // debug: jump to a scroll position, mark all in
+  if (q.has('y')) setTimeout(() => scrollTo(0, parseInt(q.get('y'), 10) || 0), 60);
+  if (q.has('allin')) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 })();
