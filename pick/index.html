@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>AION — Pick your frames</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Cpath d='M32 14 L50 50 H43 L32 27 L21 50 H14 Z' fill='%23e3b96a'/%3E%3C/svg%3E" />
+<style>
+:root{--bg:#08090b;--gold:#e3b96a;--gold2:#c9a35b;--line:rgba(255,255,255,.08);--ink:#f7f8f8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:110px 110px;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;
+  background:rgba(8,9,11,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-size:15px;font-weight:800;letter-spacing:.4em;color:var(--gold)}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,248,248,.45);
+  border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.hero{padding:9vh 6vw 5vh;max-width:900px}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{margin-top:18px;font-size:15px;line-height:1.7;color:rgba(247,248,248,.6);max-width:520px}
+.sub b{color:var(--gold);font-weight:700}
+.section-label{
+  padding:5vh 6vw 2.5vh;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  padding:0 6vw 4vh;
+}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{
+  position:relative;display:block;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);background:#0d0f13;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s;
+}
+.tile:hover{transform:translateY(-3px);border-color:rgba(227,185,106,.45)}
+.tile img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.num{
+  position:absolute;top:10px;left:10px;
+  min-width:44px;height:44px;padding:0 10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;letter-spacing:-.02em;color:#0a0a0a;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:12px;
+  box-shadow:0 6px 24px rgba(227,185,106,.35);
+}
+.zoom{
+  position:absolute;bottom:10px;right:10px;
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(247,248,248,.75);background:rgba(8,9,11,.6);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:99px;padding:5px 11px;
+}
+footer{
+  margin-top:5vh;padding:6vh 6vw 8vh;border-top:1px solid var(--line);
+  text-align:center;font-size:13px;line-height:1.8;color:rgba(247,248,248,.5);
+}
+footer b{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">AION</span>
+  <span class="tag">Private selection</span>
+</header>
+
+<div class="hero">
+  <h1>Pick your <em>frames.</em></h1>
+  <p class="sub">Every candidate visual, numbered. Reply with the <b>numbers</b> you want on the site. Tap any tile to view it full size.</p>
+</div>
+
+<p class="section-label">Ancestral Cosmetics · 1–9</p>
+<div class="grid" id="grid-anc"></div>
+
+<p class="section-label">Concept waves 1 &amp; 2 · 10–17</p>
+<div class="grid" id="grid-w12"></div>
+
+<p class="section-label">Wave 3 · 18–37</p>
+<div class="grid" id="grid-w3"></div>
+
+<p class="section-label">Wave 4 · 38–66</p>
+<div class="grid" id="grid-w4"></div>
+<div class="grid" id="grid-w4b" style="margin-top:14px"></div>
+
+<footer>
+  Send the numbers in chat and they go on the site.<br />
+  <b>AION Creative</b>
+</footer>
+
+<script>
+const ANC = [
+  ['anc-01.jpg','Tallow soap bar, black'],
+  ['anc-02.jpg','Tallow soap bar, white'],
+  ['anc-03.jpg','Soap and box, white'],
+  ['anc-04.jpg','Tallow deodorant, white'],
+  ['anc-05.jpg','Deodorant floating, black'],
+  ['anc-06.jpg','Soap and box floating, black'],
+  ['anc-07.jpg','Tallow body cream, slate'],
+  ['anc-08.jpg','Deodorant standing, black'],
+  ['anc-09.jpg','Tallow & honey balm, black'],
+];
+const W12 = [
+  ['w12-10.jpg','Posy deodorant'],
+  ['w12-11.jpg','Husk & Honey granola'],
+  ['w12-12.jpg','Kokoso Baby'],
+  ['w12-13.jpg','Heist Chocolate'],
+  ['w12-14.jpg','Oaks Artisan bakes'],
+  ['w12-15.jpg','Highland Soap Co, honey pour'],
+  ['w12-16.jpg','Highland Soap Co, window'],
+  ['w12-17.jpg','Highland Soap Co, hand wash'],
+];
+function build(list, start, mount){
+  const g = document.getElementById(mount);
+  list.forEach(([f, alt], i) => {
+    const n = start + i;
+    const a = document.createElement('a');
+    a.className = 'tile';
+    a.href = 'full/' + f;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML =
+      '<img loading="lazy" src="thumb/' + f + '" alt="' + alt + '" />' +
+      '<span class="num">' + n + '</span>' +
+      '<span class="zoom">Full size</span>';
+    g.appendChild(a);
+  });
+}
+build(ANC, 1, 'grid-anc');
+build(W12, 10, 'grid-w12');
+const W3 = [
+  ['w3-18.jpg','Tamnagh Foods, board'],
+  ['w3-19.jpg','Tamnagh Foods, blue vein'],
+  ['w3-20.jpg','Tamnagh Foods, wedge'],
+  ['w3-21.jpg','Tamnagh Foods, table'],
+  ['w3-22.jpg','Wild Edges Tallow, coast'],
+  ['w3-23.jpg','Wild Edges Tallow, balm'],
+  ['w3-24.jpg','Wild Edges Tallow, duo'],
+  ['w3-25.jpg','Wild Edges Tallow, bedside'],
+  ['w3-26.jpg','Sue Ure Maison, mug'],
+  ['w3-27.jpg','Sue Ure Maison, glaze'],
+  ['w3-28.jpg','Sue Ure Maison, breakfast set'],
+  ['w3-29.jpg','Sue Ure Maison, coffee pour'],
+  ['w3-30.jpg','The Natural Dyeworks, stack'],
+  ['w3-31.jpg','The Natural Dyeworks, knit'],
+  ['w3-32.jpg','The Natural Dyeworks, sachets'],
+  ['w3-33.jpg','The Natural Dyeworks, wrapped'],
+  ['w3-34.jpg','Westloaf, yuletide pouch'],
+  ['w3-35.jpg','Westloaf, granola'],
+  ['w3-36.jpg','Westloaf, two pouches'],
+  ['w3-37.jpg','Westloaf, pouring'],
+];
+build(W3, 18, 'grid-w3');
+const W4b = [
+  ['w4-50.jpg','Mima Natural Colour, scarves on stone'],
+  ['w4-51.jpg','Mima Natural Colour, dye close-up'],
+  ['w4-52.jpg','Mima Natural Colour, three beanies'],
+  ['w4-53.jpg','Mima Natural Colour, market'],
+  ['w4-54.jpg','Rhiannon Gill, mug stacks'],
+  ['w4-55.jpg','Rhiannon Gill, glaze close-up'],
+  ['w4-56.jpg','Rhiannon Gill, lamp and mug'],
+  ['w4-57.jpg','Rhiannon Gill, coffee in hand'],
+  ['w4-58.jpg','Kakawa, chocolate box'],
+  ['w4-59.jpg','Kakawa, heart praline'],
+  ['w4-60.jpg','Kakawa, slab range'],
+  ['w4-61.jpg','Kakawa, gift box'],
+  ['w4-62.jpg','True Tallow, jar and lid'],
+  ['w4-63.jpg','True Tallow, balm texture'],
+  ['w4-64.jpg','True Tallow, jar and stick'],
+  ['w4-65.jpg','True Tallow, bathroom counter'],
+  ['w4-66.jpg','True Tallow, marble counter'],
+];
+build(W4b, 50, 'grid-w4b');
+const W4 = [
+  ['w4-38.jpg','Honey Fairy, box and candle'],
+  ['w4-39.jpg','Honey Fairy, candle flame'],
+  ['w4-40.jpg','Honey Fairy, Mother Earth set'],
+  ['w4-41.jpg','Honey Fairy, window scene'],
+  ['w4-42.jpg','The Bath Bakery, tree bath bomb'],
+  ['w4-43.jpg','The Bath Bakery, fizz close-up'],
+  ['w4-44.jpg','The Bath Bakery, bucket of bombs'],
+  ['w4-45.jpg','The Bath Bakery, bath'],
+  ['w4-46.jpg','Studio Florae, fabric stack'],
+  ['w4-47.jpg','Studio Florae, botanical print'],
+  ['w4-48.jpg','Studio Florae, cushion and throw'],
+  ['w4-49.jpg','Studio Florae, kitchen rail'],
+];
+build(W4, 38, 'grid-w4');
+</script>
+</body>
+</html>
