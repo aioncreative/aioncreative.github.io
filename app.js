@@ -1,10 +1,10 @@
-/* AION Creative — v5 */
+/* AION Creative — v6 */
 (function () {
   "use strict";
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ?flat=1 or sandboxed embeds: no smooth scroll, reveals shown instantly */
+  /* ?flat=1 — debug render mode: no smooth scroll, reveals shown instantly */
   var flatMode = /[?&]flat=1/.test(location.search);
   if (flatMode) document.documentElement.classList.add("flat");
 
@@ -14,7 +14,7 @@
     if (!m) return;
     var n = parseInt(m[1], 10);
     var tops = Array.prototype.filter.call(document.body.children, function (el) {
-      return !/^(SCRIPT|STYLE|NAV)$/.test(el.tagName) && el.id !== "mobileMenu";
+      return !/^(SCRIPT|STYLE|NAV)$/.test(el.tagName) && el.id !== "mobileMenu" && !el.classList.contains("topbar");
     });
     tops.slice(0, n).forEach(function (el) { el.style.display = "none"; });
     window.scrollTo(0, 0);
@@ -40,17 +40,9 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- nav state + spy ---------- */
-  var nav = document.getElementById("nav");
+  /* ---------- nav: burger + spy ---------- */
   var burger = document.getElementById("burger");
   var mobileMenu = document.getElementById("mobileMenu");
-
-  function onNavScroll() {
-    nav.classList.toggle("scrolled", window.scrollY > 24);
-  }
-  window.addEventListener("scroll", onNavScroll, { passive: true });
-  onNavScroll();
-
   burger.addEventListener("click", function () {
     var open = mobileMenu.classList.toggle("open");
     burger.classList.toggle("open", open);
@@ -87,7 +79,7 @@
 
   /* ---------- subtle parallax on figures ---------- */
   var plx = document.querySelectorAll("[data-plx]");
-  if (!reduced && plx.length) {
+  if (!reduced && !flatMode && plx.length) {
     var ticking = false;
     var update = function () {
       ticking = false;
@@ -95,7 +87,7 @@
       plx.forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.bottom < -80 || r.top > vh + 80) return;
-        var p = (r.top + r.height / 2 - vh / 2) / vh; /* -0.5..0.5ish */
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
         el.style.setProperty("--py", (p * -22).toFixed(1) + "px");
       });
     };
@@ -103,6 +95,59 @@
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
     update();
+  }
+
+  /* ---------- world: full-bleed scene crossfade ---------- */
+  var slidesWrap = document.getElementById("worldSlides");
+  if (slidesWrap) {
+    var slides = Array.prototype.slice.call(slidesWrap.querySelectorAll(".wslide"));
+    var dotsWrap = document.getElementById("worldDots");
+    var brandEl = document.getElementById("worldBrand");
+    var lineEl = document.getElementById("worldLine");
+    var cur = 0, timer = null;
+
+    var dots = slides.map(function (_, i) {
+      var d = document.createElement("button");
+      d.className = "world-dot" + (i === 0 ? " active" : "");
+      d.type = "button";
+      d.setAttribute("aria-label", "Scene " + (i + 1));
+      d.addEventListener("click", function () { go(i); restart(); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    var decode = function (s) {
+      var t = document.createElement("textarea");
+      t.innerHTML = s;
+      return t.value;
+    };
+
+    var go = function (i) {
+      slides[cur].classList.remove("active");
+      dots[cur].classList.remove("active");
+      cur = i % slides.length;
+      slides[cur].classList.add("active");
+      dots[cur].classList.add("active");
+      brandEl.textContent = decode(slides[cur].getAttribute("data-cap-brand"));
+      lineEl.textContent = decode(slides[cur].getAttribute("data-cap-line"));
+    };
+    var next = function () { go((cur + 1) % slides.length); };
+    var restart = function () {
+      if (timer) clearInterval(timer);
+      if (!reduced) timer = setInterval(next, 4500);
+    };
+    restart();
+
+    /* pause when off-screen */
+    if ("IntersectionObserver" in window) {
+      var wio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) restart();
+          else if (timer) { clearInterval(timer); timer = null; }
+        });
+      }, { threshold: 0.2 });
+      wio.observe(slidesWrap);
+    }
   }
 
   /* ---------- before / after slider ---------- */
