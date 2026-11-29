@@ -7,38 +7,36 @@
   }
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // hero word cascade
-  const h = document.getElementById('heroHeadline');
-  if (h && !FLAT && !RM) {
-    const nodes = [...h.childNodes];
-    h.textContent = '';
-    let i = 0;
-    const wrap = (text, grad) => {
-      text.split(/(\s+)/).forEach(tok => {
-        if (!tok.trim()) { h.appendChild(document.createTextNode(tok)); return; }
-        const w = document.createElement('span');
-        w.className = 'w';
-        const inner = document.createElement('i');
-        if (grad) inner.className = 'grad-aurora';
-        inner.style.animationDelay = (0.12 + i * 0.07) + 's';
-        inner.textContent = tok;
-        w.appendChild(inner);
-        h.appendChild(w);
-        i++;
-      });
-    };
-    nodes.forEach(n => {
-      if (n.nodeType === 3) wrap(n.textContent, false);
-      else wrap(n.textContent, true);
-    });
-  }
-
-  // nav appears after slight scroll or immediately at top after load
+  // nav scrolled state
   const nav = document.getElementById('nav');
-  const navCheck = () => nav.classList.toggle('show', scrollY > 40 || FLAT);
+  const navCheck = () => nav.classList.toggle('scrolled', scrollY > 24);
   addEventListener('scroll', navCheck, { passive: true });
-  setTimeout(() => { if (scrollY <= 40) nav.classList.add('show'); }, 900);
   navCheck();
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // scroll-spy for nav tabs
+  const spySections = ['work', 'services', 'process', 'offer', 'locked']
+    .map(id => document.getElementById(id)).filter(Boolean);
+  const tabs = [...document.querySelectorAll('.nav-tabs a')];
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.spy === e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  spySections.forEach(s => spy.observe(s));
 
   // reveals
   const io = new IntersectionObserver(es => {
@@ -54,16 +52,14 @@
 
   // frame zoom-in on approach
   const zio = new IntersectionObserver(es => {
-    es.forEach(e => {
-      e.target.classList.toggle('zoomed', e.isIntersecting || FLAT);
-    });
+    es.forEach(e => e.target.classList.toggle('zoomed', e.isIntersecting || FLAT));
   }, { threshold: 0.25 });
   document.querySelectorAll('.frame.zoom').forEach(el => zio.observe(el));
 
   // rAF parallax + drift
   const plx = [...document.querySelectorAll('[data-plx] .frame img')];
   const drifts = [...document.querySelectorAll('[data-drift]')];
-  const blobs = [...document.querySelectorAll('.blob')];
+  const g1 = document.querySelector('.g1');
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
@@ -75,24 +71,21 @@
       plx.forEach(img => {
         const r = img.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) return;
-        const p = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5ish
-        img.style.transform = `scale(1.12) translateY(${p * -6}%)`;
+        const p = (r.top + r.height / 2 - vh / 2) / vh;
+        img.style.transform = `scale(1.1) translateY(${p * -5}%)`;
       });
       drifts.forEach(el => {
         const r = el.getBoundingClientRect();
         const p = (r.top + r.height / 2 - vh / 2) / vh;
-        el.style.transform = `translateX(${p * -8}vw)`;
+        el.style.transform = `translateX(${p * -7}vw)`;
       });
-      const y = scrollY;
-      if (blobs[0]) blobs[0].style.translate = `0 ${y * 0.06}px`;
-      if (blobs[1]) blobs[1].style.translate = `0 ${y * -0.04}px`;
-      if (blobs[2]) blobs[2].style.translate = `0 ${y * 0.03}px`;
+      if (g1) g1.style.translate = `0 ${scrollY * 0.05}px`;
     });
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // debug: jump to a scroll position, mark all in
+  // debug hooks
   if (q.has('y')) setTimeout(() => scrollTo(0, parseInt(q.get('y'), 10) || 0), 60);
   if (q.has('allin')) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 })();
