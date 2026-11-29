@@ -14,6 +14,7 @@
 html,body{height:100%}
 body{font-family:'Inter',system-ui,sans-serif;background:#000;color:#e8e4dc;overflow:hidden;-webkit-font-smoothing:antialiased}
 #gl{position:fixed;inset:0;display:block}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:40;background-image:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,0,0,0.42) 100%),url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.07 0"/></filter><rect width="240" height="240" filter="url(%23n)"/></svg>');background-size:cover,240px}
 .chrome{position:fixed;inset:0;pointer-events:none;z-index:50}
 .brandmark{position:absolute;top:28px;left:36px;display:flex;align-items:center;gap:12px}
 .brandmark .dot{width:26px;height:26px;border-radius:50%;border:2px solid #e8ddcb;position:relative}
@@ -39,7 +40,7 @@ body.exploring .pager{opacity:1}
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<canvas id="gl"></canvas><div id="grain"></div>
 <div class="chrome">
   <div class="brandmark"><div class="dot"></div><span>AION</span></div>
   <div class="headline"><h1>An interactive studio<br>you can explore</h1><p>Open the book. Click its pages to turn them.</p></div>
@@ -68,13 +69,29 @@ var INK='#1b1611', SOFT='#5e564b', PAPER='#f8f5ef', AMBER='#c98a3d', DEEP='#b06e
 /* ---------- canvas page textures ---------- */
 function mkCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];}
 function wrap(ctx,text,x,y,maxW,lh){var words=text.split(' '),line='',yy=y;for(var i=0;i<words.length;i++){var t=line+words[i]+' ';if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=words[i]+' ';yy+=lh;}else line=t;}ctx.fillText(line,x,yy);return yy+lh;}
+function _rng(seed){var s=seed;return function(){s=(s*16807)%2147483647;return s/2147483647;};}
+function speckle(ctx,w,h,alpha,col,maxR){
+  var rnd=_rng(7);var n=Math.floor(w*h/90);ctx.fillStyle='rgba('+col+','+alpha+')';
+  for(var i=0;i<n;i++){var r=0.5+rnd()*maxR;ctx.fillRect(rnd()*w,rnd()*h,r,r);}
+}
+function fibers(ctx,w,h,col){
+  var rnd=_rng(31);ctx.strokeStyle='rgba('+col+',0.05)';ctx.lineWidth=0.7;
+  for(var i=0;i<220;i++){var x=rnd()*w,y=rnd()*h,a=rnd()*Math.PI,l=3+rnd()*9;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);ctx.stroke();}
+}
+function mottle(ctx,w,h,col){
+  var rnd=_rng(13);
+  for(var i=0;i<7;i++){var x=rnd()*w,y=rnd()*h,r=120+rnd()*260;var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+col+',0.05)');g.addColorStop(1,'rgba('+col+',0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+}
 function paperBase(ctx,w,h){
   var g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,'#ece7dc');g.addColorStop(.12,PAPER);g.addColorStop(.88,PAPER);g.addColorStop(1,'#e7e2d6');
   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  mottle(ctx,w,h,'214,208,194');fibers(ctx,w,h,'140,130,112');
+  speckle(ctx,w,h,0.05,'110,100,85',1);speckle(ctx,w,h,0.05,'255,255,255',1);
 }
 function darkBase(ctx,w,h){
   var g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#17140f');g.addColorStop(.6,'#100d09');g.addColorStop(1,'#0b0906');
   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  mottle(ctx,w,h,'58,50,40');speckle(ctx,w,h,0.045,'200,190,175',0.8);
 }
 function kicker(ctx,x,y,t){ctx.fillStyle=DEEP;ctx.font='600 17px Inter';try{ctx.letterSpacing='6px';}catch(e){}ctx.fillText(t.toUpperCase(),x,y);try{ctx.letterSpacing='0px';}catch(e){}}
 function ptitle(ctx,x,y,lines,size){ctx.fillStyle=INK;try{ctx.letterSpacing='-1px';}catch(e){}ctx.font='700 '+size+'px Inter, sans-serif';var yy=y;lines.forEach(function(l){if(l[1]){var w0=ctx.measureText(l[0]).width;ctx.fillText(l[0],x,yy);ctx.save();ctx.fillStyle=DEEP;ctx.font='italic 400 '+size+'px Fraunces, Georgia, serif';ctx.fillText(l[1],x+w0+(l[0]?12:0),yy);ctx.restore();}else{ctx.fillText(l[0],x,yy);}yy+=size*1.14;});try{ctx.letterSpacing='0px';}catch(e){}return yy;}
@@ -237,6 +254,9 @@ function woodTexture(){
     ctx.stroke();
   }
   for(var j=0;j<26;j++){var y2=rnd()*1024;ctx.strokeStyle='rgba(0,0,0,'+(0.06+rnd()*0.1)+')';ctx.lineWidth=1+rnd()*2;ctx.beginPath();ctx.moveTo(0,y2);ctx.lineTo(1024,y2+rnd()*16-8);ctx.stroke();}
+  for(var b=0;b<8;b++){var bx=rnd()*1024,by=rnd()*1024,br=200+rnd()*380;var bg=ctx.createRadialGradient(bx,by,0,bx,by,br);bg.addColorStop(0,'rgba(46,34,24,0.10)');bg.addColorStop(1,'rgba(46,34,24,0)');ctx.fillStyle=bg;ctx.fillRect(0,0,1024,1024);}
+  for(var p=0;p<900;p++){var px=rnd()*1024,py=rnd()*1024,pl2=2+rnd()*7;ctx.strokeStyle='rgba(0,0,0,'+(0.10+rnd()*0.14)+')';ctx.lineWidth=0.6+rnd()*0.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+pl2,py+rnd()*1.5-0.75);ctx.stroke();}
+  for(var hh=0;hh<90;hh++){var hx=rnd()*1024,hy=rnd()*1024,hl=8+rnd()*30;ctx.strokeStyle='rgba(96,74,52,'+(0.05+rnd()*0.06)+')';ctx.lineWidth=0.6;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+hl,hy+rnd()*3-1.5);ctx.stroke();}
   var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,2.3);t.encoding=THREE.sRGBEncoding;return t;
 }
 
@@ -250,6 +270,7 @@ function buildTextures(){
   pageTex=pageDrawers.map(function(fn){
     var m=mkCanvas(1024,1280),c=m[0],ctx=m[1];
     fn(ctx,1024,1280);
+    speckle(ctx,1024,1280,0.028,'60,55,48',0.9);speckle(ctx,1024,1280,0.028,'255,255,255',0.9);
     var t=new THREE.CanvasTexture(c);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t;
   });
 }
@@ -302,7 +323,7 @@ function setSheet(s){
 function boardMesh(x,w,texTop){
   var mats=[];
   var dark=new THREE.MeshStandardMaterial({color:0x100d0a,roughness:.62});
-  var top=texTop?new THREE.MeshStandardMaterial({map:texTop,roughness:.75}):dark;
+  var top=texTop?new THREE.MeshStandardMaterial({map:texTop,roughness:.58}):dark;
   for(var i=0;i<6;i++)mats.push(i===2?top:dark);
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,0.05,PH+0.1),mats);
   m.position.set(x,0.025,0);m.castShadow=true;m.receiveShadow=true;
@@ -355,7 +376,7 @@ function init(){
   scene.add(new THREE.AmbientLight(0x22201c,0.55));
   var spot=new THREE.SpotLight(0xf2ede2,1.35,20,0.5,0.85,1);
   spot.position.set(-0.7,3.2,1.4);spot.castShadow=true;
-  spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-0.0004;spot.shadow.radius=6;
+  spot.shadow.mapSize.set(4096,4096);spot.shadow.bias=-0.0003;spot.shadow.radius=6;
   spot.target.position.set(0,0,-0.15);scene.add(spot);scene.add(spot.target);
   var fill=new THREE.PointLight(0x30343c,0.3,12);fill.position.set(2.4,1.2,1.6);scene.add(fill);
 
@@ -363,10 +384,23 @@ function init(){
   desk.rotation.x=-Math.PI/2;desk.position.z=0.15;desk.receiveShadow=true;scene.add(desk);
 
   book=new THREE.Group();scene.add(book);
+  var csM=mkCanvas(256,256),csCtx=csM[1];
+  var csG=csCtx.createRadialGradient(128,128,10,128,128,126);
+  csG.addColorStop(0,'rgba(0,0,0,0.85)');csG.addColorStop(0.55,'rgba(0,0,0,0.4)');csG.addColorStop(1,'rgba(0,0,0,0)');
+  csCtx.fillStyle=csG;csCtx.fillRect(0,0,256,256);
+  var contactShadow=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.9),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(csM[0]),transparent:true,opacity:0.5,depthWrite:false}));
+  contactShadow.rotation.x=-Math.PI/2;contactShadow.position.set(0.42,0.0015,0);scene.add(contactShadow);
   leftBoard=boardMesh(-(PW+0.05)/2-0.02+0.02, PW+0.07, null);
   leftBoard.visible=false;
   boardMesh((PW+0.05)/2+0.01, PW+0.07, pageTex[13]);
-  var pageBlock=new THREE.Mesh(new THREE.BoxGeometry(PW-0.02,0.04,PH-0.01),new THREE.MeshStandardMaterial({color:0xe6e0d2,roughness:.9}));
+  var edgeM=mkCanvas(512,64),edgeCtx=edgeM[1];
+  edgeCtx.fillStyle='#f3efe6';edgeCtx.fillRect(0,0,512,64);
+  var ernd=_rng(91);
+  for(var ey=0;ey<64;ey++){edgeCtx.strokeStyle='rgba(150,140,120,'+(0.10+ernd()*0.22)+')';edgeCtx.lineWidth=0.6;edgeCtx.beginPath();edgeCtx.moveTo(0,ey+ernd());edgeCtx.lineTo(512,ey+ernd());edgeCtx.stroke();}
+  var edgeTex=new THREE.CanvasTexture(edgeM[0]);edgeTex.encoding=THREE.sRGBEncoding;
+  var edgeMat=new THREE.MeshStandardMaterial({map:edgeTex,roughness:.9});
+  var plainMat=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.9});
+  var pageBlock=new THREE.Mesh(new THREE.BoxGeometry(PW-0.02,0.04,PH-0.01),[edgeMat,plainMat,plainMat,plainMat,edgeMat,edgeMat]);
   pageBlock.position.set(PW/2+0.01,0.07,0);pageBlock.castShadow=true;pageBlock.receiveShadow=true;book.add(pageBlock);
   for(var i=0;i<N;i++)sheets.push(makeSheet(i));
 
