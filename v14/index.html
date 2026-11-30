@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AION Creative | Every product has its colour</title>
+<meta name="description" content="AION is a small creative studio making product imagery for craft, food and skincare brands. Your first concept set is free, upfront.">
+<meta name="theme-color" content="#F6D14A">
+<meta property="og:title" content="AION Creative | Every product has its colour">
+<meta property="og:description" content="Product imagery for craft, food and skincare brands. First concept set free, upfront. Pay what it's worth.">
+<meta property="og:image" content="https://aioncreative.work.gd/v14/img/03.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F6D14A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bric-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:600;font-style:italic;font-display:swap;src:url(fonts/fraunces-600i.woff2) format("woff2")}
+@font-face{font-family:Bric;font-weight:400;font-display:swap;src:url(fonts/bric-400.woff2) format("woff2")}
+@font-face{font-family:Bric;font-weight:700;font-display:swap;src:url(fonts/bric-700.woff2) format("woff2")}
+:root{--bg:#F6D14A;--ink:#1c1604;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,3.2vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 clamp(16px,1.1vw + 11px,19px)/1.5 Bric,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1400px,100% - 2*var(--pad));margin-inline:auto}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600}
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.chip{display:inline-block;font:700 10px/1 Bric,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px 5px;border-radius:99px;background:var(--ink);color:var(--bg);font-style:normal}
+.chip.big{font-size:12px;padding:8px 12px 7px}
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:70;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);pointer-events:none;display:grid;place-items:center;font:700 11px/1 Bric;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);opacity:0;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s}
+#cur.on{opacity:1}
+#cur span{opacity:0;transition:opacity .25s}
+#cur.view{width:92px;height:92px;margin:-46px 0 0 -46px}
+#cur.view span{opacity:1}
+#cur.link{width:44px;height:44px;margin:-22px 0 0 -22px;opacity:.35}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px}
+.logo{font:700 22px/1 Bric;letter-spacing:.32em;text-decoration:none;padding:6px 0}
+.btn,.nav a.cta{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:700 14px/1 Bric;letter-spacing:.02em;padding:15px 24px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;will-change:transform}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn i{font-style:normal;display:inline-block;transition:transform .5s var(--ease)}
+.btn:hover i{transform:translate(3px,-3px)}
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;min-height:100svh;padding:112px 0 72px}
+.k{font:700 12px/1 Bric;letter-spacing:.2em;text-transform:uppercase;margin-bottom:26px;display:flex;align-items:center;gap:12px}
+.k::before{content:"";width:34px;height:2px;background:currentColor}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(50px,9vw,150px);line-height:.9;letter-spacing:-.03em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;will-change:transform}
+h1 em{font-style:italic;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em;text-decoration-style:wavy}
+.lead{max-width:30em;margin:30px 0 32px;font-size:clamp(17px,1.2vw + 11px,21px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;justify-self:end;width:min(100%,60svh)}
+.frame{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -30px color-mix(in srgb,var(--ink) 60%,transparent);will-change:transform}
+.hs{position:absolute;inset:0;clip-path:inset(100% 0 0 0)}
+.hs.on{clip-path:inset(0)}
+.hs .ii{position:absolute;inset:0}
+.hs img{width:100%;height:100%;object-fit:cover}
+.hcap{position:absolute;left:-18px;bottom:64px;transform:rotate(-4deg);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font:700 12px/1 Bric;letter-spacing:.08em;box-shadow:0 14px 30px -12px rgba(0,0,0,.4);z-index:2;white-space:nowrap}
+.hdots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.hd{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--ink);opacity:.6;transition:transform .4s var(--ease),opacity .4s;position:relative}
+.hd.on{opacity:1;transform:scale(1.28)}
+.scrollcue{position:absolute;left:var(--pad);bottom:22px;font:700 11px/1 Bric;letter-spacing:.2em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.scrollcue::after{content:"";width:1px;height:34px;background:currentColor;transform-origin:top;animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* marquee */
+.mq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:clamp(14px,2vw,26px) 0;transform:rotate(-1.4deg) scale(1.03);margin:-10px 0;position:relative;z-index:3}
+.mq-t{display:inline-flex;will-change:transform}
+.mq span{font:600 clamp(28px,5vw,72px)/1 Fraunces,serif;font-style:italic;padding-right:.6em}
+.mq span b{font-style:normal;font-family:Bric;font-weight:700;font-size:.5em;vertical-align:middle;margin-right:.6em;display:inline-block;transform:translateY(-.1em)}
+/* sections */
+.sec{padding:clamp(80px,11vw,170px) 0}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,6.6vw,112px);line-height:.94;letter-spacing:-.025em;max-width:13em}
+h2 em{font-style:italic}
+.steps{list-style:none;margin-top:clamp(40px,6vw,90px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.steps li{position:relative;padding-top:20px}
+.steps li::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,1))}
+.steps b{display:block;font:600 clamp(80px,11vw,190px)/.85 Fraunces,serif;font-style:italic;margin-bottom:14px;letter-spacing:-.04em}
+.steps h4{font:700 clamp(20px,1.6vw + 10px,28px)/1.15 Bric;margin-bottom:10px}
+.steps p{max-width:21em;opacity:.85}
+/* work head */
+.workhead{padding:clamp(80px,11vw,170px) 0 clamp(30px,4vw,60px)}
+.note{margin-top:26px;max-width:36em;font-size:15px;opacity:.85}
+/* reel */
+.reel{position:relative;height:100svh;overflow:hidden}
+.rs{position:absolute;inset:0;background:var(--rbg);color:var(--rink);clip-path:circle(0vmax at 50% 78%)}
+.rs:first-child{clip-path:none}
+.rs-in{position:absolute;inset:0;padding:calc(84px + env(safe-area-inset-top)) var(--pad) 40px}
+.rs-img{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--rink) 55%,transparent)}
+.rs-img .ph,.rs-img img{display:block;width:100%;height:100%}
+.rs-img img{object-fit:cover}
+.rs-img.main{left:var(--pad);top:calc(88px + env(safe-area-inset-top));bottom:44px;aspect-ratio:4/5;max-width:44vw}
+.rs-img.sub{right:calc(var(--pad) + 2vw);top:calc(96px + env(safe-area-inset-top));width:20vw;aspect-ratio:1;transform:rotate(4deg)}
+.rs-img .chip{position:absolute;left:12px;top:12px;background:#fff;color:#111}
+.rs-name{position:absolute;left:calc(var(--pad) + 45vw);right:var(--pad);bottom:84px;font:600 clamp(54px,9vw,170px)/.88 Fraunces,serif;letter-spacing:-.035em;text-transform:none}
+.rs-name .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.rs-name .ln span{display:block}
+.rs-meta{position:absolute;left:calc(var(--pad) + 45vw);right:var(--pad);bottom:34px;display:flex;gap:26px;font:700 12px/1 Bric;letter-spacing:.16em;text-transform:uppercase;align-items:center}
+.rs-num{position:absolute;left:calc(var(--pad) + 45vw);top:calc(96px + env(safe-area-inset-top));font:italic 600 clamp(120px,20vw,340px)/.8 Fraunces,serif;color:transparent;-webkit-text-stroke:2px var(--rink);opacity:.28;letter-spacing:-.04em;pointer-events:none}
+.rs-meta a{margin-left:auto;text-decoration:none;padding:11px 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px currentColor}
+.reel-hint{position:absolute;right:var(--pad);top:calc(98px + env(safe-area-inset-top));z-index:5;font:700 11px/1 Bric;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.7;display:none}
+/* brand galleries */
+.brand{padding:clamp(60px,8vw,120px) 0;min-height:60svh}
+.brand header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:clamp(24px,3vw,44px)}
+.brand .idx{width:100%;font:700 12px/1 Bric;letter-spacing:.2em;opacity:.7;margin-bottom:8px}
+.brand h3{font:600 clamp(42px,8vw,132px)/.92 Fraunces,serif;letter-spacing:-.03em}
+.grid{columns:3;column-gap:clamp(10px,1.2vw,18px)}
+.fig{break-inside:avoid;margin:0 0 clamp(10px,1.2vw,18px);position:relative}
+.fig-b{display:block;width:100%;position:relative;border-radius:20px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .6s var(--ease);will-change:transform;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.fig-b:hover{box-shadow:0 34px 56px -26px color-mix(in srgb,var(--ink) 65%,transparent)}
+.fig-b .ph{display:block;overflow:hidden}
+.fig-b img{width:100%;transition:transform 1.2s var(--ease)}
+.fig-b:hover img{transform:scale(1.05)}
+.fig-b .chip{position:absolute;left:11px;top:11px;background:#fff;color:#111}
+.fig figcaption{font-size:14px;margin:9px 4px 0;display:flex;gap:10px;opacity:.9}
+.fig figcaption i{font-style:normal;font-weight:700;opacity:.5;font-size:12px;padding-top:2px}
+/* crafts */
+.crafts ol{list-style:none;margin-top:clamp(34px,5vw,70px)}
+.crafts li{position:relative;display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:14px;padding:clamp(16px,2vw,28px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent);overflow:hidden;isolation:isolate}
+.crafts li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.crafts li::before{content:"";position:absolute;inset:0;background:var(--bg);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+.crafts li:hover::before{transform:scaleY(1)}
+.crafts li{transition:color .4s,padding .5s var(--ease)}
+.crafts li:hover{color:var(--ink);padding-left:18px;padding-right:18px}
+.crafts span{font:700 12px Bric;letter-spacing:.15em;opacity:.6}
+.crafts b{font:600 clamp(30px,4.6vw,76px)/1 Fraunces,serif;letter-spacing:-.02em}
+.crafts i{font-style:normal;opacity:.7}
+.film{margin-top:28px;max-width:38em;font-size:15px;opacity:.85}
+/* box */
+.box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,100px);align-items:center}
+.box-img{position:relative;border-radius:30px;overflow:hidden;max-width:540px;justify-self:end;box-shadow:0 50px 90px -30px rgba(0,0,0,.8)}
+.box-img img{width:100%;transform:scale(1.15)}
+.box-img::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),transparent 0,rgba(12,9,7,.2) 30%,rgba(12,9,7,.78) 75%);pointer-events:none}
+.box p.t{max-width:28em;margin-top:26px;opacity:.9}
+/* contact */
+.contact h2{max-width:11em}
+.mail{display:inline-block;margin:36px 0 16px;font:600 clamp(20px,5.8vw,92px)/1.08 Fraunces,serif;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em;overflow-wrap:anywhere}
+.contact p.s{max-width:34em;margin-bottom:26px}
+footer{padding:40px 0 130px;font:700 12px/1.6 Bric;letter-spacing:.16em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* dock */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:45;display:flex;gap:8px;padding:10px 14px;border-radius:99px;background:color-mix(in srgb,var(--bg) 72%,#fff 28%);box-shadow:0 12px 34px -8px rgba(0,0,0,.35),inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 25%,transparent);transition:transform .8s var(--ease);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dock.show{transform:translate(-50%,0)}
+.dk{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.25);transition:transform .45s var(--ease)}
+.dk:hover{transform:scale(1.22)}
+.dk.on{transform:scale(1.38);box-shadow:0 0 0 2.5px var(--ink)}
+/* lightbox */
+dialog{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;padding:0;color:#fff}
+dialog::backdrop{background:rgba(10,8,6,.93)}
+.lb{display:grid;place-items:center;width:100%;height:100%;padding:20px}
+.lb img{max-height:82svh;max-width:min(92vw,1100px);width:auto;border-radius:16px;object-fit:contain;animation:lbin .6s var(--ease)}
+@keyframes lbin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.lb p{margin-top:12px;text-align:center;font-size:14px}
+.lb .x,.lb .pv,.lb .nx{position:fixed;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);font-size:22px}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+/* mobile */
+@media (max-width:900px){
+ .hero-in{grid-template-columns:1fr;gap:30px;padding-top:96px}
+ .stage{justify-self:center;width:min(100%,54svh)}
+ .hcap{left:-6px;bottom:58px}
+ .steps{grid-template-columns:1fr}
+ .grid{columns:2}
+ .box{grid-template-columns:1fr}.box-img{justify-self:start}
+ .crafts li{grid-template-columns:36px 1fr}.crafts i{grid-column:2}
+ .dock{gap:6px;padding:9px 11px}.dk{width:22px;height:22px}
+ .rs-img.main{left:var(--pad);right:var(--pad);top:calc(78px + env(safe-area-inset-top));bottom:auto;height:53svh;width:auto;aspect-ratio:auto;max-width:none}
+ .rs-img.sub{width:30vw;right:calc(var(--pad) + 4vw);top:calc(78px + 53svh - 14vw)}
+ .rs-name{left:var(--pad);bottom:96px;font-size:clamp(46px,15vw,90px)}
+ .rs-meta{left:var(--pad);bottom:40px;gap:12px;font-size:11px}
+ .rs-meta span:nth-child(2){display:none}
+ .rs-num{display:none}
+}
+.rm .reel{height:auto;overflow:visible}
+.rm .rs{position:relative;min-height:100svh;clip-path:none!important}
+.rm .rs-in{position:relative;min-height:100svh}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}.scrollcue::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"><span>View</span></div>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top">AION</a><a class="cta mag" href="mailto:hello.aioncreative@gmail.com">Say hello</a></nav>
+<main id="top">
+<section class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="wrap hero-in">
+  <div>
+   <p class="k">AION Creative Studio</p>
+   <h1 id="h1"><span class="w"><span>Every</span></span> <span class="w"><span>product</span></span> <span class="w"><span>has</span></span> <span class="w"><span>its</span></span> <span class="w"><span><em>colour.</em></span></span></h1>
+   <p class="lead" id="lead">We make product imagery for craft, food and skincare brands. Send one product and a few photos. Your first concept set is free, upfront. If the work earns it, pay what it's worth.</p>
+   <div class="row" id="hrow"><a class="btn mag" href="mailto:hello.aioncreative@gmail.com">Get your free set <i>&#8599;</i></a><a class="btn ghost mag" href="#work">See the work</a></div>
+  </div>
+  <div class="stage" id="stage">
+   <div class="frame" id="frame"><div class="hs on" data-k="0"><div class="ii"><img src="img/01-s.webp" srcset="img/01-s.webp 640w, img/01.webp 1254w" sizes="(max-width:900px) 88vw, 640px" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap" decoding="async" fetchpriority=high></div></div><div class="hs" data-k="1"><div class="ii"><img src="img/10-s.webp" srcset="img/10-s.webp 640w, img/10.webp 1254w" sizes="(max-width:900px) 88vw, 640px" width="1254" height="1254" alt="Concept study for Wild Edges Tallow: Tallow balm" loading="lazy" decoding="async"></div></div><div class="hs" data-k="2"><div class="ii"><img src="img/12-s.webp" srcset="img/12-s.webp 640w, img/12.webp 1254w" sizes="(max-width:900px) 88vw, 640px" width="1254" height="1254" alt="Concept study for The Bath Bakery: Bath fizz" loading="lazy" decoding="async"></div></div><div class="hs" data-k="3"><div class="ii"><img src="img/14-s.webp" srcset="img/14-s.webp 640w, img/14.webp 1122w" sizes="(max-width:900px) 88vw, 640px" width="1122" height="1402" alt="Concept study for Kakawa: Praline collection" loading="lazy" decoding="async"></div></div><div class="hs" data-k="4"><div class="ii"><img src="img/17-s.webp" srcset="img/17-s.webp 640w, img/17.webp 1120w" sizes="(max-width:900px) 88vw, 640px" width="1120" height="1400" alt="Concept study for Heist Chocolate: Apple &amp; pecan pie" loading="lazy" decoding="async"></div></div><div class="hs" data-k="5"><div class="ii"><img src="img/18-s.webp" srcset="img/18-s.webp 640w, img/18.webp 1122w" sizes="(max-width:900px) 88vw, 640px" width="1122" height="1402" alt="Concept study for Tamnagh Foods: Artisan cheeseboard" loading="lazy" decoding="async"></div></div><div class="hs" data-k="6"><div class="ii"><img src="img/20-s.webp" srcset="img/20-s.webp 640w, img/20.webp 1254w" sizes="(max-width:900px) 88vw, 640px" width="1254" height="1254" alt="Concept study for Sue Ure Maison: Glaze study" loading="lazy" decoding="async"></div></div><div class="hs" data-k="7"><div class="ii"><img src="img/21-s.webp" srcset="img/21-s.webp 640w, img/21.webp 1122w" sizes="(max-width:900px) 88vw, 640px" width="1122" height="1402" alt="Concept study for Rhiannon Gill: Drip-glaze mugs" loading="lazy" decoding="async"></div></div><div class="hs" data-k="8"><div class="ii"><img src="img/23-s.webp" srcset="img/23-s.webp 640w, img/23.webp 1122w" sizes="(max-width:900px) 88vw, 640px" width="1122" height="1402" alt="Concept study for The Natural Dyeworks: Natural dye knits" loading="lazy" decoding="async"></div></div><div class="hs" data-k="9"><div class="ii"><img src="img/26-s.webp" srcset="img/26-s.webp 640w, img/26.webp 1122w" sizes="(max-width:900px) 88vw, 640px" width="1122" height="1402" alt="Concept study for Mima Natural Colour: Botanical dye scarves" loading="lazy" decoding="async"></div></div></div>
+   <span class="hcap" id="hcap">Concept study</span>
+   <div class="hdots" id="hdots"><button class="hd on" data-k="0" style="--c:#F6D14A" aria-label="Ancestral Cosmetics"></button><button class="hd" data-k="1" style="--c:#EE8B52" aria-label="Wild Edges Tallow"></button><button class="hd" data-k="2" style="--c:#FF63A5" aria-label="The Bath Bakery"></button><button class="hd" data-k="3" style="--c:#7A3F27" aria-label="Kakawa"></button><button class="hd" data-k="4" style="--c:#E8A33D" aria-label="Heist Chocolate"></button><button class="hd" data-k="5" style="--c:#9DBBE0" aria-label="Tamnagh Foods"></button><button class="hd" data-k="6" style="--c:#79D6A0" aria-label="Sue Ure Maison"></button><button class="hd" data-k="7" style="--c:#C9A8F2" aria-label="Rhiannon Gill"></button><button class="hd" data-k="8" style="--c:#B2BC45" aria-label="The Natural Dyeworks"></button><button class="hd" data-k="9" style="--c:#F2A3A2" aria-label="Mima Natural Colour"></button></div>
+  </div>
+ </div>
+ <div class="scrollcue">Scroll</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
+
+<section class="sec" data-bg="#F4EDE3" data-ink="#1a1410" id="how">
+ <div class="wrap">
+  <p class="k">How it works</p>
+  <h2>One product. That is <em>all we ask for.</em></h2>
+  <ol class="steps" id="steps">
+   <li><b>01</b><h4>Say the word</h4><p>One product and a few photos of it. Nothing else.</p></li>
+   <li><b>02</b><h4>We create your set</h4><p>A full set of visuals, made free and upfront.</p></li>
+   <li><b>03</b><h4>You be the judge</h4><p>If the work earns it, pay what it is worth. Then we build the rest.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="work">
+ <div class="wrap workhead" data-bg="#F4EDE3" data-ink="#1a1410" id="workhead">
+  <p class="k">Portfolio</p>
+  <h2>Selected concept work</h2>
+  <p class="note">Uncommissioned concept studies, made to show the standard, not to claim the client. Keep scrolling to move through the colours, tap a dot to jump, tap any image to see it large.</p>
+ </div>
+ <div class="reel" id="reel" aria-label="Concept work, one colour at a time"><div class="rs" data-k="0" data-bg="#F6D14A" data-ink="#1c1604" style="--rbg:#F6D14A;--rink:#1c1604"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/01-s.webp" data-srcset="img/01-s.webp 640w, img/01.webp 1254w" sizes="(max-width:900px) 80vw, 40vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/02-s.webp" data-srcset="img/02-s.webp 640w, img/02.webp 1254w" sizes="(max-width:900px) 40vw, 24vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap, studio light" decoding="async"></span></div><span class="rs-num">01</span><h3 class="rs-name"><span class="ln"><span>Ancestral</span></span><span class="ln"><span>Cosmetics</span></span></h3><p class="rs-meta"><span>01 / 10</span><span>9 concept studies</span><a href="#ancestral-cosmetics">See the set</a></p></div></div><div class="rs" data-k="1" data-bg="#EE8B52" data-ink="#2a1002" style="--rbg:#EE8B52;--rink:#2a1002"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/10-s.webp" data-srcset="img/10-s.webp 640w, img/10.webp 1254w" sizes="(max-width:900px) 80vw, 40vw" width="1254" height="1254" alt="Concept study for Wild Edges Tallow: Tallow balm" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/11-s.webp" data-srcset="img/11-s.webp 640w, img/11.webp 1122w" sizes="(max-width:900px) 40vw, 24vw" width="1122" height="1402" alt="Concept study for Wild Edges Tallow: Balm duo" decoding="async"></span></div><span class="rs-num">02</span><h3 class="rs-name"><span class="ln"><span>Wild Edges</span></span><span class="ln"><span>Tallow</span></span></h3><p class="rs-meta"><span>02 / 10</span><span>2 concept studies</span><a href="#wild-edges-tallow">See the set</a></p></div></div><div class="rs" data-k="2" data-bg="#FF63A5" data-ink="#2b0016" style="--rbg:#FF63A5;--rink:#2b0016"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/12-s.webp" data-srcset="img/12-s.webp 640w, img/12.webp 1254w" sizes="(max-width:900px) 80vw, 40vw" width="1254" height="1254" alt="Concept study for The Bath Bakery: Bath fizz" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/13-s.webp" data-srcset="img/13-s.webp 640w, img/13.webp 1122w" sizes="(max-width:900px) 40vw, 24vw" width="1122" height="1402" alt="Concept study for The Bath Bakery: Fizzer bucket" decoding="async"></span></div><span class="rs-num">03</span><h3 class="rs-name"><span class="ln"><span>The Bath</span></span><span class="ln"><span>Bakery</span></span></h3><p class="rs-meta"><span>03 / 10</span><span>2 concept studies</span><a href="#the-bath-bakery">See the set</a></p></div></div><div class="rs" data-k="3" data-bg="#7A3F27" data-ink="#fff1e3" style="--rbg:#7A3F27;--rink:#fff1e3"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/14-s.webp" data-srcset="img/14-s.webp 640w, img/14.webp 1122w" sizes="(max-width:900px) 80vw, 40vw" width="1122" height="1402" alt="Concept study for Kakawa: Praline collection" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/15-s.webp" data-srcset="img/15-s.webp 640w, img/15.webp 1254w" sizes="(max-width:900px) 40vw, 24vw" width="1254" height="1254" alt="Concept study for Kakawa: Heart praline" decoding="async"></span></div><span class="rs-num">04</span><h3 class="rs-name"><span class="ln"><span>Kakawa</span></span></h3><p class="rs-meta"><span>04 / 10</span><span>3 concept studies</span><a href="#kakawa">See the set</a></p></div></div><div class="rs" data-k="4" data-bg="#E8A33D" data-ink="#251400" style="--rbg:#E8A33D;--rink:#251400"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/17-s.webp" data-srcset="img/17-s.webp 640w, img/17.webp 1120w" sizes="(max-width:900px) 80vw, 40vw" width="1120" height="1400" alt="Concept study for Heist Chocolate: Apple &amp; pecan pie" decoding="async"></span><span class="chip">Concept</span></div><span class="rs-num">05</span><h3 class="rs-name"><span class="ln"><span>Heist</span></span><span class="ln"><span>Chocolate</span></span></h3><p class="rs-meta"><span>05 / 10</span><span>1 concept study</span><a href="#heist-chocolate">See the set</a></p></div></div><div class="rs" data-k="5" data-bg="#9DBBE0" data-ink="#0e1b2b" style="--rbg:#9DBBE0;--rink:#0e1b2b"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/18-s.webp" data-srcset="img/18-s.webp 640w, img/18.webp 1122w" sizes="(max-width:900px) 80vw, 40vw" width="1122" height="1402" alt="Concept study for Tamnagh Foods: Artisan cheeseboard" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/19-s.webp" data-srcset="img/19-s.webp 640w, img/19.webp 1254w" sizes="(max-width:900px) 40vw, 24vw" width="1254" height="1254" alt="Concept study for Tamnagh Foods: Blue vein" decoding="async"></span></div><span class="rs-num">06</span><h3 class="rs-name"><span class="ln"><span>Tamnagh</span></span><span class="ln"><span>Foods</span></span></h3><p class="rs-meta"><span>06 / 10</span><span>2 concept studies</span><a href="#tamnagh-foods">See the set</a></p></div></div><div class="rs" data-k="6" data-bg="#79D6A0" data-ink="#06210f" style="--rbg:#79D6A0;--rink:#06210f"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/20-s.webp" data-srcset="img/20-s.webp 640w, img/20.webp 1254w" sizes="(max-width:900px) 80vw, 40vw" width="1254" height="1254" alt="Concept study for Sue Ure Maison: Glaze study" decoding="async"></span><span class="chip">Concept</span></div><span class="rs-num">07</span><h3 class="rs-name"><span class="ln"><span>Sue Ure</span></span><span class="ln"><span>Maison</span></span></h3><p class="rs-meta"><span>07 / 10</span><span>1 concept study</span><a href="#sue-ure-maison">See the set</a></p></div></div><div class="rs" data-k="7" data-bg="#C9A8F2" data-ink="#1d0b33" style="--rbg:#C9A8F2;--rink:#1d0b33"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/21-s.webp" data-srcset="img/21-s.webp 640w, img/21.webp 1122w" sizes="(max-width:900px) 80vw, 40vw" width="1122" height="1402" alt="Concept study for Rhiannon Gill: Drip-glaze mugs" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/22-s.webp" data-srcset="img/22-s.webp 640w, img/22.webp 1254w" sizes="(max-width:900px) 40vw, 24vw" width="1254" height="1254" alt="Concept study for Rhiannon Gill: Glaze close-up" decoding="async"></span></div><span class="rs-num">08</span><h3 class="rs-name"><span class="ln"><span>Rhiannon</span></span><span class="ln"><span>Gill</span></span></h3><p class="rs-meta"><span>08 / 10</span><span>2 concept studies</span><a href="#rhiannon-gill">See the set</a></p></div></div><div class="rs" data-k="8" data-bg="#B2BC45" data-ink="#1c2003" style="--rbg:#B2BC45;--rink:#1c2003"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/23-s.webp" data-srcset="img/23-s.webp 640w, img/23.webp 1122w" sizes="(max-width:900px) 80vw, 40vw" width="1122" height="1402" alt="Concept study for The Natural Dyeworks: Natural dye knits" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/24-s.webp" data-srcset="img/24-s.webp 640w, img/24.webp 1254w" sizes="(max-width:900px) 40vw, 24vw" width="1254" height="1254" alt="Concept study for The Natural Dyeworks: Knit detail" decoding="async"></span></div><span class="rs-num">09</span><h3 class="rs-name"><span class="ln"><span>The Natural</span></span><span class="ln"><span>Dyeworks</span></span></h3><p class="rs-meta"><span>09 / 10</span><span>3 concept studies</span><a href="#the-natural-dyeworks">See the set</a></p></div></div><div class="rs" data-k="9" data-bg="#F2A3A2" data-ink="#2d0a0a" style="--rbg:#F2A3A2;--rink:#2d0a0a"><div class="rs-in"><div class="rs-img main"><span class="ph"><img data-src="img/26-s.webp" data-srcset="img/26-s.webp 640w, img/26.webp 1122w" sizes="(max-width:900px) 80vw, 40vw" width="1122" height="1402" alt="Concept study for Mima Natural Colour: Botanical dye scarves" decoding="async"></span><span class="chip">Concept</span></div><div class="rs-img sub"><span class="ph"><img data-src="img/27-s.webp" data-srcset="img/27-s.webp 640w, img/27.webp 1254w" sizes="(max-width:900px) 40vw, 24vw" width="1254" height="1254" alt="Concept study for Mima Natural Colour: Dye study" decoding="async"></span></div><span class="rs-num">10</span><h3 class="rs-name"><span class="ln"><span>Mima Natural</span></span><span class="ln"><span>Colour</span></span></h3><p class="rs-meta"><span>10 / 10</span><span>2 concept studies</span><a href="#mima-natural-colour">See the set</a></p></div></div></div>
+ <div class="wrap" id="gal"><section class="brand" id="ancestral-cosmetics" data-bg="#F6D14A" data-ink="#1c1604" data-k="0"><header><p class="idx">01 / 10</p><h3 class="split">Ancestral Cosmetics</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="0"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow soap"><span class="ph"><img src="img/01-s.webp" srcset="img/01-s.webp 640w, img/01.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>01</i>Tallow soap</figcaption></figure><figure class="fig" data-i="1"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow soap, studio light"><span class="ph"><img src="img/02-s.webp" srcset="img/02-s.webp 640w, img/02.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap, studio light" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>02</i>Tallow soap, studio light</figcaption></figure><figure class="fig" data-i="2"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Soap &amp; box"><span class="ph"><img src="img/03-s.webp" srcset="img/03-s.webp 640w, img/03.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Soap &amp; box" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>03</i>Soap &amp; box</figcaption></figure><figure class="fig" data-i="3"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Soap &amp; box, floating"><span class="ph"><img src="img/04-s.webp" srcset="img/04-s.webp 640w, img/04.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Soap &amp; box, floating" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>04</i>Soap &amp; box, floating</figcaption></figure><figure class="fig" data-i="4"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow deodorant, studio light"><span class="ph"><img src="img/05-s.webp" srcset="img/05-s.webp 640w, img/05.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow deodorant, studio light" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>05</i>Tallow deodorant, studio light</figcaption></figure><figure class="fig" data-i="5"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow deodorant, floating"><span class="ph"><img src="img/06-s.webp" srcset="img/06-s.webp 640w, img/06.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow deodorant, floating" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>06</i>Tallow deodorant, floating</figcaption></figure><figure class="fig" data-i="6"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow body cream"><span class="ph"><img src="img/07-s.webp" srcset="img/07-s.webp 640w, img/07.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow body cream" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>07</i>Tallow body cream</figcaption></figure><figure class="fig" data-i="7"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow deodorant"><span class="ph"><img src="img/08-s.webp" srcset="img/08-s.webp 640w, img/08.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow deodorant" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>08</i>Tallow deodorant</figcaption></figure><figure class="fig" data-i="8"><button class="fig-b" aria-label="Open Ancestral Cosmetics, Tallow &amp; honey balm"><span class="ph"><img src="img/09-s.webp" srcset="img/09-s.webp 640w, img/09.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow &amp; honey balm" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>09</i>Tallow &amp; honey balm</figcaption></figure></div></section><section class="brand" id="wild-edges-tallow" data-bg="#EE8B52" data-ink="#2a1002" data-k="1"><header><p class="idx">02 / 10</p><h3 class="split">Wild Edges Tallow</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="9"><button class="fig-b" aria-label="Open Wild Edges Tallow, Tallow balm"><span class="ph"><img src="img/10-s.webp" srcset="img/10-s.webp 640w, img/10.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Wild Edges Tallow: Tallow balm" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>10</i>Tallow balm</figcaption></figure><figure class="fig" data-i="10"><button class="fig-b" aria-label="Open Wild Edges Tallow, Balm duo"><span class="ph"><img src="img/11-s.webp" srcset="img/11-s.webp 640w, img/11.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for Wild Edges Tallow: Balm duo" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>11</i>Balm duo</figcaption></figure></div></section><section class="brand" id="the-bath-bakery" data-bg="#FF63A5" data-ink="#2b0016" data-k="2"><header><p class="idx">03 / 10</p><h3 class="split">The Bath Bakery</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="11"><button class="fig-b" aria-label="Open The Bath Bakery, Bath fizz"><span class="ph"><img src="img/12-s.webp" srcset="img/12-s.webp 640w, img/12.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for The Bath Bakery: Bath fizz" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>12</i>Bath fizz</figcaption></figure><figure class="fig" data-i="12"><button class="fig-b" aria-label="Open The Bath Bakery, Fizzer bucket"><span class="ph"><img src="img/13-s.webp" srcset="img/13-s.webp 640w, img/13.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for The Bath Bakery: Fizzer bucket" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>13</i>Fizzer bucket</figcaption></figure></div></section><section class="brand" id="kakawa" data-bg="#7A3F27" data-ink="#fff1e3" data-k="3"><header><p class="idx">04 / 10</p><h3 class="split">Kakawa</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="13"><button class="fig-b" aria-label="Open Kakawa, Praline collection"><span class="ph"><img src="img/14-s.webp" srcset="img/14-s.webp 640w, img/14.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for Kakawa: Praline collection" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>14</i>Praline collection</figcaption></figure><figure class="fig" data-i="14"><button class="fig-b" aria-label="Open Kakawa, Heart praline"><span class="ph"><img src="img/15-s.webp" srcset="img/15-s.webp 640w, img/15.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Kakawa: Heart praline" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>15</i>Heart praline</figcaption></figure><figure class="fig" data-i="15"><button class="fig-b" aria-label="Open Kakawa, Chocolate slabs"><span class="ph"><img src="img/16-s.webp" srcset="img/16-s.webp 640w, img/16.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for Kakawa: Chocolate slabs" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>16</i>Chocolate slabs</figcaption></figure></div></section><section class="brand" id="heist-chocolate" data-bg="#E8A33D" data-ink="#251400" data-k="4"><header><p class="idx">05 / 10</p><h3 class="split">Heist Chocolate</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="16"><button class="fig-b" aria-label="Open Heist Chocolate, Apple &amp; pecan pie"><span class="ph"><img src="img/17-s.webp" srcset="img/17-s.webp 640w, img/17.webp 1120w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1120" height="1400" alt="Concept study for Heist Chocolate: Apple &amp; pecan pie" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>17</i>Apple &amp; pecan pie</figcaption></figure></div></section><section class="brand" id="tamnagh-foods" data-bg="#9DBBE0" data-ink="#0e1b2b" data-k="5"><header><p class="idx">06 / 10</p><h3 class="split">Tamnagh Foods</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="17"><button class="fig-b" aria-label="Open Tamnagh Foods, Artisan cheeseboard"><span class="ph"><img src="img/18-s.webp" srcset="img/18-s.webp 640w, img/18.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for Tamnagh Foods: Artisan cheeseboard" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>18</i>Artisan cheeseboard</figcaption></figure><figure class="fig" data-i="18"><button class="fig-b" aria-label="Open Tamnagh Foods, Blue vein"><span class="ph"><img src="img/19-s.webp" srcset="img/19-s.webp 640w, img/19.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Tamnagh Foods: Blue vein" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>19</i>Blue vein</figcaption></figure></div></section><section class="brand" id="sue-ure-maison" data-bg="#79D6A0" data-ink="#06210f" data-k="6"><header><p class="idx">07 / 10</p><h3 class="split">Sue Ure Maison</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="19"><button class="fig-b" aria-label="Open Sue Ure Maison, Glaze study"><span class="ph"><img src="img/20-s.webp" srcset="img/20-s.webp 640w, img/20.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Sue Ure Maison: Glaze study" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>20</i>Glaze study</figcaption></figure></div></section><section class="brand" id="rhiannon-gill" data-bg="#C9A8F2" data-ink="#1d0b33" data-k="7"><header><p class="idx">08 / 10</p><h3 class="split">Rhiannon Gill</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="20"><button class="fig-b" aria-label="Open Rhiannon Gill, Drip-glaze mugs"><span class="ph"><img src="img/21-s.webp" srcset="img/21-s.webp 640w, img/21.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for Rhiannon Gill: Drip-glaze mugs" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>21</i>Drip-glaze mugs</figcaption></figure><figure class="fig" data-i="21"><button class="fig-b" aria-label="Open Rhiannon Gill, Glaze close-up"><span class="ph"><img src="img/22-s.webp" srcset="img/22-s.webp 640w, img/22.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Rhiannon Gill: Glaze close-up" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>22</i>Glaze close-up</figcaption></figure></div></section><section class="brand" id="the-natural-dyeworks" data-bg="#B2BC45" data-ink="#1c2003" data-k="8"><header><p class="idx">09 / 10</p><h3 class="split">The Natural Dyeworks</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="22"><button class="fig-b" aria-label="Open The Natural Dyeworks, Natural dye knits"><span class="ph"><img src="img/23-s.webp" srcset="img/23-s.webp 640w, img/23.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for The Natural Dyeworks: Natural dye knits" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>23</i>Natural dye knits</figcaption></figure><figure class="fig" data-i="23"><button class="fig-b" aria-label="Open The Natural Dyeworks, Knit detail"><span class="ph"><img src="img/24-s.webp" srcset="img/24-s.webp 640w, img/24.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for The Natural Dyeworks: Knit detail" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>24</i>Knit detail</figcaption></figure><figure class="fig" data-i="24"><button class="fig-b" aria-label="Open The Natural Dyeworks, Scented sachets"><span class="ph"><img src="img/25-s.webp" srcset="img/25-s.webp 640w, img/25.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for The Natural Dyeworks: Scented sachets" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>25</i>Scented sachets</figcaption></figure></div></section><section class="brand" id="mima-natural-colour" data-bg="#F2A3A2" data-ink="#2d0a0a" data-k="9"><header><p class="idx">10 / 10</p><h3 class="split">Mima Natural Colour</h3><span class="chip big">Concept</span></header><div class="grid"><figure class="fig" data-i="25"><button class="fig-b" aria-label="Open Mima Natural Colour, Botanical dye scarves"><span class="ph"><img src="img/26-s.webp" srcset="img/26-s.webp 640w, img/26.webp 1122w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1122" height="1402" alt="Concept study for Mima Natural Colour: Botanical dye scarves" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>26</i>Botanical dye scarves</figcaption></figure><figure class="fig" data-i="26"><button class="fig-b" aria-label="Open Mima Natural Colour, Dye study"><span class="ph"><img src="img/27-s.webp" srcset="img/27-s.webp 640w, img/27.webp 1254w" sizes="(max-width:700px) 50vw, (max-width:1100px) 33vw, 25vw" width="1254" height="1254" alt="Concept study for Mima Natural Colour: Dye study" loading="lazy" decoding="async"></span><span class="chip">Concept</span></button><figcaption><i>27</i>Dye study</figcaption></figure></div></section></div>
+</section>
+
+<section class="sec crafts" data-bg="#1b1511" data-ink="#f4ece1" id="crafts">
+ <div class="wrap">
+  <p class="k">What we make</p>
+  <h2>Nine crafts, <em>one standard.</em></h2>
+  <ol><li><span>01</span><b>Product visuals</b><i>Hero imagery</i></li><li><span>02</span><b>Brand sample sets</b><i>Full visual sets</i></li><li><span>03</span><b>Brand films</b><i>Cinematic eye</i></li><li><span>04</span><b>Campaign &amp; social</b><i>Ongoing content</i></li><li><span>05</span><b>Ad creatives</b><i>Performance</i></li><li><span>06</span><b>Packaging &amp; mockups</b><i>Shelf-ready</i></li><li><span>07</span><b>Brand identity</b><i>Foundations</i></li><li><span>08</span><b>Email design</b><i>Inbox craft</i></li><li><span>09</span><b>Websites</b><i>Like this one</i></li></ol>
+  <p class="film">Brand films are the one craft that never comes free. Films with a cinematic eye are quoted on their own, always.</p>
+ </div>
+</section>
+
+<section class="sec" data-bg="#0c0907" data-ink="#f4ece1" id="box">
+ <div class="wrap box">
+  <div>
+   <p class="k">The Locked Box</p>
+   <h2>A single <em>surprise.</em></h2>
+   <p class="t">Reserved for those who say yes. It opens with any yes, whatever form the work takes. That is all we will say about it. Some things should arrive, not be described.</p>
+  </div>
+  <div class="box-img" id="boxi"><img src="img/box-s.webp" srcset="img/box-s.webp 640w, img/box.webp 1120w" sizes="(max-width:900px) 92vw, 540px" width="1120" height="1400" alt="The AION Locked Box, sealed" loading="lazy" decoding="async"></div>
+ </div>
+</section>
+
+<section class="sec contact" data-bg="#FF6B4A" data-ink="#240a03" id="contact">
+ <div class="wrap">
+  <p class="k">Say hello</p>
+  <h2>One product. That is all we ask for.</h2>
+  <a class="mail mag" href="mailto:hello.aioncreative@gmail.com">hello.aioncreative@gmail.com</a>
+  <p class="s">Send a line about what you make and a photo or two. The next thing you receive from us is a full concept set: free, upfront, ours to prove.</p>
+  <button class="btn ghost mag" id="copy" type="button">Copy email</button>
+ </div>
+</section>
+</main>
+<footer data-bg="#FF6B4A" data-ink="#240a03"><div class="wrap"><span>AION</span><span>Craft, made unforgettable</span><span>hello.aioncreative@gmail.com</span></div></footer>
+
+<nav class="dock" id="dock" aria-label="Jump to a colour"><a class="dk" href="#ancestral-cosmetics" data-k="0" style="--c:#F6D14A" aria-label="Ancestral Cosmetics" title="Ancestral Cosmetics"></a><a class="dk" href="#wild-edges-tallow" data-k="1" style="--c:#EE8B52" aria-label="Wild Edges Tallow" title="Wild Edges Tallow"></a><a class="dk" href="#the-bath-bakery" data-k="2" style="--c:#FF63A5" aria-label="The Bath Bakery" title="The Bath Bakery"></a><a class="dk" href="#kakawa" data-k="3" style="--c:#7A3F27" aria-label="Kakawa" title="Kakawa"></a><a class="dk" href="#heist-chocolate" data-k="4" style="--c:#E8A33D" aria-label="Heist Chocolate" title="Heist Chocolate"></a><a class="dk" href="#tamnagh-foods" data-k="5" style="--c:#9DBBE0" aria-label="Tamnagh Foods" title="Tamnagh Foods"></a><a class="dk" href="#sue-ure-maison" data-k="6" style="--c:#79D6A0" aria-label="Sue Ure Maison" title="Sue Ure Maison"></a><a class="dk" href="#rhiannon-gill" data-k="7" style="--c:#C9A8F2" aria-label="Rhiannon Gill" title="Rhiannon Gill"></a><a class="dk" href="#the-natural-dyeworks" data-k="8" style="--c:#B2BC45" aria-label="The Natural Dyeworks" title="The Natural Dyeworks"></a><a class="dk" href="#mima-natural-colour" data-k="9" style="--c:#F2A3A2" aria-label="Mima Natural Colour" title="Mima Natural Colour"></a></nav>
+<dialog id="lb"><div class="lb"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous">&lsaquo;</button><button class="nx" aria-label="Next">&rsaquo;</button><div><img id="lbi" alt=""><p id="lbc"></p></div></div></dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function(){
+var P=[["01", "Ancestral Cosmetics", "Tallow soap", 1254, 1254], ["02", "Ancestral Cosmetics", "Tallow soap, studio light", 1254, 1254], ["03", "Ancestral Cosmetics", "Soap & box", 1254, 1254], ["04", "Ancestral Cosmetics", "Soap & box, floating", 1254, 1254], ["05", "Ancestral Cosmetics", "Tallow deodorant, studio light", 1254, 1254], ["06", "Ancestral Cosmetics", "Tallow deodorant, floating", 1254, 1254], ["07", "Ancestral Cosmetics", "Tallow body cream", 1254, 1254], ["08", "Ancestral Cosmetics", "Tallow deodorant", 1254, 1254], ["09", "Ancestral Cosmetics", "Tallow & honey balm", 1254, 1254], ["10", "Wild Edges Tallow", "Tallow balm", 1254, 1254], ["11", "Wild Edges Tallow", "Balm duo", 1122, 1402], ["12", "The Bath Bakery", "Bath fizz", 1254, 1254], ["13", "The Bath Bakery", "Fizzer bucket", 1122, 1402], ["14", "Kakawa", "Praline collection", 1122, 1402], ["15", "Kakawa", "Heart praline", 1254, 1254], ["16", "Kakawa", "Chocolate slabs", 1122, 1402], ["17", "Heist Chocolate", "Apple & pecan pie", 1120, 1400], ["18", "Tamnagh Foods", "Artisan cheeseboard", 1122, 1402], ["19", "Tamnagh Foods", "Blue vein", 1254, 1254], ["20", "Sue Ure Maison", "Glaze study", 1254, 1254], ["21", "Rhiannon Gill", "Drip-glaze mugs", 1122, 1402], ["22", "Rhiannon Gill", "Glaze close-up", 1254, 1254], ["23", "The Natural Dyeworks", "Natural dye knits", 1122, 1402], ["24", "The Natural Dyeworks", "Knit detail", 1254, 1254], ["25", "The Natural Dyeworks", "Scented sachets", 1122, 1402], ["26", "Mima Natural Colour", "Botanical dye scarves", 1122, 1402], ["27", "Mima Natural Colour", "Dye study", 1254, 1254]],BR=[["Ancestral Cosmetics", "#F6D14A", "#1c1604"], ["Wild Edges Tallow", "#EE8B52", "#2a1002"], ["The Bath Bakery", "#FF63A5", "#2b0016"], ["Kakawa", "#7A3F27", "#fff1e3"], ["Heist Chocolate", "#E8A33D", "#251400"], ["Tamnagh Foods", "#9DBBE0", "#0e1b2b"], ["Sue Ure Maison", "#79D6A0", "#06210f"], ["Rhiannon Gill", "#C9A8F2", "#1d0b33"], ["The Natural Dyeworks", "#B2BC45", "#1c2003"], ["Mima Natural Colour", "#F2A3A2", "#2d0a0a"]];
+var root=document.documentElement,$=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var N=BR.length,meta=$('meta[name=theme-color]');
+function hex(h){return[parseInt(h.substr(1,2),16)/255,parseInt(h.substr(3,2),16)/255,parseInt(h.substr(5,2),16)/255]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+/* ---------- theme: the one place colour changes ---------- */
+var C={bg:hex(BR[0][1]),ink:hex(BR[0][2])},theme={bg:BR[0][1],ink:BR[0][2]};
+function setTheme(bg,ink,d){if(theme.bg===bg&&theme.ink===ink)return;theme.bg=bg;theme.ink=ink;d=rm?0:(d==null?.9:d);
+ gsap.to(root,{'--bg':bg,'--ink':ink,duration:d,ease:'power2.out',overwrite:'auto'});
+ var nb=hex(bg),ni=hex(ink);gsap.to(C.bg,{0:nb[0],1:nb[1],2:nb[2],duration:d,ease:'power2.out',overwrite:'auto'});gsap.to(C.ink,{0:ni[0],1:ni[1],2:ni[2],duration:d,overwrite:'auto'});
+ if(meta)meta.setAttribute('content',bg)}
+/* ---------- smooth scroll ---------- */
+var lenis=null;
+if(!rm){lenis=new Lenis({lerp:.09,smoothWheel:true,autoRaf:false});gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);lenis.on('scroll',function(){ScrollTrigger.update()})}
+else document.documentElement.classList.add('rm');
+gsap.registerPlugin(ScrollTrigger);
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=$(id)||(id==='#top'?document.body:null);if(!t)return;e.preventDefault();if(lenis)lenis.scrollTo(id==='#top'?0:t,{duration:1.6,offset:id==='#work'?-0:0});else t.scrollIntoView()})});
+/* ---------- hero ---------- */
+var hs=$$('.hs'),hd=$$('.hd'),cur=0,hold=false,heroOn=true,capEl=$('#hcap');
+var hasCap=BR.map(function(b,i){var p=P.filter(function(x){return x[1]===b[0]})[0];return p?p[2]+', '+b[0]:b[0]});
+function showHero(k,instant){if(k===cur&&!instant)return;var prev=hs[cur],nx=hs[k],ii=$('.ii',nx);
+ hd.forEach(function(e,i){e.classList.toggle('on',i===k)});
+ if(instant||rm){hs.forEach(function(e,i){e.classList.toggle('on',i===k);e.style.clipPath=''});cur=k;capEl.textContent=hasCap[k];if(heroOn)setTheme(BR[k][1],BR[k][2]);return}
+ gsap.set(nx,{zIndex:2,clipPath:'inset(100% 0% 0% 0%)'});gsap.set(ii,{scale:1.3});
+ gsap.to(nx,{clipPath:'inset(0% 0% 0% 0%)',duration:1.1,ease:'power4.inOut',onComplete:function(){prev.classList.remove('on');prev.style.clipPath='';gsap.set(prev,{zIndex:1});nx.classList.add('on');nx.style.clipPath='';}});
+ gsap.to(ii,{scale:1,duration:1.6,ease:'power3.out'});
+ gsap.fromTo(capEl,{yPercent:120,rotate:-10,opacity:0},{yPercent:0,rotate:-4,opacity:1,duration:.8,delay:.45,ease:'back.out(1.6)'});capEl.textContent=hasCap[k];
+ cur=k;if(heroOn)setTheme(BR[k][1],BR[k][2],1.1)}
+hd.forEach(function(d){d.addEventListener('click',function(){showHero(+d.dataset.k);hold=true;setTimeout(function(){hold=false},10000)})});
+capEl.textContent=hasCap[0];
+if(!rm)setInterval(function(){if(heroOn&&!hold&&!document.hidden)showHero((cur+1)%N)},4200);
+/* intro */
+if(!rm){gsap.set('#h1 .w>span',{yPercent:115});gsap.set(['.k','#lead','#hrow','.scrollcue'],{opacity:0,y:20});gsap.set('#frame',{clipPath:'inset(0 0 100% 0 round 30px)'});gsap.set(['#hcap','#hdots'],{opacity:0});
+ var it=gsap.timeline({delay:.15,defaults:{ease:'power4.out'}});
+ it.to('.k',{opacity:1,y:0,duration:.8}).to('#h1 .w>span',{yPercent:0,duration:1.3,stagger:.09},'<.1').to('#frame',{clipPath:'inset(0 0 0% 0 round 30px)',duration:1.4,ease:'power4.inOut',clearProps:'clipPath'},'<.2').to(['#lead','#hrow','.scrollcue'],{opacity:1,y:0,duration:1,stagger:.12},'<.5').to(['#hcap','#hdots'],{opacity:1,duration:.8},'<.3')}
+/* ---------- WebGL colour field (hero only) ---------- */
+(function(){var cv=$('#gl'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl){cv.style.display='none';return}
+ var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ var fs='precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 c0,c1,c2;float h(vec2 s){return fract(sin(dot(s,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 uv=gl_FragCoord.xy/r;float a=r.x/r.y;vec2 q=(uv-.5)*vec2(a,1.);float f=0.;for(int i=0;i<5;i++){float fi=float(i);vec2 c=vec2(sin(t*.25+fi*1.9)*.55*a,cos(t*.21+fi*2.4)*.42);f+=.055/(dot(q-c,q-c)+.025);}vec2 mq=(m-.5)*vec2(a,1.);f+=.1/(dot(q-mq,q-mq)+.012);float s=smoothstep(.9,2.4,f);vec3 col=mix(c0,c1,s);col=mix(col,c2,smoothstep(2.6,5.,f)*.9);col+=(h(gl_FragCoord.xy+t)-.5)*.03;gl_FragColor=vec4(col,1.);}';
+ function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+ var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.style.display='none';return}
+ gl.useProgram(pr);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ var U=function(n){return gl.getUniformLocation(pr,n)},ur=U('r'),ut=U('t'),um=U('m'),u0=U('c0'),u1=U('c1'),u2=U('c2');
+ var sc=fine?.5:.4,mx=.7,my=.5,tx=.7,ty=.5,vis=true,t0=performance.now();
+ function size(){var w=Math.max(2,Math.round(cv.clientWidth*sc)),h=Math.max(2,Math.round(cv.clientHeight*sc));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}}
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+ $('#hero').addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height});
+ var white=[1,1,1];
+ function draw(){if(!vis||document.hidden)return;size();var t=rm?3:(performance.now()-t0)/1000;mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+  var c0=C.bg,c1=mixc(C.bg,white,.34),c2=mixc(C.bg,C.ink,.2);
+  gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,t);gl.uniform2f(um,mx,my);gl.uniform3f(u0,c0[0],c0[1],c0[2]);gl.uniform3f(u1,c1[0],c1[1],c1[2]);gl.uniform3f(u2,c2[0],c2[1],c2[2]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ gsap.ticker.add(draw)})();
+/* hero scroll-away + frame parallax */
+if(!rm){gsap.to('#frame',{yPercent:-8,rotate:-2,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});gsap.to('.hero-in > div:first-child',{yPercent:-14,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 20%',scrub:true}});
+ if(fine){var fr=$('#frame'),qx=gsap.quickTo('#stage',"x",{duration:.8,ease:'power3'}),qy=gsap.quickTo('#stage',"y",{duration:.8,ease:'power3'});$('#hero').addEventListener('pointermove',function(e){qx((e.clientX/innerWidth-.5)*-26);qy((e.clientY/innerHeight-.5)*-18)})}}
+/* ---------- marquee ---------- */
+(function(){var el=$('#mq'),unit='<span><b>&#9679;</b>Free concept set, upfront</span><span><b>&#9679;</b>Pay what it is worth</span><span><b>&#9679;</b>One product is all we ask</span>';el.innerHTML=unit+unit+unit+unit;var x=0,half=0;
+ function meas(){half=el.scrollWidth/2}meas();addEventListener('resize',meas);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(meas);
+ if(rm)return;gsap.ticker.add(function(t,dt){var v=lenis?Math.abs(lenis.velocity):0;x-=(.06+v*.05)*dt;if(x<-half)x+=half;el.style.transform='translate3d('+x+'px,0,0)'})})();
+var reelOn=false;
+/* ---------- steps ---------- */
+if(!rm){$$('#steps li').forEach(function(li){var b=$('b',li),rest=$$('h4,p',li);gsap.set(li,{'--p':0});gsap.set(b,{yPercent:40,opacity:0});gsap.set(rest,{y:24,opacity:0});
+ ScrollTrigger.create({trigger:li,start:'top 82%',once:true,onEnter:function(){var tl=gsap.timeline({defaults:{ease:'power4.out'}});tl.to(li,{'--p':1,duration:1.1,ease:'power3.inOut'}).to(b,{yPercent:0,opacity:1,duration:1.1},'<.15').to(rest,{y:0,opacity:1,duration:.9,stagger:.1},'<.25')}})});
+ $$('h2,.k,.note,.film,.contact .s').filter(function(el){return !el.closest('#hero')}).forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})})}
+/* ---------- the reel (pinned colour scrub) ---------- */
+var slides=$$('.rs'),reelEl=$('#reel'),loaded={};
+function ensure(i){for(var j=Math.max(0,i-1);j<=i+2&&j<N;j++){if(loaded[j])continue;loaded[j]=1;$$('img[data-src]',slides[j]).forEach(function(im){im.sizes=im.getAttribute('sizes');im.srcset=im.dataset.srcset;im.src=im.dataset.src})}}
+ensure(0);ensure(1);ScrollTrigger.create({trigger:'#reel',start:'top 150%',once:true,onEnter:function(){ensure(2)}});
+function reelTheme(i){if(!reelOn)return;setTheme(BR[i][1],BR[i][2],.5);setDock(i)}
+if(!rm){
+ var T=0,starts=[0];
+ var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:reelEl,start:'top top',end:'+='+(N*110)+'%',pin:true,scrub:.6,anticipatePin:1,
+  onToggle:function(s){reelOn=s.isActive;if(s.isActive)reelTheme(ri)},
+  onUpdate:function(){var tt=tl.time(),i=0;for(var j=1;j<N;j++){if(tt>=starts[j]+.45)i=j}if(i!==ri){ri=i;reelTheme(i);ensure(i)}}}});
+ var ri=0;
+ slides.forEach(function(s,i){var main=$('.rs-img.main img',s),sub=$('.rs-img.sub',s),nm=$$('.rs-name .ln span',s),meta=$('.rs-meta',s),num=$('.rs-num',s);
+  if(i>0){T+=1.0;starts[i]=T;tl.fromTo(s,{clipPath:'circle(0vmax at 50% 78%)'},{clipPath:'circle(115vmax at 50% 78%)',duration:1,ease:'power2.inOut'},T);
+   tl.fromTo(main,{scale:1.35},{scale:1,duration:1.2,ease:'power2.out'},T);
+   if(sub)tl.fromTo(sub,{yPercent:60,rotate:12,opacity:0},{yPercent:0,rotate:4,opacity:1,duration:1,ease:'power3.out'},T+.25);
+   tl.fromTo(nm,{yPercent:110},{yPercent:0,duration:.8,stagger:.08,ease:'power4.out'},T+.35);
+   tl.fromTo(meta,{opacity:0,y:20},{opacity:1,y:0,duration:.6},T+.6);tl.fromTo(num,{xPercent:-25,opacity:0},{xPercent:0,opacity:.28,duration:1,ease:'power3.out'},T+.1);T+=1}
+  else{gsap.set(nm,{yPercent:0})}
+  T+=.15});
+ tl.to({},{duration:.4});
+}
+/* ---------- section colours ---------- */
+$$('[data-bg]').forEach(function(s){if(s.classList.contains('rs'))return;ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:function(self){if(self.isActive&&!reelOn){setTheme(s.dataset.bg,s.dataset.ink);if(s.classList.contains('brand'))setDock(+s.dataset.k);else setDock(-1)}}})});
+ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom 55%',onToggle:function(s){heroOn=s.isActive;if(heroOn)setTheme(BR[cur][1],BR[cur][2])}});
+var dock=$('#dock'),dks=$$('.dk');function setDock(k){dks.forEach(function(d,i){d.classList.toggle('on',i===k)})}
+ScrollTrigger.create({trigger:'#gal',start:'top 70%',end:'bottom 60%',onToggle:function(s){dock.classList.toggle('show',s.isActive)}});
+/* ---------- gallery reveals ---------- */
+if(!rm){ScrollTrigger.batch('.fig',{start:'top 92%',once:true,onEnter:function(els){gsap.fromTo(els.map(function(f){return $('.fig-b',f)}),{clipPath:'inset(14% 14% 14% 14% round 20px)',opacity:0,y:50},{clipPath:'inset(0% 0% 0% 0% round 20px)',opacity:1,y:0,duration:1.2,stagger:.1,ease:'power4.out',clearProps:'clipPath'});gsap.from(els.map(function(f){return $('img',f)}),{scale:1.35,duration:1.6,stagger:.1,ease:'power3.out'});gsap.from(els.map(function(f){return $('figcaption',f)}),{opacity:0,y:12,duration:.8,delay:.5,stagger:.1})}});
+ $$('.brand h3').forEach(function(h){gsap.from(h,{yPercent:40,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 90%',once:true}})})}
+/* ---------- crafts, box ---------- */
+if(!rm){$$('.crafts li').forEach(function(li,i){gsap.from(li,{y:50,opacity:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:li,start:'top 94%',once:true}})});
+ gsap.to('#boxi img',{scale:1,ease:'none',scrollTrigger:{trigger:'#boxi',start:'top bottom',end:'bottom 30%',scrub:true}});
+ var bx=$('#boxi');if(fine)bx.addEventListener('pointermove',function(e){var r=bx.getBoundingClientRect();bx.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');bx.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+ else gsap.fromTo(bx,{'--my':'20%'},{'--my':'80%',ease:'none',scrollTrigger:{trigger:bx,start:'top bottom',end:'bottom top',scrub:true}})}
+/* ---------- magnetic + cursor + tilt ---------- */
+if(fine&&!rm){
+ $$('.mag').forEach(function(b){var xt=gsap.quickTo(b,'x',{duration:.6,ease:'power3'}),yt=gsap.quickTo(b,'y',{duration:.6,ease:'power3'}),rt=gsap.quickTo(b,'rotation',{duration:.6,ease:'power3'});
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);xt(dx*.3);yt(dy*.35);rt(dx/r.width*5)});
+  b.addEventListener('pointerleave',function(){gsap.to(b,{x:0,y:0,rotation:0,duration:1.1,ease:'elastic.out(1,.35)'})})});
+ var cu=$('#cur'),cx=0,cy=0,mx=0,my=0,qx=gsap.quickTo(cu,'x',{duration:.35,ease:'power3'}),qy=gsap.quickTo(cu,'y',{duration:.35,ease:'power3'});
+ addEventListener('pointermove',function(e){cu.classList.add('on');qx(e.clientX);qy(e.clientY)},{passive:true});
+ document.addEventListener('pointerleave',function(){cu.classList.remove('on')});
+ document.addEventListener('pointerover',function(e){var t=e.target;cu.classList.toggle('view',!!(t.closest&&(t.closest('.fig-b')||t.closest('.rs-img'))));cu.classList.toggle('link',!!(t.closest&&t.closest('a,button')&&!t.closest('.fig-b')))});
+ $$('.fig-b').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*8).toFixed(2)+'deg');b.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});b.addEventListener('pointerleave',function(){b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')})})}
+/* ---------- lightbox ---------- */
+var lb=$('#lb'),li=$('#lbi'),lc=$('#lbc'),at=0;
+function openLb(i){at=(i+P.length)%P.length;var p=P[at];li.style.animation='none';void li.offsetWidth;li.style.animation='';li.src='img/'+p[0]+'.webp';li.width=p[3];li.height=p[4];li.alt='Concept study for '+p[1]+': '+p[2];lc.textContent='Concept. '+p[1]+', '+p[2];if(!lb.open){lb.showModal();if(lenis)lenis.stop()}}
+function closeLb(){lb.close()}
+lb.addEventListener('close',function(){if(lenis)lenis.start()});
+$$('.fig').forEach(function(f){$('.fig-b',f).addEventListener('click',function(){openLb(+f.dataset.i)})});
+$('.x',lb).onclick=closeLb;$('.pv',lb).onclick=function(){openLb(at-1)};$('.nx',lb).onclick=function(){openLb(at+1)};
+lb.addEventListener('click',function(e){if(e.target.classList.contains('lb'))closeLb()});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')openLb(at-1);if(e.key==='ArrowRight')openLb(at+1)});
+var tx0=0;lb.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>50)openLb(at+(d<0?1:-1))});
+/* ---------- copy ---------- */
+$('#copy').onclick=function(){var b=this,m='hello.aioncreative@gmail.com';(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent=m});setTimeout(function(){b.textContent='Copy email'},2200)};
+addEventListener('load',function(){ScrollTrigger.refresh()});var rt;document.addEventListener('load',function(){clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},250)},true);window.__t=function(){return JSON.stringify({reelOn:reelOn,theme:theme,y:scrollY})};
+})();
+</script>
+</body>
+</html>
