@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta name="robots" content="noindex,follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AION Creative — An interactive studio book</title>
+<meta name="description" content="AION Creative. A small studio building visual worlds around the things you make by hand. Open the book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#c98a3d}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:#000;color:#e8e4dc;overflow:hidden;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;display:block;width:100%;height:100%;background:#000}
+.load{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6d6963;transition:opacity .6s}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:40;background-image:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,0,0,0.42) 100%),url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.07 0"/></filter><rect width="240" height="240" filter="url(%23n)"/></svg>');background-size:cover,240px}
+.chrome{position:fixed;inset:0;pointer-events:none;z-index:50}
+.brandmark{position:absolute;top:28px;left:36px;display:flex;align-items:center;gap:12px}
+.brandmark .dot{width:26px;height:26px;border-radius:50%;border:2px solid #e8ddcb;position:relative}
+.brandmark .dot::after{content:"";position:absolute;inset:5px;background:var(--amber);border-radius:50%}
+.brandmark span{font-family:'Inter',sans-serif;font-size:20px;letter-spacing:.08em;font-weight:700;color:#f4f2ec}
+.headline{position:absolute;top:13%;left:7%;max-width:520px;transition:opacity .5s,transform .5s}
+.headline h1{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(28px,4.2vw,52px);line-height:1.06;color:#f4f2ee}
+.headline p{margin-top:16px;font-size:14px;color:#9b968d}
+body.exploring .headline{opacity:0;transform:translateY(-8px)}
+.touch-btn{pointer-events:auto;position:absolute;top:26px;right:36px;background:#f5f3ee;color:#111;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;padding:12px 22px;border-radius:999px;transition:transform .25s}
+.touch-btn:hover{transform:translateY(-2px)}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d7871;transition:opacity .5s;white-space:nowrap}
+body.exploring .hint{opacity:0}
+.pager{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;pointer-events:auto;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d7871;opacity:0;transition:opacity .5s}
+body.exploring .pager{opacity:1}
+.pager button{pointer-events:auto;background:none;border:1px solid #3d3a35;color:#cfc9be;font:inherit;font-size:14px;width:34px;height:34px;border-radius:50%;cursor:pointer;transition:background .2s,color .2s}
+.pager button:hover{background:#262421;color:#f4f2ec}
+.pager button:disabled{opacity:.25;cursor:default;background:none}
+.dots{display:flex;gap:7px}.pager span{white-space:nowrap}
+.dots i{width:5px;height:5px;border-radius:50%;background:#413d37;transition:background .3s}
+.dots i.on{background:var(--amber)}
+@media (max-width:720px){.pager{gap:6px;font-size:10px;letter-spacing:.1em}.pager span{white-space:nowrap}.brandmark{top:18px;left:18px}.touch-btn{top:16px;right:18px;padding:10px 16px;font-size:12px}.headline{top:11%;left:6%}}
+</style></head>
+<body>
+<canvas id="gl"></canvas><div id="grain"></div>
+<div class="chrome">
+  <div class="brandmark"><div class="dot"></div><span>AION</span></div>
+  <div class="headline"><h1>An interactive studio<br>you can explore</h1><p>Open the book. Click its pages to turn them.</p></div>
+  <a class="touch-btn" href="mailto:hello.aioncreative@gmail.com">Get in Touch</a>
+  <div class="hint" id="hint">Click the book to open</div>
+  <div class="load" id="load"></div>
+  <div class="pager">
+    <button id="prevBtn" aria-label="Previous page">&#8592;</button>
+    <div class="dots" id="dots"></div>
+    <span id="pageLabel">Cover</span>
+    <button id="nextBtn" aria-label="Next page">&#8594;</button>
+  </div>
+</div>
+<noscript><p style="position:fixed;top:40%;width:100%;text-align:center;color:#ccc">AION Creative. hello.aioncreative@gmail.com</p></noscript>
+<script>
+(function(){
+"use strict";
+var N=7,NF=14,TOTAL=N*NF+1;
+var canvas=document.getElementById('gl'),ctx=canvas.getContext('2d');
+var portrait=false,set='land',frames=[],loaded=0,okFrames={};
+var FW=1280,FH=720;
+// contents hit areas (fractions of frame): row boundaries y, page x range
+var HIT={land:{y:[0.2558,0.3048,0.3583,0.4169,0.4812,0.5523,0.6312],x0:0.4915,x1:0.8475},
+         port:{y:[0.4031,0.4294,0.4575,0.4878,0.5205,0.5558,0.594],x0:0.1329,x1:0.8671}};
+var cur=0,pos=0,target=0;
+var namesLand=['Cover','Contents','The studio','What we make','Concept work','Locked Box','Say hello','The end'];
+var namesPort=['Cover','Contents','How it works','What we make','Concept work','Locked Box','Say hello','The end'];
+var dots=document.getElementById('dots'),label=document.getElementById('pageLabel'),loadEl=document.getElementById('load');
+for(var i=0;i<N;i++)dots.appendChild(document.createElement('i'));
+
+function pick(){
+  var p=innerWidth/innerHeight<0.95;
+  var ns=p?'port':'land';
+  if(ns!==set||!frames.length){set=ns;portrait=p;FW=p?720:1280;FH=p?1280:720;startLoad();}
+  resize();
+}
+function resize(){
+  var dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);
+}
+function startLoad(){
+  frames=new Array(TOTAL);loaded=0;okFrames={};
+  var mySet=set,idx=0;
+  // load order: 0, then sequential; keep a few parallel
+  function next(){
+    if(mySet!==set||idx>=TOTAL)return;
+    var f=idx++;var im=new Image();
+    im.onload=function(){frames[f]=im;okFrames[f]=1;loaded++;progress();next();};
+    im.onerror=function(){loaded++;progress();next();};
+    im.src='frames/'+mySet+'/f'+('00'+f).slice(-3)+'.webp';
+  }
+  for(var k=0;k<4;k++)next();
+}
+function progress(){
+  loadEl.textContent=loaded<TOTAL?('Loading '+Math.round(loaded/TOTAL*100)+'%'):'';
+  loadEl.style.opacity=loaded<TOTAL?1:0;
+}
+function ready(f){return !!frames[Math.max(0,Math.min(TOTAL-1,f))];}
+function stateFrame(c){return c*NF;}
+
+// cover-fit mapping
+function map(){var s=canvas.width/FW;var oy=(canvas.height>=FH*s)?(canvas.height-FH*s):(canvas.height-FH*s)/2;return {s:s,ox:0,oy:oy};}
+function draw(){
+  var m=map(),a=Math.min(TOTAL-1,Math.max(0,Math.floor(pos))),fr=pos-a;
+  var A=frames[a];
+  ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(!A){return;}
+  ctx.globalAlpha=1;ctx.drawImage(A,m.ox,m.oy,FW*m.s,FH*m.s);
+  var B=frames[a+1];
+  if(B&&fr>0.001){ctx.globalAlpha=fr;ctx.drawImage(B,m.ox,m.oy,FW*m.s,FH*m.s);ctx.globalAlpha=1;}
+}
+var last=0;
+function loop(t){
+  requestAnimationFrame(loop);
+  var dt=Math.min((t-last)/1000,0.05);last=t;
+  var tf=stateFrame(target);
+  if(Math.abs(pos-tf)>0.001){
+    var dir=tf>pos?1:-1;
+    var sp=Math.abs(tf-pos)>NF*1.5?NF*3.2:NF*1.3; // frames per second
+    var np=pos+dir*sp*dt;
+    // do not run past what is loaded
+    var need=Math.ceil(dir>0?np+1:np);
+    if(dir>0&&!ready(Math.min(TOTAL-1,need))){np=pos;}
+    if((dir>0&&np>tf)||(dir<0&&np<tf))np=tf;
+    pos=np;
+  }
+  draw();
+}
+function flipTo(t){
+  t=Math.max(0,Math.min(N,t));if(t===cur)return;
+  cur=t;target=t;ui();
+}
+function ui(){
+  document.body.classList.toggle('exploring',cur>0);
+  [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i<cur);});
+  var nm=portrait?namesPort:namesLand;
+  label.textContent=nm[Math.min(cur,nm.length-1)];
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===N;
+}
+document.getElementById('nextBtn').addEventListener('click',function(){flipTo(cur+1);});
+document.getElementById('prevBtn').addEventListener('click',function(){flipTo(cur-1);});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')flipTo(cur+1);if(e.key==='ArrowLeft')flipTo(cur-1);});
+addEventListener('resize',pick);
+
+canvas.addEventListener('pointerdown',function(e){
+  var dpr=canvas.width/innerWidth,m=map();
+  var fx=((e.clientX*dpr)-m.ox)/(FW*m.s),fy=((e.clientY*dpr)-m.oy)/(FH*m.s);
+  if(cur===0){flipTo(1);return;}
+  var h=HIT[set];
+  if(cur===1&&Math.abs(pos-stateFrame(1))<0.5&&fx>h.x0&&fx<h.x1&&fy>=h.y[0]&&fy<h.y[6]){
+    var targets=[2,2,3,4,5,6];
+    for(var c=0;c<6;c++){if(fy>=h.y[c]&&fy<h.y[c+1]){flipTo(targets[c]);return;}}
+  }
+  if(fx>(set==='land'?0.5:0.5))flipTo(cur+1);else flipTo(cur-1);
+});
+var tx=null,ty=null;
+canvas.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+canvas.addEventListener('touchend',function(e){
+  if(tx===null)return;
+  var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){if(dx<0)flipTo(cur+1);else flipTo(cur-1);}
+},{passive:true});
+
+// deep link ?p=N (instant state)
+var q=new URLSearchParams(location.search),p0=parseInt(q.get('p')||'0',10);
+if(p0>0){cur=Math.min(N,p0);target=cur;pos=stateFrame(cur);}
+var qm=q.get('mid');
+pick();ui();
+if(qm&&cur<N){target=cur+1;pos=stateFrame(cur)+Math.round(NF*0.55);cur=cur;}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
