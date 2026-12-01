@@ -43,7 +43,7 @@ else{var c=T.filter(function(t){return active(t)&&inRegion(t.regions)&&!(t.excep
 c.sort(function(a,b){return b.pri-a.pri});pick=c[0]||null}
 function start(){if(!pick)return;
 var h=d.documentElement,st=d.createElement("style");
-h.classList.add("th-on");
+h.classList.add("th-on");h.setAttribute("data-th",pick.id);
 st.textContent="html.th-on{--thh:"+(pick.kind==="offer"?"52px":"40px")+"}@media(max-width:700px){html.th-on{--thh:"+(pick.kind==="offer"?"76px":"44px")+"}}html.th-on body{padding-top:var(--thh)}html.th-on .th-bar,html.th-on .xm-bar{position:absolute;top:0;left:0;right:0;height:var(--thh);box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0 12px;margin:0}";
 d.head.appendChild(st);
 if(pick.legacy)css("themes/"+pick.id+"/"+pick.id+".css");else{css("themes/themes.css");setVars(pick)}
