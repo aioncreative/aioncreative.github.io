@@ -1,0 +1,23 @@
+.tk-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(26,20,16,.58);opacity:0;transition:opacity .25s}
+.tk-ov.in{opacity:1}
+.tk-card{position:relative;width:min(440px,100%);background:#F1E8DB;color:#1A1410;border:2px solid #1A1410;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:44px 28px 26px;text-align:center;box-shadow:6px 8px 0 rgba(26,20,16,.9);transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.tk-ov.in .tk-card{transform:none}
+.tk-card h2{font:600 34px/1.05 Fraunces,Georgia,serif;margin:6px 0 10px}
+.tk-card p{font:400 17px/1.45 Bric,system-ui,sans-serif;margin:0 0 20px;color:#3a2f27}
+.tk-btn{font:700 16px/1 Bric,system-ui,sans-serif;border:0;border-radius:99px;padding:15px 28px;background:#FF6B4A;color:#1A1410;cursor:pointer}
+.tk-btn:focus-visible{outline:3px solid #1A1410;outline-offset:3px}
+.tk-mark{width:58px;height:58px;margin:0 auto 4px;display:block}
+.tk-cv{position:fixed;inset:0;z-index:100000;pointer-events:none;width:100%;height:100%}
+.tk-orn{display:flex;justify-content:center;gap:10px;margin:0 0 16px}
+.tk-orn svg{width:26px;height:26px}
+/* Christmas version */
+.tk-xmas .tk-card{background:#F4ECDD}
+.tk-xmas .tk-card h2{color:#1F4A36}
+.tk-xmas .tk-btn{background:#C4231F;color:#F4ECDD}
+.tk-rib{position:absolute;left:50%;top:-2px;width:46px;height:calc(100% + 4px);transform:translateX(-50%);background:#C4231F;border-left:2px solid #1A1410;border-right:2px solid #1A1410;opacity:.92;z-index:0;border-radius:2px}
+.tk-rib::after{content:"";position:absolute;inset:0 9px;border-left:2px dashed rgba(244,236,221,.7);border-right:2px dashed rgba(244,236,221,.7)}
+.tk-bow{position:absolute;left:50%;top:-34px;width:96px;height:56px;transform:translateX(-50%);z-index:2}
+.tk-xmas .tk-body{position:relative;z-index:1;background:#F4ECDD;margin:0 -6px;padding:16px 8px 4px;border:2px solid #1A1410;border-radius:12px 16px 12px 18px/16px 12px 18px 12px}
+.tk-xmas .tk-card{padding-top:50px}
+@media(max-width:480px){.tk-card h2{font-size:29px}.tk-xmas .tk-rib{width:34px}}
+@media(prefers-reduced-motion:reduce){.tk-ov,.tk-card{transition:none}}

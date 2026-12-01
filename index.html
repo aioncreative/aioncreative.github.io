@@ -129,7 +129,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .contact{position:relative}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AION Creative","url":"https://aioncreative.work.gd/","email":"hello.aioncreative@gmail.com","description":"A small creative studio for brands that sell on sight."}</script>
-<script src="themes/themes.js"></script><script src="themes/engine.js"></script>
+<link rel="stylesheet" href="thanks/thanks.css"><script src="themes/themes.js"></script><script src="themes/engine.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -212,9 +212,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 <div><label for="cf-e">Your email *</label><input id="cf-e" type="email" autocomplete="email" required></div>
 <div><label for="cf-t">What do you sell?</label><select id="cf-t"><option value="">Choose one</option><option>Food and drink</option><option>Skincare and beauty</option><option>Fitness and gyms</option><option>Property and interiors</option><option>Fashion and retail</option><option>Something else</option></select></div>
 <div><label for="cf-m">A line about it, and a link if you have one</label><textarea id="cf-m"></textarea></div>
+<div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input id="cf-h" name="website_url" tabindex="-1" autocomplete="off"></label></div>
 <p id="cf-err" role="alert"></p>
 <button class="btn p" type="submit">Get your free set</button>
-<p class="fine">This opens your email app with the message ready, addressed to hello.aioncreative@gmail.com. Nothing is sent until you press send.</p>
+<p class="fine">Pressing the button sends your message to hello.aioncreative@gmail.com through Web3Forms, a form-to-email service. If that fails, your email app opens with the message ready instead. <a href="privacy.html">Privacy</a></p>
 </form>
 </div></section>
 </main>
@@ -242,11 +243,18 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')dp.click();if(e.key===
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:"0px 0px -4% 0px"}):null;
 document.querySelectorAll('.sec .wrap').forEach(el=>{if(io){el.classList.add('rv');io.observe(el)}});
 setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),3000);
-document.getElementById('cf').addEventListener('submit',ev=>{ev.preventDefault();const em=cfe.value.trim(),er=document.getElementById('cf-err');
+document.getElementById('cf').addEventListener('submit',async ev=>{ev.preventDefault();const em=cfe.value.trim(),er=document.getElementById('cf-err'),bt=ev.target.querySelector('button[type=submit]');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please enter a valid email so we can reply.';cfe.focus();return}er.textContent='';
-const body='Name: '+cfn.value+'\nEmail: '+em+'\nWhat I sell: '+cft.value+'\n\n'+cfm.value;
-location.href='mailto:hello.aioncreative@gmail.com?subject='+encodeURIComponent('Free concept set request')+'&body='+encodeURIComponent(body)});
+if(document.getElementById('cf-h').value)return;
+const body='Name: '+cfn.value+'\nEmail: '+em+'\nWhat I sell: '+cft.value+'\n\n'+cfm.value,xm=document.documentElement.dataset.th==='xmas',lab=bt.textContent;
+const mail=()=>{location.href='mailto:hello.aioncreative@gmail.com?subject='+encodeURIComponent('Free concept set request')+'&body='+encodeURIComponent(body)};
+bt.disabled=true;bt.textContent='Sending...';ev.target.setAttribute('aria-busy','true');
+let ok=false;try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'6242c006-7099-4b01-9bb8-267396b0e922',subject:'Free concept set request',from_name:'AION website',name:cfn.value,email:em,what_they_sell:cft.value,message:cfm.value,botcheck:false}),signal:ac.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});clearTimeout(t);
+const d=await r.json();ok=r.ok&&(d.success===true||d.success==='true')}catch(e){ok=false}
+bt.disabled=false;bt.textContent=lab;ev.target.removeAttribute('aria-busy');
+if(ok){ev.target.reset();AionThanks.show({kind:'sent',xmas:xm})}else{AionThanks.show({kind:'failed',xmas:xm});setTimeout(mail,1800)}});
 const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cft=document.getElementById('cf-t'),cfm=document.getElementById('cf-m');
 </script>
-</body>
+<script src="thanks/thanks.js"></script></body>
 </html>
