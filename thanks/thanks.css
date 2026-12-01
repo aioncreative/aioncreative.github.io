@@ -21,3 +21,4 @@
 .tk-xmas .tk-card{padding-top:50px}
 @media(max-width:480px){.tk-card h2{font-size:29px}.tk-xmas .tk-rib{width:34px}}
 @media(prefers-reduced-motion:reduce){.tk-ov,.tk-card{transition:none}}
+html[data-th=xmas] .tk-card h2::after,html[data-th=xmas] .tk-card h2::before{content:none!important;display:none!important}
