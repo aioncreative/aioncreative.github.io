@@ -1,0 +1,30 @@
+{
+ "id": "winter",
+ "kind": "offer",
+ "label": "Winter",
+ "lead": "Winter frames.",
+ "sub": "Quiet light, honest product.",
+ "w": {
+  "n": [
+   "01-11/01-31"
+  ],
+  "s": [
+   "06-21/08-31"
+  ]
+ },
+ "m": [
+  "snow",
+  "star"
+ ],
+ "c": {
+  "bg": "#D9DEE0",
+  "ink": "#1A2B3A",
+  "acc": "#C4521F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 10,
+ "regions": [
+  "ALL"
+ ],
+ "note": ""
+}

@@ -1,0 +1,28 @@
+{
+ "id": "valentines",
+ "kind": "offer",
+ "label": "Valentine's",
+ "lead": "Made for brands people love.",
+ "sub": "Feb 14.",
+ "w": [
+  "02-01/02-14"
+ ],
+ "m": [
+  "heart",
+  "bloom"
+ ],
+ "c": {
+  "bg": "#F2CFC6",
+  "ink": "#4A1620",
+  "acc": "#E0452E",
+  "paper": "#F1E8DB"
+ },
+ "pri": 50,
+ "regions": [
+  "ALL"
+ ],
+ "except": [
+  "MUSLIM"
+ ],
+ "note": ""
+}

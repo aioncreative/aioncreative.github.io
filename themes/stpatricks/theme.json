@@ -1,0 +1,24 @@
+{
+ "id": "stpatricks",
+ "kind": "greeting",
+ "label": "St Patrick's Day",
+ "lead": "Happy St Patrick's Day.",
+ "w": [
+  "03-16/03-17"
+ ],
+ "m": [
+  "leaf",
+  "sprig"
+ ],
+ "c": {
+  "bg": "#DDE6CF",
+  "ink": "#1F4A2A",
+  "acc": "#C79A1F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "IE"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

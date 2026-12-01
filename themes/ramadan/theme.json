@@ -1,0 +1,24 @@
+{
+ "id": "ramadan",
+ "kind": "greeting",
+ "label": "Ramadan",
+ "lead": "Ramadan Mubarak. The studio is open as usual.",
+ "w": [
+  "2027-02-08/2027-03-08"
+ ],
+ "m": [
+  "lantern",
+  "star"
+ ],
+ "c": {
+  "bg": "#E6E3D3",
+  "ink": "#1C3B33",
+  "acc": "#B88A1E",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "MUSLIM"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker. Expected dates; moon sighting can shift by a day."
+}

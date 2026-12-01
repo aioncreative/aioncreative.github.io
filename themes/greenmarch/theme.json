@@ -1,0 +1,24 @@
+{
+ "id": "greenmarch",
+ "kind": "greeting",
+ "label": "Green March",
+ "lead": "Happy Green March Day.",
+ "w": [
+  "11-05/11-06"
+ ],
+ "m": [
+  "sprig",
+  "star"
+ ],
+ "c": {
+  "bg": "#E1E6D3",
+  "ink": "#1F4A2A",
+  "acc": "#9A2A2A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "MA"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

@@ -1,0 +1,23 @@
+{
+ "id": "independencema",
+ "kind": "greeting",
+ "label": "Independence Day",
+ "lead": "Happy Independence Day.",
+ "w": [
+  "11-17/11-18"
+ ],
+ "m": [
+  "star"
+ ],
+ "c": {
+  "bg": "#E8E0D2",
+  "ink": "#5A1A1A",
+  "acc": "#2A6B3A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "MA"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

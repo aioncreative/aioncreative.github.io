@@ -1,0 +1,30 @@
+{
+ "id": "autumn",
+ "kind": "offer",
+ "label": "Autumn",
+ "lead": "Autumn frames.",
+ "sub": "Warm light, plain product.",
+ "w": {
+  "n": [
+   "10-01/11-25"
+  ],
+  "s": [
+   "03-20/05-31"
+  ]
+ },
+ "m": [
+  "leaf",
+  "sprig"
+ ],
+ "c": {
+  "bg": "#EBD3B5",
+  "ink": "#4A2A12",
+  "acc": "#B8481A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 10,
+ "regions": [
+  "ALL"
+ ],
+ "note": ""
+}

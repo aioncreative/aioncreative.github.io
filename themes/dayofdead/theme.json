@@ -1,0 +1,23 @@
+{
+ "id": "dayofdead",
+ "kind": "greeting",
+ "label": "Day of the Dead",
+ "lead": "Day of the Dead. Remembering.",
+ "w": [
+  "11-01/11-02"
+ ],
+ "m": [
+  "marigold"
+ ],
+ "c": {
+  "bg": "#F3DFC0",
+  "ink": "#3A1F1A",
+  "acc": "#E8800F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "MX"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker. Remembrance, no sale."
+}

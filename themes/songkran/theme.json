@@ -1,0 +1,26 @@
+{
+ "id": "songkran",
+ "kind": "offer",
+ "label": "Songkran",
+ "lead": "Happy Songkran.",
+ "sub": "Mid April.",
+ "w": [
+  "04-13/04-15"
+ ],
+ "m": [
+  "wave",
+  "bloom",
+  "sun"
+ ],
+ "c": {
+  "bg": "#CFE6E3",
+  "ink": "#0E3B5A",
+  "acc": "#B06A00",
+  "paper": "#F1E8DB"
+ },
+ "pri": 60,
+ "regions": [
+  "TH"
+ ],
+ "note": ""
+}

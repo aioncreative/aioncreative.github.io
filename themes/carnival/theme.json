@@ -1,0 +1,26 @@
+{
+ "id": "carnival",
+ "kind": "offer",
+ "label": "Carnival",
+ "lead": "Carnival.",
+ "sub": "February.",
+ "w": [
+  "2027-02-06/2027-02-10"
+ ],
+ "m": [
+  "confetti",
+  "star",
+  "burst"
+ ],
+ "c": {
+  "bg": "#F7D88A",
+  "ink": "#12433B",
+  "acc": "#E8364F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 60,
+ "regions": [
+  "BR"
+ ],
+ "note": ""
+}

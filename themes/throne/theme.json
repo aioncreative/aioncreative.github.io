@@ -1,0 +1,23 @@
+{
+ "id": "throne",
+ "kind": "greeting",
+ "label": "Throne Day",
+ "lead": "Happy Throne Day.",
+ "w": [
+  "07-29/07-30"
+ ],
+ "m": [
+  "star"
+ ],
+ "c": {
+  "bg": "#E8E0D2",
+  "ink": "#5A1A1A",
+  "acc": "#2A6B3A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "MA"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

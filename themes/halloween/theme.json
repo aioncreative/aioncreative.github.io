@@ -1,0 +1,27 @@
+{
+ "id": "halloween",
+ "kind": "offer",
+ "label": "Halloween",
+ "lead": "Halloween.",
+ "sub": "Orange, but honest.",
+ "w": [
+  "10-20/10-31"
+ ],
+ "m": [
+  "pumpkin",
+  "star",
+  "leaf"
+ ],
+ "c": {
+  "bg": "#F1D5A8",
+  "ink": "#1A1410",
+  "acc": "#E8620F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 50,
+ "regions": [
+  "US",
+  "EU"
+ ],
+ "note": ""
+}

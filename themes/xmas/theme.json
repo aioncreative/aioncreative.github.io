@@ -1,0 +1,25 @@
+{
+ "id": "xmas",
+ "kind": "offer",
+ "legacy": true,
+ "label": "Christmas",
+ "lead": "The Christmas deal.",
+ "sub": "Booked before December 25.",
+ "w": [
+  "12-01/12-25"
+ ],
+ "m": [
+  "star"
+ ],
+ "c": {
+  "bg": "#EBCFC4",
+  "ink": "#1F4A36",
+  "acc": "#C4231F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 50,
+ "regions": [
+  "ALL"
+ ],
+ "note": "Hand-built theme with its own assets. Offer text carries the approved Dec 25 deadline."
+}

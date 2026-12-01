@@ -1,0 +1,24 @@
+{
+ "id": "midautumn",
+ "kind": "greeting",
+ "label": "Mid-Autumn Festival",
+ "lead": "Happy Mid-Autumn Festival.",
+ "w": [
+  "2027-09-14/2027-09-16"
+ ],
+ "m": [
+  "moon",
+  "lantern"
+ ],
+ "c": {
+  "bg": "#E9E2D0",
+  "ink": "#2A2A4A",
+  "acc": "#C79A1F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "CHINA"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

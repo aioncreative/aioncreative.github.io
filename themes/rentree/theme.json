@@ -1,0 +1,29 @@
+{
+ "id": "rentree",
+ "kind": "offer",
+ "label": "Back to school",
+ "lead": "Back to school.",
+ "sub": "New term, new work.",
+ "w": [
+  "09-01/09-30"
+ ],
+ "m": [
+  "notebook",
+  "pencil",
+  "star"
+ ],
+ "c": {
+  "bg": "#D8E1EE",
+  "ink": "#1B2D5A",
+  "acc": "#B97800",
+  "paper": "#F1E8DB"
+ },
+ "pri": 20,
+ "regions": [
+  "ALL"
+ ],
+ "except": [
+  "MUSLIM"
+ ],
+ "note": ""
+}

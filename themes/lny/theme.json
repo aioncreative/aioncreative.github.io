@@ -1,0 +1,25 @@
+{
+ "id": "lny",
+ "kind": "greeting",
+ "label": "Lunar New Year",
+ "lead": "Happy Lunar New Year.",
+ "w": [
+  "2027-02-06/2027-02-20"
+ ],
+ "m": [
+  "bloom",
+  "star",
+  "burst"
+ ],
+ "c": {
+  "bg": "#F2D7C9",
+  "ink": "#5A1410",
+  "acc": "#D1301F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "EASTASIA"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

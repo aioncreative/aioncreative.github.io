@@ -1,0 +1,31 @@
+{
+ "id": "spring",
+ "kind": "offer",
+ "label": "Spring",
+ "lead": "New season, new frames.",
+ "sub": "Fresh light, same honest product.",
+ "w": {
+  "n": [
+   "03-20/05-31"
+  ],
+  "s": [
+   "09-22/11-30"
+  ]
+ },
+ "m": [
+  "sprig",
+  "leaf",
+  "bloom"
+ ],
+ "c": {
+  "bg": "#DDE6CF",
+  "ink": "#26402C",
+  "acc": "#B86A00",
+  "paper": "#F1E8DB"
+ },
+ "pri": 10,
+ "regions": [
+  "ALL"
+ ],
+ "note": ""
+}

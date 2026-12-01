@@ -1,0 +1,26 @@
+{
+ "id": "newyear",
+ "kind": "offer",
+ "label": "New year",
+ "lead": "New year.",
+ "sub": "A clean start for your product images.",
+ "w": [
+  "12-26/01-10"
+ ],
+ "m": [
+  "tick",
+  "burst",
+  "star"
+ ],
+ "c": {
+  "bg": "#E7DCCB",
+  "ink": "#1A1410",
+  "acc": "#E4452A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 50,
+ "regions": [
+  "ALL"
+ ],
+ "note": ""
+}

@@ -1,0 +1,24 @@
+{
+ "id": "uaenational",
+ "kind": "greeting",
+ "label": "UAE National Day",
+ "lead": "Happy UAE National Day.",
+ "w": [
+  "12-01/12-03"
+ ],
+ "m": [
+  "star",
+  "burst"
+ ],
+ "c": {
+  "bg": "#E6E3D3",
+  "ink": "#1C3B33",
+  "acc": "#B8281E",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "AE"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

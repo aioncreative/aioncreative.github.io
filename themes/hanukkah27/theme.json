@@ -1,0 +1,24 @@
+{
+ "id": "hanukkah27",
+ "kind": "greeting",
+ "label": "Hanukkah",
+ "lead": "Happy Hanukkah.",
+ "w": [
+  "2027-12-24/2028-01-01"
+ ],
+ "m": [
+  "candle",
+  "star"
+ ],
+ "c": {
+  "bg": "#DCE3EE",
+  "ink": "#1B2D5A",
+  "acc": "#C79A1F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "IL"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

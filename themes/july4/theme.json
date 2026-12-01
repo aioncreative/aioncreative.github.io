@@ -1,0 +1,24 @@
+{
+ "id": "july4",
+ "kind": "greeting",
+ "label": "Fourth of July",
+ "lead": "Happy Fourth of July.",
+ "w": [
+  "07-03/07-04"
+ ],
+ "m": [
+  "star",
+  "burst"
+ ],
+ "c": {
+  "bg": "#E5E2DA",
+  "ink": "#1B2D5A",
+  "acc": "#C42A2A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "US"
+ ],
+ "note": "US calendar. Greeting only, no offer, no flag."
+}

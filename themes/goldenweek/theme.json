@@ -1,0 +1,26 @@
+{
+ "id": "goldenweek",
+ "kind": "offer",
+ "label": "Golden Week",
+ "lead": "Golden Week.",
+ "sub": "Spring holidays.",
+ "w": [
+  "04-29/05-05"
+ ],
+ "m": [
+  "bloom",
+  "sprig",
+  "star"
+ ],
+ "c": {
+  "bg": "#F3E2C2",
+  "ink": "#3A1E1A",
+  "acc": "#C73A2A",
+  "paper": "#F1E8DB"
+ },
+ "pri": 60,
+ "regions": [
+  "JP"
+ ],
+ "note": ""
+}

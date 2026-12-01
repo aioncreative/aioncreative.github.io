@@ -1,0 +1,25 @@
+{
+ "id": "diwali",
+ "kind": "greeting",
+ "label": "Diwali",
+ "lead": "Happy Diwali.",
+ "w": [
+  "2027-10-27/2027-10-31"
+ ],
+ "m": [
+  "diya",
+  "marigold",
+  "star"
+ ],
+ "c": {
+  "bg": "#F4E2C0",
+  "ink": "#4A1A12",
+  "acc": "#E8800F",
+  "paper": "#F1E8DB"
+ },
+ "pri": 100,
+ "regions": [
+  "IN"
+ ],
+ "note": "Greeting-only. English only until checked by a native speaker."
+}

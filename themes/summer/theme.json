@@ -1,0 +1,30 @@
+{
+ "id": "summer",
+ "kind": "offer",
+ "label": "Summer",
+ "lead": "Summer frames.",
+ "sub": "Long days, real light.",
+ "w": {
+  "n": [
+   "06-21/08-31"
+  ],
+  "s": [
+   "12-21/02-28"
+  ]
+ },
+ "m": [
+  "sun",
+  "wave"
+ ],
+ "c": {
+  "bg": "#F5E3B3",
+  "ink": "#10425C",
+  "acc": "#F26A21",
+  "paper": "#F1E8DB"
+ },
+ "pri": 10,
+ "regions": [
+  "ALL"
+ ],
+ "note": ""
+}
