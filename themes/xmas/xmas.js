@@ -2,7 +2,7 @@
 (function(){
 
 var d=document,b=d.body;b.classList.add("xm");
-var l=d.createElement("link");l.rel="stylesheet";l.href="themes/xmas/xmas.css";d.head.appendChild(l);
+
 var bar=d.createElement("div");bar.className="xm-bar";
 bar.innerHTML='<a href="#contact"><b>The Christmas deal.</b> First set free, booked before December 25.</a>';
 b.insertBefore(bar,b.firstChild);
