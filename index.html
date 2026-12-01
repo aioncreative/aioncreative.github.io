@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AION Creative | Images, films and campaigns</title>
-<meta name="description" content="AION is a small creative studio making images, films and campaigns for businesses that sell something visual. First concept set free, upfront. Pay what it is worth.">
-<meta name="theme-color" content="#F4EDE3">
+<title>AION Creative | A creative studio for brands that sell on sight</title>
+<meta name="description" content="AION is a small creative studio for brands that sell on sight. Tell us what you sell and we make your first set free. Pay only if it earns it.">
+<meta name="theme-color" content="#F1E8DB">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://aioncreative.work.gd/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AION Creative">
-<meta property="og:title" content="AION Creative | Images, films and campaigns">
-<meta property="og:description" content="Images, films and campaigns for businesses that sell something visual. First concept set free, upfront.">
+<meta property="og:title" content="AION Creative | A creative studio for brands that sell on sight">
+<meta property="og:description" content="A creative studio for brands that sell on sight. Your first set is free. Pay only if it earns it.">
 <meta property="og:image" content="https://aioncreative.work.gd/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
 @font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
 @font-face{font-family:Bric;font-weight:400;font-display:swap;src:url(fonts/bric-400.woff2) format("woff2")}
 @font-face{font-family:Bric;font-weight:700;font-display:swap;src:url(fonts/bric-700.woff2) format("woff2")}
-:root{--ink:#1A1410;--paper:#F4EDE3;--paper2:#EBE1D3;--coral:#FF6B4A;--mute:#5B4F45;--line:rgba(26,20,16,.16);--pad:clamp(20px,5vw,72px);--max:1180px}
+:root{--ink:#1A1410;--paper:#F1E8DB;--paper2:#E8DCCB;--coral:#FF6B4A;--mute:#5B4F45;--line:rgba(26,20,16,.16);--pad:clamp(20px,5vw,72px);--max:1180px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Bric,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -64,7 +64,7 @@ h1{font-size:clamp(34px,4.6vw,56px);max-width:17ch}
 .grid3 li{padding:24px 0;border-bottom:1px solid var(--line)}
 .grid3 h3{font-size:21px;margin-bottom:8px}
 .grid3 p{color:var(--mute);font-size:16px}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px;margin-top:44px;list-style:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:44px;list-style:none}
 .card{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .card .ph{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--paper2)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -116,17 +116,19 @@ dialog::backdrop{background:rgba(20,14,10,.78)}
 .rv{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.card img{transition:none}}
-@media (max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
  nav.m a:not(.btn){display:none}
  .hero .wrap,.two,.ct{grid-template-columns:1fr}
- .cards{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+ .cards{grid-template-columns:1fr 1fr;gap:22px 14px}
  .steps,.grid3{grid-template-columns:1fr}
  .dm img{max-height:56vh}
  .dn p{display:none}
 }
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 1.1 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.contact{position:relative}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AION Creative","url":"https://aioncreative.work.gd/","email":"hello.aioncreative@gmail.com","description":"A small creative studio making images, films and campaigns for businesses that sell something visual."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AION Creative","url":"https://aioncreative.work.gd/","email":"hello.aioncreative@gmail.com","description":"A small creative studio for brands that sell on sight."}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -138,43 +140,39 @@ dialog::backdrop{background:rgba(20,14,10,.78)}
 <section class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">AION Creative Studio</p>
-<h1>Images, films and campaigns for businesses that sell something visual.</h1>
-<p class="l">We are a small studio. Send us a note about what you sell and we make your first concept set, free and upfront. If the work earns it, pay what it is worth.</p>
-<div class="cta"><a class="btn p" href="#contact">Request a free concept set</a><a class="btn s" href="#work">View concept work</a></div>
+<h1>A creative studio for brands that sell on sight.</h1>
+<p class="l">Tell us what you sell. We make your first set free. If it earns it, you pay what it is worth. If not, you owe nothing.</p>
+<div class="cta"><a class="btn p" href="#contact">Get your free set</a><a class="btn s" href="#work">See the work</a></div>
 </div>
-<figure class="fig"><span class="ph"><img src="img/01.webp" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap" fetchpriority="high" decoding="async"><span class="chip">Concept</span></span><figcaption>Concept study. Ancestral Cosmetics. Uncommissioned.</figcaption></figure>
+<figure class="fig"><span class="ph"><img src="img/jar2.webp" width="1080" height="1350" alt="A small amber glass jar of cream, open on a limestone ledge in low sun, with a swipe of cream beside it" fetchpriority="high" decoding="async"></span><figcaption>Self-initiated study. Not client work.</figcaption></figure>
 </div></section>
 
 <section class="sec alt" id="work"><div class="wrap">
 <p class="eyebrow">Portfolio</p>
 <h2>Selected concept work</h2>
-<p class="lead">Ten brands, 27 studies. All uncommissioned concept work, made to show the standard, not to claim a client. Select a brand to see its studies.</p>
+<p class="lead">Self-initiated work, made to show the standard. None of it is for a client.</p>
 <ul class="cards">
-<li><button class="card" type="button" data-b="0" aria-label="View Ancestral Cosmetics concept studies"><span class="ph"><img src="img/01-s.webp" width="1254" height="1254" alt="Concept study for Ancestral Cosmetics: Tallow soap" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Ancestral Cosmetics</span><span class="cm">9 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="1" aria-label="View Wild Edges Tallow concept studies"><span class="ph"><img src="img/10-s.webp" width="1254" height="1254" alt="Concept study for Wild Edges Tallow: Tallow balm" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Wild Edges Tallow</span><span class="cm">2 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="2" aria-label="View The Bath Bakery concept studies"><span class="ph"><img src="img/12-s.webp" width="1254" height="1254" alt="Concept study for The Bath Bakery: Bath fizz" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">The Bath Bakery</span><span class="cm">2 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="3" aria-label="View Kakawa concept studies"><span class="ph"><img src="img/14-s.webp" width="1122" height="1402" alt="Concept study for Kakawa: Praline collection" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Kakawa</span><span class="cm">3 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="4" aria-label="View Heist Chocolate concept studies"><span class="ph"><img src="img/17-s.webp" width="1120" height="1400" alt="Concept study for Heist Chocolate: Apple &amp; pecan pie" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Heist Chocolate</span><span class="cm">1 concept study</span></button></li>
-<li><button class="card" type="button" data-b="5" aria-label="View Tamnagh Foods concept studies"><span class="ph"><img src="img/18-s.webp" width="1122" height="1402" alt="Concept study for Tamnagh Foods: Artisan cheeseboard" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Tamnagh Foods</span><span class="cm">2 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="6" aria-label="View Sue Ure Maison concept studies"><span class="ph"><img src="img/20-s.webp" width="1254" height="1254" alt="Concept study for Sue Ure Maison: Glaze study" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Sue Ure Maison</span><span class="cm">1 concept study</span></button></li>
-<li><button class="card" type="button" data-b="7" aria-label="View Rhiannon Gill concept studies"><span class="ph"><img src="img/21-s.webp" width="1122" height="1402" alt="Concept study for Rhiannon Gill: Drip-glaze mugs" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Rhiannon Gill</span><span class="cm">2 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="8" aria-label="View The Natural Dyeworks concept studies"><span class="ph"><img src="img/23-s.webp" width="1122" height="1402" alt="Concept study for The Natural Dyeworks: Natural dye knits" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">The Natural Dyeworks</span><span class="cm">3 concept studies</span></button></li>
-<li><button class="card" type="button" data-b="9" aria-label="View Mima Natural Colour concept studies"><span class="ph"><img src="img/26-s.webp" width="1122" height="1402" alt="Concept study for Mima Natural Colour: Botanical dye scarves" loading="lazy" decoding="async"><span class="chip">Concept</span></span><span class="cn">Mima Natural Colour</span><span class="cm">2 concept studies</span></button></li>
+<li><button class="card" type="button" data-b="0" aria-label="View Skincare: one jar, five mornings"><span class="ph"><img src="img/jar1-s.webp" width="540" height="675" alt="An amber glass jar on a bathroom basin in low sun" loading="lazy" decoding="async"></span><span class="cn">Skincare: one jar, five mornings</span><span class="cm">5 images</span></button></li>
+<li><button class="card" type="button" data-b="1" aria-label="View Restaurant"><span class="ph"><img src="img/restaurant-s.webp" width="540" height="675" alt="A grilled fish on a plate at a restaurant table, evening" loading="lazy" decoding="async"></span><span class="cn">Restaurant</span><span class="cm">1 image</span></button></li>
+<li><button class="card" type="button" data-b="2" aria-label="View Property"><span class="ph"><img src="img/property-s.webp" width="540" height="675" alt="A living room with a grey sofa in plain daylight" loading="lazy" decoding="async"></span><span class="cn">Property</span><span class="cm">1 image</span></button></li>
+<li><button class="card" type="button" data-b="3" aria-label="View Gym"><span class="ph"><img src="img/gym-s.webp" width="540" height="675" alt="A cluttered gym seen from the doorway, one person carrying a plate" loading="lazy" decoding="async"></span><span class="cn">Gym</span><span class="cm">1 image</span></button></li>
+<li><button class="card" type="button" data-b="4" aria-label="View Fashion: linen"><span class="ph"><img src="img/linen-s.webp" width="540" height="675" alt="A linen shirt hanging on a plaster wall in side light" loading="lazy" decoding="async"></span><span class="cn">Fashion: linen</span><span class="cm">1 image</span></button></li>
+<li><button class="card" type="button" data-b="5" aria-label="View Cafe and bakery"><span class="ph"><img src="img/cafe-s.webp" width="540" height="675" alt="A used espresso cup on a steel counter" loading="lazy" decoding="async"></span><span class="cn">Cafe and bakery</span><span class="cm">2 images</span></button></li>
 </ul>
-<p class="note">Every image here is a concept study made by AION and is not client work. Brand names are used for concept purposes only and imply no commission or endorsement.</p>
+<p class="note">Every image here is AI-generated concept work made by AION. It is uncommissioned, and no brand shown is a client.</p>
 </div></section>
 
 <section class="sec" id="services"><div class="wrap">
 <p class="eyebrow">Services</p>
 <h2>What we make</h2>
-<p class="lead">Each piece starts from your real product, packaging and look.</p>
-<ul class="grid3"><li><h3>Product and brand visuals</h3><p>Hero images for products, spaces and people, with the crops you need for web and social.</p></li><li><h3>Concept sets</h3><p>A full set made first, so you can judge the work before anything else. Free and upfront.</p></li><li><h3>Campaign and social</h3><p>Connected images and posts, so a launch reads as one idea.</p></li><li><h3>Ad creatives</h3><p>Image and motion creatives in the sizes each platform needs.</p></li><li><h3>Listing and launch kits</h3><p>Visuals for listings, class launches, openings and drops.</p></li><li><h3>Packaging and signage</h3><p>Mockups and visual direction, so it looks right before it is made.</p></li><li><h3>Brand identity</h3><p>Logo, colour and type foundations.</p></li><li><h3>Websites</h3><p>Design and build, quoted before we start.</p></li><li><h3>Brand films</h3><p>Short films for launches, spaces and stories. Never free. Quoted on their own, always.</p></li></ul>
+<p class="lead">Everything starts from your real product.</p>
+<ul class="grid3"><li><h3>Product and brand images</h3><p>Hero shots, with the crops you need for web and social.</p></li><li><h3>Concept sets</h3><p>A full set made first, so you judge the work before anything else. Free.</p></li><li><h3>Campaigns and ads</h3><p>Connected images and posts, in the sizes each platform needs.</p></li><li><h3>Launch kits</h3><p>Visuals for listings, openings and drops.</p></li><li><h3>Identity and websites</h3><p>Logo, colour, type and a site. Quoted before we start.</p></li><li><h3>Brand films</h3><p>Never free. Quoted on their own, always.</p></li></ul>
 </div></section>
 
 <section class="sec alt" id="process"><div class="wrap">
 <p class="eyebrow">Process</p>
 <h2>How it works</h2>
-<ol class="steps"><li><span class="n">01</span><h3>Send a note</h3><p>Tell us what you sell. A link or a few photos is plenty. We study your site, packaging and look first.</p></li><li><span class="n">02</span><h3>We make your frames</h3><p>Four frames for one product line, built from your real product and label. Free and upfront, yours to use.</p></li><li><span class="n">03</span><h3>You decide</h3><p>Like them? Pay what you think they are worth. If not, you owe nothing.</p></li><li><span class="n">04</span><h3>Larger work</h3><p>Films, campaigns, sites and more, agreed and quoted before we start.</p></li></ol>
+<ol class="steps"><li><span class="n">01</span><h3>Send a note</h3><p>Tell us what you sell. A link or a few photos is plenty.</p></li><li><span class="n">02</span><h3>We make your frames</h3><p>Four frames for one product line, built from your real product. Free, yours to use.</p></li><li><span class="n">03</span><h3>You decide</h3><p>Like them? Pay what you think they are worth. If not, you owe nothing.</p></li><li><span class="n">04</span><h3>Larger work</h3><p>Films, campaigns and sites, agreed and quoted in writing first.</p></li></ol>
 </div></section>
 
 <section class="sec" id="pricing"><div class="wrap">
@@ -188,51 +186,50 @@ dialog::backdrop{background:rgba(20,14,10,.78)}
 
 <section class="sec alt" id="about"><div class="wrap">
 <p class="eyebrow">About</p>
-<h2>A small studio that shows first</h2>
+<h2>Small studio. Nothing hidden.</h2>
 <div class="two">
-<div><p>AION Creative makes images, films and campaigns for businesses that sell something people need to see.</p><p>We started with concept work for craft, food and skincare brands, and we work with any business that sells something visual.</p></div>
-<div><p>Our work is made with AI image and video tools, directed by us and built from your real products and packaging, with every word on a label checked before anything leaves.</p><p>We are young, so we do not show client work yet. Everything in our portfolio is uncommissioned concept work and is labelled as such.</p></div>
+<div><p>AION is a small creative studio. We make images that sell your product, and we show the work before we ask for anything.</p><p>We are young, so we have no client work to show yet. Everything here is self-initiated, and it says so.</p></div>
+<div><p>We use AI image and video tools, directed by us and built from your real products and packaging. Every word on a label is checked before anything leaves.</p><p>We do not pass it off as a photoshoot.</p></div>
 </div>
-<ul class="tags" aria-label="Industries we work with"><li>Gyms and fitness</li><li>Real estate and property</li><li>Food and drink</li><li>Skincare and beauty</li><li>Retail and craft</li><li>Hospitality</li><li>Fashion and apparel</li><li>Salons and wellness</li><li>Tech and software</li><li>Events</li><li>Automotive</li><li>Home services and trades</li></ul>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
 <p class="eyebrow">Questions</p>
 <h2>Before you write</h2>
-<div class="faqw"><details><summary>What do I get for free?</summary><p>Four frames for one of your product lines, built from your site, packaging and look, before any money is discussed. They are yours to use anywhere.</p></details><details><summary>What if I do not like them?</summary><p>Then you owe nothing for the set. You judge it, and only if it earns it do you pay what it is worth.</p></details><details><summary>Is the work on this site from real clients?</summary><p>No. It is uncommissioned concept work, made by us to show the standard. Each piece is labelled as a concept.</p></details><details><summary>How is the work made?</summary><p>With AI image and video tools, directed by us. We start from your real product and label, match them, and check every word before anything is sent. We do not pass it off as a photoshoot.</p></details><details><summary>How long does it take?</summary><p>We aim to send your first frames within a few days of your note. Films take longer, and we tell you the timing when we quote.</p></details><details><summary>Do you make films?</summary><p>Yes. Films are never free and are quoted on their own, after you have seen the frames and said yes.</p></details></div>
+<div class="faqw"><details><summary>What do I get for free?</summary><p>Four frames for one of your product lines, before any money is discussed. They are yours to use anywhere.</p></details><details><summary>What if I do not like them?</summary><p>Then you owe nothing. You judge the set, and only if it earns it do you pay what it is worth.</p></details><details><summary>Is the work on this site from real clients?</summary><p>No. It is self-initiated concept work, made by us to show the standard.</p></details><details><summary>How is the work made?</summary><p>With AI image and video tools, directed by us. We start from your real product and label, match them, and check every word. We do not pass it off as a photoshoot.</p></details><details><summary>How long does it take?</summary><p>We aim to send your first frames within a few days of your note. Films take longer, and we say so when we quote.</p></details><details><summary>Do you make films?</summary><p>Yes. Films are never free and are quoted on their own, after you have seen the frames and said yes.</p></details></div>
 </div></section>
 
 <section class="sec contact" id="contact"><div class="wrap ct">
 <div>
 <p class="eyebrow">Contact</p>
 <h2>Tell us what you sell</h2>
-<p class="lead">A line about what you do and a photo or a link is enough. The next thing you receive from us is your concept set.</p>
+<p class="lead">A line about what you do and a photo or a link is enough. Next, you get your first set.</p>
 <a class="em" href="mailto:hello.aioncreative@gmail.com">hello.aioncreative@gmail.com</a>
 </div>
 <form id="cf" novalidate aria-label="Contact form">
 <div><label for="cf-n">Your name</label><input id="cf-n" autocomplete="name"></div>
 <div><label for="cf-e">Your email *</label><input id="cf-e" type="email" autocomplete="email" required></div>
-<div><label for="cf-t">What do you sell?</label><select id="cf-t"><option value="">Choose one</option><option>Gyms and fitness</option><option>Real estate and property</option><option>Food and drink</option><option>Skincare and beauty</option><option>Retail and craft</option><option>Hospitality</option><option>Fashion and apparel</option><option>Salons and wellness</option><option>Tech and software</option><option>Events</option><option>Automotive</option><option>Home services and trades</option><option>Something else</option></select></div>
+<div><label for="cf-t">What do you sell?</label><select id="cf-t"><option value="">Choose one</option><option>Food and drink</option><option>Skincare and beauty</option><option>Fitness and gyms</option><option>Property and interiors</option><option>Fashion and retail</option><option>Something else</option></select></div>
 <div><label for="cf-m">A line about it, and a link if you have one</label><textarea id="cf-m"></textarea></div>
 <p id="cf-err" role="alert"></p>
-<button class="btn p" type="submit">Request your free set</button>
+<button class="btn p" type="submit">Get your free set</button>
 <p class="fine">This opens your email app with the message ready, addressed to hello.aioncreative@gmail.com. Nothing is sent until you press send.</p>
 </form>
 </div></section>
 </main>
-<footer><div class="wrap"><div><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></div><div><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></div><p>&copy; AION Creative. All work shown is uncommissioned concept work. No cookies. No tracking.</p></div></footer>
+<footer><div class="wrap"><div><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></div><div><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></div><p>&copy; AION Creative. All work shown is self-initiated concept work. No cookies. No tracking.</p></div></footer>
 
-<dialog id="dlg" aria-label="Concept studies">
+<dialog id="dlg" aria-label="Work">
 <div class="dh"><h3 id="dt"></h3><button type="button" id="dc">Close</button></div>
 <div class="dm"><img id="di" alt="" width="1000" height="1000"></div>
 <div class="dn"><button type="button" id="dp" aria-label="Previous">Previous</button><p id="dcap"></p><button type="button" id="dx" aria-label="Next">Next</button></div>
 </dialog>
 <script>
-const D=[{"n": "Ancestral Cosmetics", "f": [{"id": "01", "w": 1254, "h": 1254, "t": "Tallow soap"}, {"id": "02", "w": 1254, "h": 1254, "t": "Tallow soap, studio light"}, {"id": "03", "w": 1254, "h": 1254, "t": "Soap & box"}, {"id": "04", "w": 1254, "h": 1254, "t": "Soap & box, floating"}, {"id": "05", "w": 1254, "h": 1254, "t": "Tallow deodorant, studio light"}, {"id": "06", "w": 1254, "h": 1254, "t": "Tallow deodorant, floating"}, {"id": "07", "w": 1254, "h": 1254, "t": "Tallow body cream"}, {"id": "08", "w": 1254, "h": 1254, "t": "Tallow deodorant"}, {"id": "09", "w": 1254, "h": 1254, "t": "Tallow & honey balm"}]}, {"n": "Wild Edges Tallow", "f": [{"id": "10", "w": 1254, "h": 1254, "t": "Tallow balm"}, {"id": "11", "w": 1122, "h": 1402, "t": "Balm duo"}]}, {"n": "The Bath Bakery", "f": [{"id": "12", "w": 1254, "h": 1254, "t": "Bath fizz"}, {"id": "13", "w": 1122, "h": 1402, "t": "Fizzer bucket"}]}, {"n": "Kakawa", "f": [{"id": "14", "w": 1122, "h": 1402, "t": "Praline collection"}, {"id": "15", "w": 1254, "h": 1254, "t": "Heart praline"}, {"id": "16", "w": 1122, "h": 1402, "t": "Chocolate slabs"}]}, {"n": "Heist Chocolate", "f": [{"id": "17", "w": 1120, "h": 1400, "t": "Apple & pecan pie"}]}, {"n": "Tamnagh Foods", "f": [{"id": "18", "w": 1122, "h": 1402, "t": "Artisan cheeseboard"}, {"id": "19", "w": 1254, "h": 1254, "t": "Blue vein"}]}, {"n": "Sue Ure Maison", "f": [{"id": "20", "w": 1254, "h": 1254, "t": "Glaze study"}]}, {"n": "Rhiannon Gill", "f": [{"id": "21", "w": 1122, "h": 1402, "t": "Drip-glaze mugs"}, {"id": "22", "w": 1254, "h": 1254, "t": "Glaze close-up"}]}, {"n": "The Natural Dyeworks", "f": [{"id": "23", "w": 1122, "h": 1402, "t": "Natural dye knits"}, {"id": "24", "w": 1254, "h": 1254, "t": "Knit detail"}, {"id": "25", "w": 1122, "h": 1402, "t": "Scented sachets"}]}, {"n": "Mima Natural Colour", "f": [{"id": "26", "w": 1122, "h": 1402, "t": "Botanical dye scarves"}, {"id": "27", "w": 1254, "h": 1254, "t": "Dye study"}]}];
+const D=[{"n": "Skincare: one jar, five mornings", "f": [{"id": "jar1", "w": 1080, "h": 1350, "t": "Jar on a bathroom basin"}, {"id": "jar2", "w": 1080, "h": 1350, "t": "Jar open on a limestone ledge"}, {"id": "jar3", "w": 1080, "h": 1350, "t": "Jar on a bedside table"}, {"id": "jar4", "w": 1080, "h": 1350, "t": "Jar in a washbag, flash"}, {"id": "jar5", "w": 1080, "h": 1350, "t": "Jar on a kitchen windowsill"}]}, {"n": "Restaurant", "f": [{"id": "restaurant", "w": 1080, "h": 1350, "t": "A table after dark"}]}, {"n": "Property", "f": [{"id": "property", "w": 1080, "h": 1350, "t": "A room at midday"}]}, {"n": "Gym", "f": [{"id": "gym", "w": 1080, "h": 1350, "t": "A training floor, between sets"}]}, {"n": "Fashion: linen", "f": [{"id": "linen", "w": 1080, "h": 1350, "t": "Linen shirt in raking sun"}]}, {"n": "Cafe and bakery", "f": [{"id": "cafe", "w": 1080, "h": 1350, "t": "A cafe counter, mid-morning"}, {"id": "bakery", "w": 1080, "h": 1350, "t": "A bakery back kitchen, early"}]}];
 const dlg=document.getElementById('dlg'),di=document.getElementById('di');let b=0,i=0;
-function show(){const f=D[b].f[i];di.src='img/'+f.id+'.webp';di.width=f.w;di.height=f.h;di.alt='Concept study for '+D[b].n+': '+f.t;
+function show(){const f=D[b].f[i];di.src='img/'+f.id+'.webp';di.width=f.w;di.height=f.h;di.alt=D[b].n+': '+f.t;
 document.getElementById('dt').textContent=D[b].n;
-document.getElementById('dcap').textContent='Concept study '+(i+1)+' of '+D[b].f.length+'. '+f.t+'. Uncommissioned.';
+document.getElementById('dcap').textContent=(i+1)+' of '+D[b].f.length+'. '+f.t+'. Concept work, not client work.';
 const m=D[b].f.length<2;dp.hidden=m;dx.hidden=m}
 const dp=document.getElementById('dp'),dx=document.getElementById('dx');
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{b=+c.dataset.b;i=0;show();dlg.showModal()}));
