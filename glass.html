@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AION — Liquid glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ CUSTOMISE ============ */
+  :root{
+    --bg:#ffffff;
+    --ink:#121212;
+    --muted:#8a8a8a;
+  }
+  /* =================================== */
+  /* AION header */
+  @font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
+  header.top{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(241,232,219,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(26,20,16,.16)}
+  header.top .hin{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,5vw,72px)}
+  .logo{display:block;color:#1A1410}
+  .lg{height:26px;width:auto;display:block}
+  nav.m{display:flex;gap:28px;align-items:center}
+  nav.m a{text-decoration:none;font-size:15px;font-weight:700;color:#1A1410;font-family:'Helvetica Neue',Arial,sans-serif}
+  nav.m a:not(.btn2):hover{text-decoration:underline;text-underline-offset:6px}
+  .btn2{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #1A1410}
+  .btn2.p{background:#FF6B4A;border-color:#FF6B4A;color:#1A1410}
+  .btn2.p:hover{background:#1A1410;border-color:#1A1410;color:#F1E8DB}
+  @media (max-width:560px){nav.m a:not(.btn2):not(.keep){display:none}}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .glass{position:relative;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+  .glass:active{cursor:grabbing}
+  .glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .glass__head{position:absolute;left:0;right:0;top:calc(64px + 7%);text-align:center;pointer-events:none}
+  .glass__title{font-size:clamp(15px,2.3vw,26px);font-weight:500;letter-spacing:-.02em;overflow:hidden;line-height:1.15;height:1.15em}
+  .glass__sub{margin-top:.35em;font:400 clamp(9px,1.05vw,12px)/1.2 "Space Mono",monospace;color:var(--muted);letter-spacing:.04em;overflow:hidden;height:1.25em}
+  .glass__title,.glass__sub{position:relative}.glass__line{position:absolute;left:0;right:0;top:0}.glass__line span{display:inline-block;white-space:pre}
+  .glass__cta{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);padding:.7em 1.4em;border-radius:999px;background:#f1f1f1;color:var(--ink);font:500 clamp(9px,1vw,12px)/1 "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .25s}
+  .glass__cta:hover{background:#e4e4e4}
+  .glass__nav{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;z-index:2}
+  .glass__nav--prev{left:16px}.glass__nav--next{right:16px}
+  .glass__nav svg{width:14px;height:14px}
+  .embed .glass__nav{display:none}
+  .glass__src{display:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="hin">
+<a class="logo" href="/" aria-label="AION home"><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></a>
+<nav class="m" aria-label="Main"><a class="keep" href="/#work">Work</a><a href="/#services">Services</a><a href="/#process">Process</a><a href="/#pricing">Pricing</a><a href="/#about">About</a><a class="btn2 p" href="/#contact">Contact</a></nav>
+</div></header>
+<section class="glass" data-autoplay="2.6">
+  <canvas></canvas>
+  <div class="glass__head"><div class="glass__title"></div><div class="glass__sub"></div></div>
+  <a class="glass__cta" href="/#work">Explore</a>
+  <button class="glass__nav glass__nav--prev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="glass__nav glass__nav--next" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+  <!-- Slides: image + title + subtitle. Landscape or portrait both work. -->
+  <div class="glass__src">
+    <img src="img/g-food-1.webp"        data-title="Food"         data-sub="Pancakes, syrup frozen mid-pour">
+    <img src="img/g-perfume-1.webp"     data-title="Perfume"      data-sub="Bottle in a water ring">
+    <img src="img/g-candles-1.webp"     data-title="Candles"      data-sub="Candle on a brass tray">
+    <img src="img/g-accessories-1.webp" data-title="Accessories"  data-sub="Watch beside a silver tray">
+    <img src="img/g-skincare-1.webp"    data-title="Skincare"     data-sub="Cream jar, swirl texture">
+    <img src="img/g-homeware-1.webp"    data-title="Homeware"     data-sub="Vase with pampas grass">
+    <img src="img/g-fitness-1.webp"     data-title="Fitness"      data-sub="Kettlebell chalk burst">
+    <img src="img/g-pet-1.webp"         data-title="Pet"          data-sub="Kibble pour">
+    <img src="img/g-beautytools-1.webp" data-title="Beauty tools" data-sub="Jade roller on wet slate">
+    <img src="img/g-coffee-2.webp"      data-title="Coffee"       data-sub="Espresso in an ice cube">
+    <img src="img/g-sneakers-2.webp"    data-title="Sneakers"     data-sub="Sneaker on the green door">
+    <img src="img/g-supplements-3.webp" data-title="Supplements"  data-sub="Tub on a brass tray">
+    <img src="img/g-furniture-3.webp"   data-title="Furniture"    data-sub="Armchair in window light">
+    <img src="img/g-tech-1.webp"        data-title="Tech"         data-sub="Speaker in ice">
+    <img src="img/g-drinks-2.webp"      data-title="Drinks"       data-sub="Can in a water-splash crown">
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+/* Liquid Glass Carousel — Thinking Gods (thinkingods.com/prompts)A 2D strip is drawn to an offscreen canvas, then bent through a WebGL "glass lens"
+   shader: edges magnify and curve, RGB splits, and the bend gets stronger with speed. */
+(() => {
+  const root   = document.querySelector('.glass');
+  const canvas = root.querySelector('canvas');
+  const imgs   = [...root.querySelectorAll('.glass__src img')];
+  const titleEl = root.querySelector('.glass__title'), subEl = root.querySelector('.glass__sub');
+  const n = imgs.length;
+  const params = new URLSearchParams(location.search);
+  const RECORD = params.has('record');
+  if (params.has('embed')) document.body.classList.add('embed');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- WebGL setup ----------
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  const strip = document.createElement('canvas'), sx = strip.getContext('2d');
+  const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p*.5+.5; v.y = 1.-v.y; gl_Position = vec4(p,0.,1.); }`;
+  const fs = `precision highp float;
+    varying vec2 v; uniform sampler2D t; uniform float k; uniform float ca; uniform float asp;
+    vec2 warp(vec2 uv){
+      float cx = uv.x - .5;
+      float e = smoothstep(.16, .5, abs(cx)); e = e*e*(3.-2.*e);
+      float sxv = .5 + cx * (1. - .10*k*e);             // slight horizontal magnify
+      float syv = .5 + (uv.y - .5) / (1. + .85*k*e);    // strong vertical magnify → curved edges
+      syv += (uv.y-.5) * .025 * k * e * sin(cx*6.2831);  // liquid wobble
+      return vec2(sxv, syv);
+    }
+    vec3 tap(vec2 uv){ return (uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) ? vec3(1.) : texture2D(t, uv).rgb; }
+    void main(){
+      float cx = v.x - .5;
+      float e = smoothstep(.2, .5, abs(cx));
+      vec2 d = vec2(sign(cx) * ca * e * e, 0.);
+      vec3 col;
+      col.r = tap(warp(v + d)).r;
+      col.g = tap(warp(v)).g;
+      col.b = tap(warp(v - d)).b;
+      // faint glass sheen on the curved edges
+      col += vec3(.06) * e * e * smoothstep(.0,.6, 1.-abs(v.y-.5)*2.);
+      gl_FragColor = vec4(col, 1.);
+    }`;
+  function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; }
+  const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  const uK = gl.getUniformLocation(prog, 'k'), uCA = gl.getUniformLocation(prog, 'ca');
+
+  // ---------- layout ----------
+  let W = 0, H = 0, dpr = 1, ph = 0, gap = 0, widths = [], centers = [], period = 0;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.round(root.clientWidth * dpr); H = Math.round(root.clientHeight * dpr);
+    canvas.width = strip.width = W; canvas.height = strip.height = H; gl.viewport(0, 0, W, H);
+    ph = Math.min(H * .3, W * .175); gap = ph * .16;
+    widths = imgs.map((im, i) => ph * (im.dataset.ratio ? +im.dataset.ratio : [1.5, .78, .78][i % 3]));   // data-ratio overrides the rhythm
+    centers = []; let c = 0;
+    widths.forEach((w, i) => { if (i) c += widths[i-1]/2 + gap + w/2; centers.push(c); });
+    period = c + widths[n-1]/2 + gap + widths[0]/2;
+  }
+  const camAt = (pos) => {                     // continuous slide index → strip x
+    const f = Math.floor(pos), t = pos - f, i = ((f % n) + n) % n, j = (i + 1) % n;
+    const loops = Math.floor(f / n) * period;
+    const a = centers[i] + loops, b = (j === 0 ? centers[0] + period : centers[j]) + loops;
+    return a + (b - a) * t;
+  };
+
+  const state = { pos: 0, k: 1, ca: .004, intro: 0 };
+  let lastPos = null, lastT = 0, vel = 0;
+  function cover(im, x, y, w, h){
+    const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh2 = h / r;
+    sx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, x, y, w, h);
+  }
+  function render(){
+    if (!W) return;
+    const cam = camAt(state.pos);
+    const now = gsap.globalTimeline.time();                  // time-based velocity (slides / s)
+    if (lastPos !== null && now > lastT) vel = vel * .5 + ((state.pos - lastPos) / (now - lastT)) * .5;
+    if (now !== lastT) { lastPos = state.pos; lastT = now; }
+    sx.fillStyle = '#fff'; sx.fillRect(0, 0, W, H);
+    const g = sx.createRadialGradient(W/2, H*.52, 0, W/2, H*.52, W*.32);   // soft floor shadow
+    g.addColorStop(0, 'rgba(0,0,0,.085)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    sx.fillStyle = g; sx.fillRect(0, 0, W, H);
+    const top = H * .5 - ph / 2;
+    for (let i = 0; i < n; i++) for (let k = -2; k <= 2; k++) {
+      const w = widths[i], x = W/2 + centers[i] + k*period - cam - w/2;
+      if (x > W || x + w < 0) continue;
+      const drop = state.intro * H * (.6 + .08 * Math.abs(x + w/2 - W/2) / W * 10);   // intro rise
+      cover(imgs[i], x, top + drop, w, ph);
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip);
+    const speed = Math.min(Math.abs(vel) * .22, .7);
+    gl.uniform1f(uK, state.k + speed);
+    gl.uniform1f(uCA, state.ca + speed * .007);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  window.__render = render;
+
+  // ---------- text swap (per-character roll) ----------
+  function setText(el, txt, dir){
+    [...el.children].forEach(line => {
+      gsap.to(line.children, { yPercent: -110 * dir, opacity: 0, duration: .45, ease: 'power3.in', stagger: .01, onComplete: () => line.remove() });
+    });
+    const line = document.createElement('div'); line.className = 'glass__line';
+    [...txt].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; line.appendChild(s); });
+    el.appendChild(line);
+    gsap.fromTo(line.children, { yPercent: 110 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .75, delay: .22, ease: 'expo.out', stagger: .016 });
+  }
+  function label(dir = 1){
+    const im = imgs[((cur % n) + n) % n];
+    setText(titleEl, im.dataset.title, dir); setText(subEl, im.dataset.sub, dir);
+  }
+
+  // ---------- navigation ----------
+  let cur = 0, tween;
+  function goTo(target, dur = 1.15){
+    const dir = Math.sign(target - cur) || 1;
+    cur = Math.round(target); tween && tween.kill();
+    tween = gsap.to(state, { pos: cur, duration: reduce ? .01 : dur, ease: 'expo.inOut', onUpdate: render });
+    label(dir); restartAuto();
+  }
+  const next = () => goTo(cur + 1), prev = () => goTo(cur - 1);
+
+  function intro(){
+    state.intro = 1; state.pos = -1.5; state.k = 1.8;
+    gsap.to(state, { intro: 0, duration: 1.4, ease: 'expo.out', onUpdate: render });
+    gsap.to(state, { pos: 0, k: 1, duration: 1.8, ease: 'expo.inOut', onUpdate: render });
+    label(1);
+    gsap.from(root.querySelector('.glass__cta'), { y: 20, opacity: 0, duration: 1, delay: .8, ease: 'expo.out' });
+  }
+
+  // drag with momentum
+  let dragging = false, x0 = 0, p0 = 0, lx = 0, lt = 0, v = 0;
+  root.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a')) return;
+    dragging = true; x0 = lx = e.clientX; p0 = state.pos; lt = performance.now(); v = 0;
+    tween && tween.kill(); stopAuto(); root.setPointerCapture(e.pointerId);
+  });
+  root.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now(); v = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+    const avgW = (period / n) / dpr;
+    state.pos = p0 - (e.clientX - x0) / avgW;
+  });const up = () => { if (!dragging) return; dragging = false; const avgW = (period / n) / dpr; goTo(Math.round(state.pos - v * 220 / avgW), 1.2); };
+  root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+  root.querySelector('.glass__nav--next').onclick = next;
+  root.querySelector('.glass__nav--prev').onclick = prev;
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
+  addEventListener('resize', () => { resize(); render(); });
+
+  let auto; const every = parseFloat(root.dataset.autoplay) || 0;
+  function stopAuto(){ auto && auto.kill(); }
+  function restartAuto(){ stopAuto(); if (every && !RECORD && !reduce) auto = gsap.delayedCall(every, next); }
+  root.addEventListener('pointerenter', stopAuto); root.addEventListener('pointerleave', restartAuto);
+
+  const ready = Promise.all(imgs.map(i => i.decode().catch(()=>{}))).then(() => { resize(); render(); });
+  if (!RECORD) gsap.ticker.add(render);
+  window.slider = { next, prev, intro, ready };
+  if (!RECORD) ready.then(() => { intro(); gsap.delayedCall(1.8, restartAuto); });
+})();
+</script>
+</body>
+</html>
