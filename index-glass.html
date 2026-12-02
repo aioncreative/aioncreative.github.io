@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AION Creative | A creative studio for brands that sell on sight</title>
+<meta name="description" content="AION is a small creative studio for brands that sell on sight. Tell us what you sell and we make your first set free. Pay only if it earns it.">
+<meta name="theme-color" content="#F1E8DB">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://aioncreative.work.gd/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AION Creative">
+<meta property="og:title" content="AION Creative | A creative studio for brands that sell on sight">
+<meta property="og:description" content="A creative studio for brands that sell on sight. Your first set is free. Pay only if it earns it.">
+<meta property="og:image" content="https://aioncreative.work.gd/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bric-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format("woff2")}
+@font-face{font-family:Bric;font-weight:400;font-display:swap;src:url(fonts/bric-400.woff2) format("woff2")}
+@font-face{font-family:Bric;font-weight:700;font-display:swap;src:url(fonts/bric-700.woff2) format("woff2")}
+:root{--ink:#1A1410;--paper:#F1E8DB;--paper2:#E8DCCB;--coral:#FF6B4A;--mute:#5B4F45;--line:rgba(26,20,16,.16);--pad:clamp(20px,5vw,72px);--max:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Bric,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section[id]{scroll-margin-top:72px}
+.sec{padding:clamp(56px,9vw,112px) 0}
+.alt{background:var(--paper2)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:14px}
+h2{font-size:clamp(30px,4.2vw,48px);max-width:20ch}
+.lead{max-width:60ch;color:var(--mute);margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.btn.p{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.btn.p:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.s{background:transparent;color:var(--ink)}
+.btn.s:hover{background:var(--ink);color:var(--paper)}
+.skip{position:fixed;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,237,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.lg{height:26px;width:auto;display:block}
+.logo{display:block;color:var(--ink)}
+nav.m{display:flex;gap:28px;align-items:center}
+nav.m a{text-decoration:none;font-size:15px;font-weight:700}
+nav.m a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+nav.m .btn{min-height:40px;padding:0 18px;font-size:15px}
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center}
+h1{font-size:clamp(34px,4.6vw,56px);max-width:17ch}
+.hero p.l{margin-top:22px;max-width:50ch;color:var(--mute);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fig{position:relative}
+.fig .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--paper2)}
+.fig img{width:100%;height:100%;object-fit:cover}
+.fig figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.chip{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.ph{position:relative;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:44px;list-style:none;border-top:1px solid var(--line)}
+.grid3 li{padding:24px 0;border-bottom:1px solid var(--line)}
+.grid3 h3{font-size:21px;margin-bottom:8px}
+.grid3 p{color:var(--mute);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:44px;list-style:none}
+.card{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;color:inherit;font:inherit}
+.card .ph{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--paper2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.03)}
+.cn{display:block;margin-top:10px;font-weight:700;font-size:16px}
+.cm{display:block;font-size:14px;color:var(--mute)}
+.note{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute);max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px;list-style:none}
+.steps .n{display:block;font-family:Fraunces,serif;font-size:15px;color:var(--mute);margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid var(--coral)}
+.steps h3{font-size:21px;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);margin-top:36px}
+.two p+p{margin-top:14px}
+.two p{max-width:56ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:32px}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--mute);max-width:64ch}
+.faqw{max-width:820px;margin-top:36px}
+.contact{background:var(--ink);color:var(--paper)}
+.contact .eyebrow,.contact .lead{color:#D9CFC2}
+.contact .em{display:inline-block;margin-top:22px;font-family:Fraunces,serif;font-size:clamp(20px,3vw,30px);color:var(--paper);text-underline-offset:6px;word-break:break-all}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:700}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;border:1.5px solid #6d6258;background:#241c16;color:var(--paper)}
+textarea{min-height:110px;resize:vertical}
+.contact :focus-visible{outline-color:var(--coral)}
+#cf-err{color:#FFB4A3;font-size:14px;min-height:1em}
+.fine{font-size:13px;color:#D9CFC2}
+footer{padding:36px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{margin-right:18px}
+footer .lg{height:20px;color:var(--ink)}
+dialog#dlg{border:0;background:transparent;overscroll-behavior:none;touch-action:none;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;padding:0;border-radius:0;overflow:hidden;cursor:default}
+dialog#dlg[open]{display:flex;align-items:center;justify-content:center}
+dialog#dlg::backdrop{background:rgba(12,9,7,.62)}
+#dw{width:min(86vw,440px)}
+#dw.rise{animation:rise .32s cubic-bezier(.25,.9,.3,1) both}
+@keyframes rise{from{transform:translateY(56px);opacity:0}to{transform:translateY(0);opacity:1}}
+#dt{display:flex;gap:14px;width:100%;aspect-ratio:4/5;will-change:transform;touch-action:none}
+#dt.anim{transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .28s ease}
+#dt .sl{flex:0 0 100%;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#14100d}
+#dt .sl.zooming{overflow:visible;border-radius:0;position:relative;z-index:5}
+#dt .sl.zooming img{border-radius:0}
+#dt .sl img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:center center}
+#dt .sl img.zanim{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.card img{transition:none}}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ nav.m a:not(.btn){display:none}
+ .hero .wrap,.two,.ct{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr;gap:22px 14px}
+ .steps,.grid3{grid-template-columns:1fr}
+ .dn p{display:none}
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 1.1 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.contact{position:relative}
+  .glass{position:relative;width:100%;height:min(74vh,640px);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+  .glass:active{cursor:grabbing}
+  .glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .glass__head{position:absolute;left:0;right:0;top:9%;text-align:center;pointer-events:none}
+  .glass__title{font-size:clamp(15px,2.3vw,26px);font-weight:500;letter-spacing:-.02em;overflow:hidden;line-height:1.15;height:1.15em}
+  .glass__sub{margin-top:.35em;font:400 clamp(9px,1.05vw,12px)/1.2 "Space Mono",monospace;color:var(--muted);letter-spacing:.04em;overflow:hidden;height:1.25em}
+  .glass__title,.glass__sub{position:relative}.glass__line{position:absolute;left:0;right:0;top:0}.glass__line span{display:inline-block;white-space:pre}
+  .glass__cta{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);padding:.7em 1.4em;border-radius:999px;background:#f1f1f1;color:var(--ink);font:500 clamp(9px,1vw,12px)/1 "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .25s}
+  .glass__cta:hover{background:#e4e4e4}
+  .glass__nav{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;z-index:2}
+  .glass__nav--prev{left:16px}.glass__nav--next{right:16px}
+  .glass__nav svg{width:14px;height:14px}
+  .embed .glass__nav{display:none}
+  .glass__src{display:none}
+  .glasswrap{width:100vw;margin-left:calc(50% - 50vw);background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AION Creative","url":"https://aioncreative.work.gd/","email":"hello.aioncreative@gmail.com","description":"A small creative studio for brands that sell on sight."}</script>
+<link rel="stylesheet" href="thanks/thanks.css"><script src="themes/themes.js"></script><script src="themes/engine.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top" aria-label="AION home"><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></a>
+<nav class="m" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#about">About</a><a class="btn p" href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div>
+<p class="eyebrow">AION Creative Studio</p>
+<h1>A creative studio for brands that sell on sight.</h1>
+<p class="l">Tell us what you sell. We make your first set free. If it earns it, you pay what it is worth. If not, you owe nothing.</p>
+<div class="cta"><a class="btn p" href="#contact">Get your free set</a><a class="btn s" href="#work">See the work</a></div>
+</div>
+<figure class="fig"><span class="ph"><img src="img/jar2.webp" width="1080" height="1350" alt="A small amber glass jar of cream, open on a limestone ledge in low sun, with a swipe of cream beside it" fetchpriority="high" decoding="async"></span><figcaption>Self-initiated study. Not client work.</figcaption></figure>
+</div></section>
+
+<section class="sec alt" id="work"><div class="wrap">
+<p class="eyebrow">Portfolio</p>
+<h2>Selected work</h2>
+<p class="lead">Invented brands. Not client work.</p>
+<div class="glasswrap"><section class="glass" data-autoplay="2.6">
+  <canvas></canvas>
+  <div class="glass__head"><div class="glass__title"></div><div class="glass__sub"></div></div>
+  <a class="glass__cta" href="#contact">Explore</a>
+  <button class="glass__nav glass__nav--prev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="glass__nav glass__nav--next" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></button>
+  <!-- Slides: image + title + subtitle. Landscape or portrait both work. -->
+  <div class="glass__src">
+    <img src="img/g-food-1.webp"        data-title="Food"         data-sub="Pancakes, syrup frozen mid-pour">
+    <img src="img/g-perfume-1.webp"     data-title="Perfume"      data-sub="Bottle in a water ring">
+    <img src="img/g-candles-1.webp"     data-title="Candles"      data-sub="Candle on a brass tray">
+    <img src="img/g-accessories-1.webp" data-title="Accessories"  data-sub="Watch beside a silver tray">
+    <img src="img/g-skincare-1.webp"    data-title="Skincare"     data-sub="Cream jar, swirl texture">
+    <img src="img/g-homeware-1.webp"    data-title="Homeware"     data-sub="Vase with pampas grass">
+    <img src="img/g-fitness-1.webp"     data-title="Fitness"      data-sub="Kettlebell chalk burst">
+    <img src="img/g-pet-1.webp"         data-title="Pet"          data-sub="Kibble pour">
+    <img src="img/g-beautytools-1.webp" data-title="Beauty tools" data-sub="Jade roller on wet slate">
+    <img src="img/g-coffee-2.webp"      data-title="Coffee"       data-sub="Espresso in an ice cube">
+    <img src="img/g-sneakers-2.webp"    data-title="Sneakers"     data-sub="Sneaker on the green door">
+    <img src="img/g-supplements-3.webp" data-title="Supplements"  data-sub="Tub on a brass tray">
+    <img src="img/g-furniture-3.webp"   data-title="Furniture"    data-sub="Armchair in window light">
+    <img src="img/g-tech-1.webp"        data-title="Tech"         data-sub="Speaker in ice">
+    <img src="img/g-drinks-2.webp"      data-title="Drinks"       data-sub="Can in a water-splash crown">
+  </div>
+</section></div>
+<ul class="cards">
+<li><button class="card" type="button" data-b="0" aria-label="View Food"><span class="ph"><img src="img/g-food-1-s.webp" width="540" height="675" alt="Pancakes, syrup frozen mid-pour, Food concept" loading="lazy" decoding="async"></span><span class="cn">Food</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="1" aria-label="View Perfume"><span class="ph"><img src="img/g-perfume-1-s.webp" width="540" height="675" alt="Bottle in a water ring, Perfume concept" loading="lazy" decoding="async"></span><span class="cn">Perfume</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="2" aria-label="View Candles"><span class="ph"><img src="img/g-candles-1-s.webp" width="540" height="675" alt="Candle on a brass tray, Candles concept" loading="lazy" decoding="async"></span><span class="cn">Candles</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="3" aria-label="View Accessories"><span class="ph"><img src="img/g-accessories-1-s.webp" width="540" height="675" alt="Watch beside a silver tray, Accessories concept" loading="lazy" decoding="async"></span><span class="cn">Accessories</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="4" aria-label="View Skincare"><span class="ph"><img src="img/g-skincare-1-s.webp" width="540" height="675" alt="Cream jar, swirl texture, Skincare concept" loading="lazy" decoding="async"></span><span class="cn">Skincare</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="5" aria-label="View Homeware"><span class="ph"><img src="img/g-homeware-1-s.webp" width="540" height="675" alt="Vase with pampas grass, Homeware concept" loading="lazy" decoding="async"></span><span class="cn">Homeware</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="6" aria-label="View Fitness"><span class="ph"><img src="img/g-fitness-1-s.webp" width="540" height="675" alt="Kettlebell chalk burst, Fitness concept" loading="lazy" decoding="async"></span><span class="cn">Fitness</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="7" aria-label="View Pet"><span class="ph"><img src="img/g-pet-1-s.webp" width="540" height="675" alt="Kibble pour, Pet concept" loading="lazy" decoding="async"></span><span class="cn">Pet</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="8" aria-label="View Beauty tools"><span class="ph"><img src="img/g-beautytools-1-s.webp" width="540" height="675" alt="Jade roller on wet slate, Beauty tools concept" loading="lazy" decoding="async"></span><span class="cn">Beauty tools</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="9" aria-label="View Coffee"><span class="ph"><img src="img/g-coffee-1-s.webp" width="540" height="675" alt="SLOW poster, Coffee concept" loading="lazy" decoding="async"></span><span class="cn">Coffee</span><span class="cm">6 images</span></button></li>
+<li><button class="card" type="button" data-b="10" aria-label="View Sneakers"><span class="ph"><img src="img/g-sneakers-1-s.webp" width="540" height="675" alt="Shoe as a mountain, Sneakers concept" loading="lazy" decoding="async"></span><span class="cn">Sneakers</span><span class="cm">5 images</span></button></li>
+<li><button class="card" type="button" data-b="11" aria-label="View Supplements"><span class="ph"><img src="img/g-supplements-1-s.webp" width="540" height="675" alt="Supplement Christmas tree, Supplements concept" loading="lazy" decoding="async"></span><span class="cn">Supplements</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="12" aria-label="View Furniture"><span class="ph"><img src="img/g-furniture-1-s.webp" width="540" height="675" alt="Styled living room, Furniture concept" loading="lazy" decoding="async"></span><span class="cn">Furniture</span><span class="cm">3 images</span></button></li>
+<li><button class="card" type="button" data-b="13" aria-label="View Tech"><span class="ph"><img src="img/g-tech-1-s.webp" width="540" height="675" alt="Speaker in ice, Tech concept" loading="lazy" decoding="async"></span><span class="cn">Tech</span><span class="cm">4 images</span></button></li>
+<li><button class="card" type="button" data-b="14" aria-label="View Drinks"><span class="ph"><img src="img/g-drinks-1-s.webp" width="540" height="675" alt="Contact sheet, Drinks concept" loading="lazy" decoding="async"></span><span class="cn">Drinks</span><span class="cm">3 images</span></button></li>
+</ul>
+<p class="note">Invented brands. Not client work.</p>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+<p class="eyebrow">Services</p>
+<h2>What we make</h2>
+<p class="lead">Everything starts from your real product.</p>
+<ul class="grid3"><li><h3>Product and brand images</h3><p>Hero shots, with the crops you need for web and social.</p></li><li><h3>Concept sets</h3><p>A full set made first, so you judge the work before anything else. Free.</p></li><li><h3>Campaigns and ads</h3><p>Connected images and posts, in the sizes each platform needs.</p></li><li><h3>Launch kits</h3><p>Visuals for listings, openings and drops.</p></li><li><h3>Identity and websites</h3><p>Logo, colour, type and a site. Quoted before we start.</p></li><li><h3>Brand films</h3><p>Never free. Quoted on their own, always.</p></li></ul>
+</div></section>
+
+<section class="sec alt" id="process"><div class="wrap">
+<p class="eyebrow">Process</p>
+<h2>How it works</h2>
+<ol class="steps"><li><span class="n">01</span><h3>Send a note</h3><p>Tell us what you sell. A link or a few photos is plenty.</p></li><li><span class="n">02</span><h3>We make your frames</h3><p>Four frames for one product line, built from your real product. Free, yours to use.</p></li><li><span class="n">03</span><h3>You decide</h3><p>Like them? Pay what you think they are worth. If not, you owe nothing.</p></li><li><span class="n">04</span><h3>Larger work</h3><p>Films, campaigns and sites, agreed and quoted in writing first.</p></li></ol>
+</div></section>
+
+<section class="sec" id="pricing"><div class="wrap">
+<p class="eyebrow">Pricing</p>
+<h2>Free first, then what it is worth</h2>
+<div class="two">
+<div><p>We make your first four frames before we talk money, so you judge the work, not a promise.</p><p>If you like them, you pay what you think they are worth. If you want more, we agree it and quote it in writing before we start. Ongoing monthly work is quoted the same way, on request.</p></div>
+<div><p>Brand films are the exception. They are never free and are quoted on their own.</p><p>The Locked Box is reserved for those who say yes. It opens with any yes, whatever form the work takes. That is all we will say about it.</p></div>
+</div>
+</div></section>
+
+<section class="sec alt" id="about"><div class="wrap">
+<p class="eyebrow">About</p>
+<h2>Small studio. Nothing hidden.</h2>
+<div class="two">
+<div><p>AION is a small creative studio. We make images that sell your product, and we show the work before we ask for anything.</p><p>We are young, so we have no client work to show yet. Everything here is self-initiated, and it says so.</p></div>
+<div><p>We use AI image and video tools, directed by us and built from your real products and packaging. Every word on a label is checked before anything leaves.</p><p>We do not pass it off as a photoshoot.</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+<p class="eyebrow">Questions</p>
+<h2>Before you write</h2>
+<div class="faqw"><details><summary>What do I get for free?</summary><p>Four frames for one of your product lines, before any money is discussed. They are yours to use anywhere.</p></details><details><summary>What if I do not like them?</summary><p>Then you owe nothing. You judge the set, and only if it earns it do you pay what it is worth.</p></details><details><summary>Is the work on this site from real clients?</summary><p>No. It is self-initiated concept work, made by us to show the standard.</p></details><details><summary>How is the work made?</summary><p>With AI image and video tools, directed by us. We start from your real product and label, match them, and check every word. We do not pass it off as a photoshoot.</p></details><details><summary>How long does it take?</summary><p>We aim to send your first frames within a few days of your note. Films take longer, and we say so when we quote.</p></details><details><summary>Do you make films?</summary><p>Yes. Films are never free and are quoted on their own, after you have seen the frames and said yes.</p></details></div>
+</div></section>
+
+<section class="sec contact" id="contact"><div class="wrap ct">
+<div>
+<p class="eyebrow">Contact</p>
+<h2>Tell us what you sell</h2>
+<p class="lead">A line about what you do and a photo or a link is enough. Next, you get your first set.</p>
+<a class="em" href="mailto:hello.aioncreative@gmail.com">hello.aioncreative@gmail.com</a>
+</div>
+<form id="cf" novalidate aria-label="Contact form">
+<div><label for="cf-n">Your name</label><input id="cf-n" autocomplete="name"></div>
+<div><label for="cf-e">Your email *</label><input id="cf-e" type="email" autocomplete="email" required></div>
+<div><label for="cf-t">What do you sell?</label><select id="cf-t"><option value="">Choose one</option><option>Food and drink</option><option>Skincare and beauty</option><option>Fitness and gyms</option><option>Property and interiors</option><option>Fashion and retail</option><option>Something else</option></select></div>
+<div><label for="cf-m">A line about it, and a link if you have one</label><textarea id="cf-m"></textarea></div>
+<div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input id="cf-h" name="website_url" tabindex="-1" autocomplete="off"></label></div>
+<p id="cf-err" role="alert"></p>
+<button class="btn p" type="submit">Get your free set</button>
+<p class="fine">Pressing the button sends your message to hello.aioncreative@gmail.com through Web3Forms, a form-to-email service. If that fails, your email app opens with the message ready instead. <a href="privacy.html">Privacy</a></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></div><div><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></div><p>&copy; AION Creative. All work shown is self-initiated concept work. No cookies. No tracking.</p></div></footer>
+
+<dialog id="dlg" aria-label="Work image viewer"><div id="dw"><div id="dt"></div></div></dialog>
+<script>
+const D=[{"n": "Food", "f": [{"id": "g-food-1", "w": 1122, "h": 1402, "t": "1. Pancakes, syrup frozen mid-pour"}, {"id": "g-food-2", "w": 1122, "h": 1402, "t": "2. Croissant tear"}, {"id": "g-food-3", "w": 1122, "h": 1402, "t": "3. Lime splash macro"}, {"id": "g-food-4", "w": 1122, "h": 1402, "t": "4. Honey drizzle"}]}, {"n": "Perfume", "f": [{"id": "g-perfume-1", "w": 1122, "h": 1402, "t": "5. Bottle in a water ring"}, {"id": "g-perfume-2", "w": 1122, "h": 1402, "t": "6. Petals frozen mid-air"}, {"id": "g-perfume-3", "w": 1122, "h": 1402, "t": "7. Bottle on red silk"}, {"id": "g-perfume-4", "w": 1122, "h": 1402, "t": "8. Caustics bottle"}]}, {"n": "Candles", "f": [{"id": "g-candles-1", "w": 1122, "h": 1402, "t": "9. Candle on a brass tray"}, {"id": "g-candles-2", "w": 1122, "h": 1402, "t": "10. Blown-out candle"}, {"id": "g-candles-3", "w": 1122, "h": 1402, "t": "11. Match-light moment"}, {"id": "g-candles-4", "w": 1122, "h": 1402, "t": "12. Candle on linen books"}]}, {"n": "Accessories", "f": [{"id": "g-accessories-1", "w": 1122, "h": 1402, "t": "13. Watch beside a silver tray"}, {"id": "g-accessories-2", "w": 1122, "h": 1402, "t": "14. Sunglasses on acrylic"}, {"id": "g-accessories-3", "w": 1122, "h": 1402, "t": "15. Hand-held handbag"}, {"id": "g-accessories-4", "w": 1122, "h": 1402, "t": "16. Gold on wet mirror"}]}, {"n": "Skincare", "f": [{"id": "g-skincare-1", "w": 1122, "h": 1402, "t": "17. Cream jar, swirl texture"}, {"id": "g-skincare-2", "w": 1122, "h": 1402, "t": "18. Serum drop frozen"}, {"id": "g-skincare-3", "w": 1122, "h": 1402, "t": "19. Cream scoop macro"}, {"id": "g-skincare-4", "w": 1122, "h": 1402, "t": "20. Bottle on a stone pedestal"}]}, {"n": "Homeware", "f": [{"id": "g-homeware-1", "w": 1122, "h": 1402, "t": "21. Vase with pampas grass"}, {"id": "g-homeware-2", "w": 1122, "h": 1402, "t": "22. Mug with frozen steam"}, {"id": "g-homeware-3", "w": 1122, "h": 1402, "t": "23. Knit throw stack"}, {"id": "g-homeware-4", "w": 1122, "h": 1402, "t": "24. Ribbed glassware caustics"}]}, {"n": "Fitness", "f": [{"id": "g-fitness-1", "w": 1122, "h": 1402, "t": "25. Kettlebell chalk burst"}, {"id": "g-fitness-2", "w": 1122, "h": 1402, "t": "26. Yoga mat and bottle"}, {"id": "g-fitness-3", "w": 1122, "h": 1402, "t": "27. Jump rope frozen arc"}, {"id": "g-fitness-4", "w": 1122, "h": 1402, "t": "28. Hand-held shaker bottle"}]}, {"n": "Pet", "f": [{"id": "g-pet-1", "w": 1122, "h": 1402, "t": "29. Kibble pour"}, {"id": "g-pet-2", "w": 1122, "h": 1402, "t": "30. Boucle pet bed"}, {"id": "g-pet-3", "w": 1122, "h": 1402, "t": "31. Hand-held braided leash"}, {"id": "g-pet-4", "w": 1122, "h": 1402, "t": "32. Treat jar hero"}]}, {"n": "Beauty tools", "f": [{"id": "g-beautytools-1", "w": 1122, "h": 1402, "t": "33. Jade roller on wet slate"}, {"id": "g-beautytools-2", "w": 1122, "h": 1402, "t": "34. Brush set in a cup"}, {"id": "g-beautytools-3", "w": 1122, "h": 1402, "t": "35. Silk scrunchie"}, {"id": "g-beautytools-4", "w": 1122, "h": 1402, "t": "36. Hair dryer with coiled cord"}]}, {"n": "Coffee", "f": [{"id": "g-coffee-1", "w": 1122, "h": 1402, "t": "SLOW poster"}, {"id": "g-coffee-2", "w": 1122, "h": 1402, "t": "Espresso in an ice cube"}, {"id": "g-coffee-3", "w": 1122, "h": 1402, "t": "Chestnut colour tile"}, {"id": "g-coffee-4", "w": 1122, "h": 1402, "t": "Cups on a snowy branch"}, {"id": "g-coffee-5", "w": 1122, "h": 1402, "t": "Espresso on a silver tray"}, {"id": "g-coffee-6", "w": 1122, "h": 1402, "t": "Hand-held iced coffee"}]}, {"n": "Sneakers", "f": [{"id": "g-sneakers-1", "w": 1122, "h": 1402, "t": "Shoe as a mountain"}, {"id": "g-sneakers-2", "w": 1122, "h": 1402, "t": "Sneaker on the green door"}, {"id": "g-sneakers-3", "w": 1122, "h": 1402, "t": "Sneaker in a terrarium"}, {"id": "g-sneakers-4", "w": 1122, "h": 1402, "t": "Sneaker in a water splash"}, {"id": "g-sneakers-5", "w": 1122, "h": 1402, "t": "Hand-held sneaker"}]}, {"n": "Supplements", "f": [{"id": "g-supplements-1", "w": 1122, "h": 1402, "t": "Supplement Christmas tree"}, {"id": "g-supplements-2", "w": 1122, "h": 1402, "t": "Powder scoop under glass"}, {"id": "g-supplements-3", "w": 1122, "h": 1402, "t": "Tub on a brass tray"}, {"id": "g-supplements-4", "w": 1122, "h": 1402, "t": "Powder pour with splash"}]}, {"n": "Furniture", "f": [{"id": "g-furniture-1", "w": 1122, "h": 1402, "t": "Styled living room"}, {"id": "g-furniture-2", "w": 1122, "h": 1402, "t": "Armchair under a bell jar"}, {"id": "g-furniture-3", "w": 1122, "h": 1402, "t": "Armchair in window light"}]}, {"n": "Tech", "f": [{"id": "g-tech-1", "w": 1122, "h": 1402, "t": "Speaker in ice"}, {"id": "g-tech-2", "w": 1122, "h": 1402, "t": "Onyx colour tile"}, {"id": "g-tech-3", "w": 1122, "h": 1402, "t": "Speaker on a Christmas mantel"}, {"id": "g-tech-4", "w": 1122, "h": 1402, "t": "Earbuds on a wet silver tray"}]}, {"n": "Drinks", "f": [{"id": "g-drinks-1", "w": 1122, "h": 1402, "t": "Contact sheet"}, {"id": "g-drinks-2", "w": 1122, "h": 1402, "t": "Can in a water-splash crown"}, {"id": "g-drinks-3", "w": 1122, "h": 1402, "t": "Can on a brass tray"}]}];
+const dlg=document.getElementById('dlg'),dw=document.getElementById('dw'),dt=document.getElementById('dt');let b=0,i=0,N=0;
+function build(){dt.innerHTML='';const fs=D[b].f;N=fs.length;for(let k=0;k<N;k++){const s=document.createElement('div');s.className='sl';const im=new Image();im.src='img/'+fs[k].id+'.webp';im.alt=D[b].n+': '+fs[k].t;s.appendChild(im);dt.appendChild(s)}}
+function stepPx(){const sl=dt.querySelector('.sl');return sl?sl.offsetWidth+14:0}
+function go(anim){if(!anim){dt.classList.remove('anim')}dt.style.transform='translateX('+(-i*stepPx())+'px)';if(!anim){requestAnimationFrame(()=>requestAnimationFrame(()=>dt.classList.add('anim')))}}
+function step(d){const j=Math.min(Math.max(i+d,0),N-1);if(j!==i){i=j}go(true)}
+let guardUntil=0,closing=false;
+function safeClose(){if(closing)return;closing=true;guardUntil=Date.now()+450;
+const swallow=ev=>{ev.stopPropagation();ev.preventDefault()};
+window.addEventListener('click',swallow,{capture:true});
+setTimeout(()=>window.removeEventListener('click',swallow,{capture:true}),450);
+dt.classList.add('anim');dt.style.transform='translateX('+(-i*stepPx())+'px) translateY('+window.innerHeight+'px)';dt.style.opacity='0';
+setTimeout(()=>{dlg.close();closing=false;dt.classList.remove('anim');dt.style.transform='';dt.style.opacity=''},300)}
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{if(dlg.open||Date.now()<guardUntil)return;b=+c.dataset.b;i=0;build();dlg.showModal();go(false);dw.classList.add('rise');document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}));
+dlg.addEventListener('close',()=>{document.body.style.overflow='';document.documentElement.style.overflow='';dw.classList.remove('rise');pts.clear();pinch=null});
+dw.addEventListener('animationend',()=>{dw.classList.remove('rise')});
+let sx=0,sy=0,st=0,dx=0,dy=0,drag=false,axis=null,onCard=false;
+const pts=new Map();let pinch=null;
+function curImg(){const sl=dt.children[i];return sl?sl.querySelector('img'):null}
+let zt=0;
+function endPinch(){const im=curImg();const sl=dt.children[i];if(im){im.classList.add('zanim');im.style.transform='';clearTimeout(zt);zt=setTimeout(()=>{im.classList.remove('zanim');if(sl){sl.classList.remove('zooming')}},300)}pinch=null}
+dlg.addEventListener('pointerdown',e=>{if(closing)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(pts.size===2){const p=[...pts.values()];pinch={d0:Math.max(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),1),mx:(p[0].x+p[1].x)/2,my:(p[0].y+p[1].y)/2};axis='pinch';const im=curImg();const sl=dt.children[i];clearTimeout(zt);if(im){im.classList.remove('zanim')}if(sl){sl.classList.add('zooming')}drag=false;try{dlg.setPointerCapture(e.pointerId)}catch(_){};return}
+sx=e.clientX;sy=e.clientY;st=Date.now();dx=0;dy=0;axis=null;drag=true;onCard=dt.contains(e.target);dt.classList.remove('anim');try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
+dlg.addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,{x:e.clientX,y:e.clientY})}
+if(axis==='pinch'&&pinch&&pts.size>=2){const p=[...pts.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);const mx=(p[0].x+p[1].x)/2,my=(p[0].y+p[1].y)/2;
+const sc=Math.min(Math.max(d/pinch.d0,1),4);const im=curImg();if(im){im.style.transform='translate('+(mx-pinch.mx)+'px,'+(my-pinch.my)+'px) scale('+sc+')'}return}
+if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;
+if(axis===null&&(Math.abs(dx)>8||Math.abs(dy)>8)){axis=Math.abs(dx)>Math.abs(dy)?'x':'y'}
+if(axis==='x'){const sp=stepPx();let off=-i*sp+dx;
+if((i===0&&dx>0)||(i===N-1&&dx<0)){off=-i*sp+dx/3}
+dt.style.transform='translateX('+off+'px)'}
+else if(axis==='y'&&dy>0){dt.style.transform='translateX('+(-i*stepPx())+'px) translateY('+dy+'px)'}});
+dlg.addEventListener('pointerup',e=>{pts.delete(e.pointerId);
+if(axis==='pinch'){if(pts.size<2){endPinch();axis=null}return}
+if(!drag)return;drag=false;dt.classList.add('anim');const el=Date.now()-st,v=dx/Math.max(el,1),sp=stepPx();
+if(axis==='x'){if(dx<-sp*0.18||v<-0.4){i=Math.min(i+1,N-1)}else if(dx>sp*0.18||v>0.4){i=Math.max(i-1,0)}go(true)}
+else if(axis==='y'){if(dy>70){safeClose()}else{go(true)}}
+else if(Math.abs(dx)<10&&Math.abs(dy)<10&&el<500&&!onCard){safeClose()}
+else{go(true)}});
+dlg.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(axis==='pinch'){if(pts.size<2){endPinch();axis=null}return}if(drag){drag=false;dt.classList.add('anim');go(true)}});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let wAcc=0,wLast=0,wCool=0;
+dlg.addEventListener('wheel',e=>{e.preventDefault();
+if(closing||axis==='pinch'||pinch)return;
+const f=e.deltaMode===1?16:1;const dx=e.deltaX*f,dy=e.deltaY*f;
+if(Math.abs(dx)<=Math.abs(dy))return;
+const now=Date.now();
+if(now<wCool)return;
+if(now-wLast>180)wAcc=0;
+wLast=now;wAcc+=dx;
+if(Math.abs(wAcc)>50){step(wAcc>0?1:-1);wAcc=0;wCool=now+350}},{passive:false});
+window.addEventListener('resize',()=>{if(dlg.open)go(false)});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:"0px 0px -4% 0px"}):null;
+document.querySelectorAll('.sec .wrap').forEach(el=>{if(io){el.classList.add('rv');io.observe(el)}});
+setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),3000);
+document.getElementById('cf').addEventListener('submit',async ev=>{ev.preventDefault();const em=cfe.value.trim(),er=document.getElementById('cf-err'),bt=ev.target.querySelector('button[type=submit]');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please enter a valid email so we can reply.';cfe.focus();return}er.textContent='';
+if(document.getElementById('cf-h').value)return;
+const body='Name: '+cfn.value+'\nEmail: '+em+'\nWhat I sell: '+cft.value+'\n\n'+cfm.value,xm=document.documentElement.dataset.th==='xmas',lab=bt.textContent;
+const mail=()=>{location.href='mailto:hello.aioncreative@gmail.com?subject='+encodeURIComponent('Free concept set request')+'&body='+encodeURIComponent(body)};
+bt.disabled=true;bt.textContent='Sending...';ev.target.setAttribute('aria-busy','true');
+let ok=false;try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'6242c006-7099-4b01-9bb8-267396b0e922',subject:'Free concept set request',from_name:'AION website',name:cfn.value,email:em,what_they_sell:cft.value,message:cfm.value,botcheck:false}),signal:ac.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});clearTimeout(t);
+const d=await r.json();ok=r.ok&&(d.success===true||d.success==='true')}catch(e){ok=false}
+bt.disabled=false;bt.textContent=lab;ev.target.removeAttribute('aria-busy');
+if(ok){ev.target.reset();AionThanks.show({kind:'sent',xmas:xm})}else{AionThanks.show({kind:'failed',xmas:xm});setTimeout(mail,1800)}});
+const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cft=document.getElementById('cf-t'),cfm=document.getElementById('cf-m');
+</script>
+<script src="thanks/thanks.js"></script><script>
+/* Liquid Glass Carousel — Thinking Gods (thinkingods.com/prompts)A 2D strip is drawn to an offscreen canvas, then bent through a WebGL "glass lens"
+   shader: edges magnify and curve, RGB splits, and the bend gets stronger with speed. */
+(() => {
+  const root   = document.querySelector('.glass');
+  const canvas = root.querySelector('canvas');
+  const imgs   = [...root.querySelectorAll('.glass__src img')];
+  const titleEl = root.querySelector('.glass__title'), subEl = root.querySelector('.glass__sub');
+  const n = imgs.length;
+  const params = new URLSearchParams(location.search);
+  const RECORD = params.has('record');
+  if (params.has('embed')) document.body.classList.add('embed');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- WebGL setup ----------
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  const strip = document.createElement('canvas'), sx = strip.getContext('2d');
+  const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p*.5+.5; v.y = 1.-v.y; gl_Position = vec4(p,0.,1.); }`;
+  const fs = `precision highp float;
+    varying vec2 v; uniform sampler2D t; uniform float k; uniform float ca; uniform float asp;
+    vec2 warp(vec2 uv){
+      float cx = uv.x - .5;
+      float e = smoothstep(.16, .5, abs(cx)); e = e*e*(3.-2.*e);
+      float sxv = .5 + cx * (1. - .10*k*e);             // slight horizontal magnify
+      float syv = .5 + (uv.y - .5) / (1. + .85*k*e);    // strong vertical magnify → curved edges
+      syv += (uv.y-.5) * .025 * k * e * sin(cx*6.2831);  // liquid wobble
+      return vec2(sxv, syv);
+    }
+    vec3 tap(vec2 uv){ return (uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) ? vec3(1.) : texture2D(t, uv).rgb; }
+    void main(){
+      float cx = v.x - .5;
+      float e = smoothstep(.2, .5, abs(cx));
+      vec2 d = vec2(sign(cx) * ca * e * e, 0.);
+      vec3 col;
+      col.r = tap(warp(v + d)).r;
+      col.g = tap(warp(v)).g;
+      col.b = tap(warp(v - d)).b;
+      // faint glass sheen on the curved edges
+      col += vec3(.06) * e * e * smoothstep(.0,.6, 1.-abs(v.y-.5)*2.);
+      gl_FragColor = vec4(col, 1.);
+    }`;
+  function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; }
+  const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  const uK = gl.getUniformLocation(prog, 'k'), uCA = gl.getUniformLocation(prog, 'ca');
+
+  // ---------- layout ----------
+  let W = 0, H = 0, dpr = 1, ph = 0, gap = 0, widths = [], centers = [], period = 0;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.round(root.clientWidth * dpr); H = Math.round(root.clientHeight * dpr);
+    canvas.width = strip.width = W; canvas.height = strip.height = H; gl.viewport(0, 0, W, H);
+    ph = Math.min(H * .3, W * .175); gap = ph * .16;
+    if (W / dpr < 560) { ph = Math.min(H * .34, W * .30); gap = ph * .16; }   // phones: panels big enough to see
+    widths = imgs.map((im, i) => ph * (im.dataset.ratio ? +im.dataset.ratio : [1.5, .78, .78][i % 3]));   // data-ratio overrides the rhythm
+    centers = []; let c = 0;
+    widths.forEach((w, i) => { if (i) c += widths[i-1]/2 + gap + w/2; centers.push(c); });
+    period = c + widths[n-1]/2 + gap + widths[0]/2;
+  }
+  const camAt = (pos) => {                     // continuous slide index → strip x
+    const f = Math.floor(pos), t = pos - f, i = ((f % n) + n) % n, j = (i + 1) % n;
+    const loops = Math.floor(f / n) * period;
+    const a = centers[i] + loops, b = (j === 0 ? centers[0] + period : centers[j]) + loops;
+    return a + (b - a) * t;
+  };
+
+  const state = { pos: 0, k: 1, ca: .004, intro: 0 };
+  let lastPos = null, lastT = 0, vel = 0;
+  function cover(im, x, y, w, h){
+    const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh2 = h / r;
+    sx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, x, y, w, h);
+  }
+  function render(){
+    if (!W) return;
+    const cam = camAt(state.pos);
+    const now = gsap.globalTimeline.time();                  // time-based velocity (slides / s)
+    if (lastPos !== null && now > lastT) vel = vel * .5 + ((state.pos - lastPos) / (now - lastT)) * .5;
+    if (now !== lastT) { lastPos = state.pos; lastT = now; }
+    sx.fillStyle = '#fff'; sx.fillRect(0, 0, W, H);
+    const g = sx.createRadialGradient(W/2, H*.52, 0, W/2, H*.52, W*.32);   // soft floor shadow
+    g.addColorStop(0, 'rgba(0,0,0,.085)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    sx.fillStyle = g; sx.fillRect(0, 0, W, H);
+    const top = H * .5 - ph / 2;
+    for (let i = 0; i < n; i++) for (let k = -2; k <= 2; k++) {
+      const w = widths[i], x = W/2 + centers[i] + k*period - cam - w/2;
+      if (x > W || x + w < 0) continue;
+      const drop = state.intro * H * (.6 + .08 * Math.abs(x + w/2 - W/2) / W * 10);   // intro rise
+      cover(imgs[i], x, top + drop, w, ph);
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip);
+    const speed = Math.min(Math.abs(vel) * .22, .7);
+    gl.uniform1f(uK, state.k + speed);
+    gl.uniform1f(uCA, state.ca + speed * .007);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  window.__render = render;
+
+  // ---------- text swap (per-character roll) ----------
+  function setText(el, txt, dir){
+    [...el.children].forEach(line => {
+      gsap.to(line.children, { yPercent: -110 * dir, opacity: 0, duration: .45, ease: 'power3.in', stagger: .01, onComplete: () => line.remove() });
+    });
+    const line = document.createElement('div'); line.className = 'glass__line';
+    [...txt].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; line.appendChild(s); });
+    el.appendChild(line);
+    gsap.fromTo(line.children, { yPercent: 110 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .75, delay: .22, ease: 'expo.out', stagger: .016 });
+  }
+  function label(dir = 1){
+    const im = imgs[((cur % n) + n) % n];
+    setText(titleEl, im.dataset.title, dir); setText(subEl, im.dataset.sub, dir);
+  }
+
+  // ---------- navigation ----------
+  let cur = 0, tween;
+  function goTo(target, dur = 1.15){
+    const dir = Math.sign(target - cur) || 1;
+    cur = Math.round(target); tween && tween.kill();
+    tween = gsap.to(state, { pos: cur, duration: reduce ? .01 : dur, ease: 'expo.inOut', onUpdate: render });
+    label(dir); restartAuto();
+  }
+  const next = () => goTo(cur + 1), prev = () => goTo(cur - 1);
+
+  function intro(){
+    state.intro = 1; state.pos = -1.5; state.k = 1.8;
+    gsap.to(state, { intro: 0, duration: 1.4, ease: 'expo.out', onUpdate: render });
+    gsap.to(state, { pos: 0, k: 1, duration: 1.8, ease: 'expo.inOut', onUpdate: render });
+    label(1);
+    gsap.from(root.querySelector('.glass__cta'), { y: 20, opacity: 0, duration: 1, delay: .8, ease: 'expo.out' });
+  }
+
+  // drag with momentum
+  let dragging = false, x0 = 0, p0 = 0, lx = 0, lt = 0, v = 0;
+  root.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a')) return;
+    dragging = true; x0 = lx = e.clientX; p0 = state.pos; lt = performance.now(); v = 0;
+    tween && tween.kill(); stopAuto(); root.setPointerCapture(e.pointerId);
+  });
+  root.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now(); v = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+    const avgW = (period / n) / dpr;
+    state.pos = p0 - (e.clientX - x0) / avgW;
+  });const up = () => { if (!dragging) return; dragging = false; const avgW = (period / n) / dpr; goTo(Math.round(state.pos - v * 220 / avgW), 1.2); };
+  root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+  root.querySelector('.glass__nav--next').onclick = next;
+  root.querySelector('.glass__nav--prev').onclick = prev;
+  addEventListener('keydown', e => { const r=root.getBoundingClientRect(); if(r.top>innerHeight*.6||r.bottom<innerHeight*.4) return; if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
+  addEventListener('resize', () => { resize(); render(); });
+
+  let auto; const every = parseFloat(root.dataset.autoplay) || 0;
+  function stopAuto(){ auto && auto.kill(); }
+  function restartAuto(){ stopAuto(); if (every && !RECORD && !reduce) auto = gsap.delayedCall(every, next); }
+  // desktop two-finger trackpad swipe between slides
+  let gAcc=0, gLast=0, gCool=0;
+  root.addEventListener('wheel', e => {
+    const f = e.deltaMode===1 ? 16 : 1;
+    const dx = e.deltaX*f, dy = e.deltaY*f;
+    if (Math.abs(dx) <= Math.abs(dy)) return;   // horizontal-dominant only
+    e.preventDefault();
+    const now = Date.now();
+    if (now < gCool) return;
+    if (now - gLast > 180) gAcc = 0;
+    gLast = now; gAcc += dx;
+    if (Math.abs(gAcc) > 50){ gAcc>0 ? next() : prev(); gAcc = 0; gCool = now + 1150; }
+  }, { passive: false });
+  root.addEventListener('pointerenter', stopAuto); root.addEventListener('pointerleave', restartAuto);
+
+  const ready = Promise.all(imgs.map(i => i.decode().catch(()=>{}))).then(() => { resize(); render(); });
+  if (!RECORD) gsap.ticker.add(render);
+  window.slider = { next, prev, intro, ready };
+  if (!RECORD) ready.then(() => { intro(); gsap.delayedCall(1.8, restartAuto); });
+})();
+</script>
+</body>
+</html>
