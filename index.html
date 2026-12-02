@@ -145,6 +145,61 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   .embed .glass__nav{display:none}
   .glass__src{display:none}
   .glasswrap{width:100vw;margin-left:calc(50% - 50vw);background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+
+/* ---- AION glass elevation: the whole site shares the strip's frosted world ----
+   Performance rule learned the hard way: real backdrop-blur only on the few elements that
+   float over moving content (header, hero chip, contact panel). Section cards fake frost
+   with layered white gradients, so scrolling stays compositor-cheap. */
+:root{--g-hi:rgba(255,255,255,.85);--g-mid:rgba(255,255,255,.62);--g-lo:rgba(255,255,255,.34);--g-brd:rgba(255,255,255,.75);--g-sh:0 24px 60px -28px rgba(26,20,16,.38),inset 0 1px 0 rgba(255,255,255,.9)}
+/* frosted sticky nav: content glows through while you scroll */
+header.top{background:rgba(255,255,255,.48);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 12px 34px -20px rgba(26,20,16,.3)}
+/* eyebrows echo the strip's mono chrome */
+.eyebrow{font-family:"Space Mono",monospace;font-weight:400;letter-spacing:.18em}
+/* hero figure: deeper softness */
+.fig .ph{border-radius:22px;box-shadow:0 34px 70px -34px rgba(26,20,16,.45)}
+.chip{background:rgba(255,255,255,.55);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);border:1px solid var(--g-brd);box-shadow:0 8px 20px -10px rgba(26,20,16,.3)}
+/* services + process + faq: frosted panels floating over the paper world */
+.grid3{border-top:0;gap:22px}
+.grid3 li{border:0;border-radius:22px;padding:26px 26px 28px;background:linear-gradient(165deg,var(--g-hi),var(--g-mid) 55%,var(--g-lo));border:1px solid var(--g-brd);box-shadow:var(--g-sh)}
+.steps{gap:22px}
+.steps li{border-radius:22px;padding:22px 24px 24px;background:linear-gradient(165deg,var(--g-hi),var(--g-mid) 55%,var(--g-lo));border:1px solid var(--g-brd);box-shadow:var(--g-sh)}
+.steps .n{border-bottom-color:var(--coral)}
+.faqw details{border:0;border-radius:16px;padding:18px 22px;margin-bottom:12px;background:linear-gradient(165deg,var(--g-hi),var(--g-mid) 60%,var(--g-lo));border:1px solid var(--g-brd);box-shadow:0 14px 34px -20px rgba(26,20,16,.3),inset 0 1px 0 rgba(255,255,255,.9)}
+/* work cards: lift like glass panes */
+.card .ph{border-radius:18px;box-shadow:0 20px 44px -22px rgba(26,20,16,.4);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.card:hover .ph{transform:translateY(-5px);box-shadow:0 32px 60px -26px rgba(26,20,16,.5)}
+/* tags: frosted chips */
+.tags li{background:rgba(255,255,255,.55);border:1px solid var(--g-brd);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -10px rgba(26,20,16,.25)}
+/* buttons: candy gloss on the primary, frosted pill on the secondary */
+.btn.p{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%),var(--coral);box-shadow:0 14px 28px -12px rgba(26,20,16,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.s{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px -12px rgba(26,20,16,.3)}
+.btn.s:hover{background:var(--ink);border-color:var(--ink)}
+/* contact: dark room, frosted dark glass form */
+.contact form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 30px 60px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.contact input,.contact select,.contact textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px}
+.contact input:focus,.contact select:focus,.contact textarea:focus{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
+/* footer divider keeps the glass line */
+footer{border-top:1px solid var(--g-brd)}
+/* ---- glass extras: cursor, tilt, designed footer ---- */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(26,20,16,.18),inset 0 0 12px rgba(255,255,255,.35);pointer-events:none;z-index:95;opacity:0;transition:opacity .3s,transform .18s ease-out;mix-blend-mode:overlay}
+.cur.on{opacity:1}
+.cur.big{transform:scale(1.9);background:rgba(255,255,255,.22);backdrop-filter:blur(2px)}
+.cur-dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:95;opacity:0;transition:opacity .3s}
+.cur-dot.on{opacity:.85}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){.cur,.cur-dot{display:none}}
+.card .ph{transform-style:preserve-3d;will-change:transform}
+.fig .ph{will-change:transform}
+/* designed footer: big wordmark, glass rule, breathing room */
+footer{padding:72px 0 40px;border-top:1px solid var(--g-brd);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%)}
+footer .wrap{display:grid;grid-template-columns:1fr;gap:22px;justify-items:start}
+footer .lg{height:clamp(44px,7vw,72px);color:var(--ink);opacity:.92}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer .fl a{font-weight:700;font-size:15px;text-decoration:none;border-bottom:1.5px solid transparent}
+footer .fl a:hover{border-bottom-color:var(--coral)}
+footer p{max-width:60ch}
+@media (min-width:761px){footer .wrap{grid-template-columns:auto 1fr;align-items:end}footer p{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){.card .ph,.card:hover .ph{transition:none;transform:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AION Creative","url":"https://aioncreative.work.gd/","email":"hello.aioncreative@gmail.com","description":"A small creative studio for brands that sell on sight."}</script>
 <link rel="stylesheet" href="thanks/thanks.css"><script src="themes/themes.js"></script><script src="themes/engine.js"></script>
@@ -277,7 +332,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 </form>
 </div></section>
 </main>
-<footer><div class="wrap"><div><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></div><div><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></div><p>&copy; AION Creative. All work shown is self-initiated concept work. No cookies. No tracking.</p></div></footer>
+<footer><div class="wrap"><div class="flogo"><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></div><div class="fl"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></div><p>&copy; AION Creative. All work shown is self-initiated concept work. No cookies. No tracking.</p></div></footer>
 
 <dialog id="dlg" aria-label="Work image viewer"><div id="dw"><div id="dt"></div></div></dialog>
 <script>
@@ -604,6 +659,33 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     gsap.to(hf, {yPercent:6, ease:'none',
       scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
   }
+})();
+</script>
+<div class="cur" aria-hidden="true"></div><div class="cur-dot" aria-hidden="true"></div>
+<script>
+// glass extras: trailing cursor ring + strip-like tilt on cards and the hero figure
+(function(){
+  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ring=document.querySelector('.cur'), dot=document.querySelector('.cur-dot');
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false;
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!shown){shown=true;ring.classList.add('on');dot.classList.add('on');} 
+    var t=e.target.closest('a,button,summary,.card,.glass,input,select,textarea');
+    ring.classList.toggle('big',!!t); dot.style.transform='translate('+mx+'px,'+my+'px)';});
+  document.documentElement.addEventListener('mouseleave',function(){ring.classList.remove('on');dot.classList.remove('on');shown=false;});
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+  // tilt: cards and hero figure bend a few degrees toward the cursor, like the strip's glass
+  function tilt(el,max){
+    var r=null;
+    el.addEventListener('pointerenter',function(){r=el.getBoundingClientRect();el.style.transition='transform .18s ease-out, box-shadow .45s';});
+    el.addEventListener('pointermove',function(e){
+      if(!r)r=el.getBoundingClientRect();
+      var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(900px) rotateX('+(-dy*max).toFixed(2)+'deg) rotateY('+(dx*max).toFixed(2)+'deg) translateY(-5px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform='';el.style.transition='';});
+  }
+  document.querySelectorAll('.card .ph').forEach(function(el){tilt(el,4);});
+  var hf=document.querySelector('.hero .fig .ph'); if(hf)tilt(hf,3);
 })();
 </script>
 </body>
