@@ -106,8 +106,10 @@ footer a{margin-right:18px}
 footer .lg{height:20px;color:var(--ink)}
 dialog#dlg{border:0;background:#000;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;padding:0;border-radius:0;overflow:hidden;cursor:default}
 dialog#dlg::backdrop{background:#000}
-#di{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;background:#000}
-#di.anim{transition:transform .22s ease,opacity .22s ease}
+#dt{display:flex;height:100%;will-change:transform;touch-action:none}
+#dt.anim{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+#dt .sl{flex:0 0 100vw;width:100vw;height:100%;display:flex;align-items:center;justify-content:center;background:#000}
+#dt .sl img{max-width:100vw;max-height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;background:#000}
 .rv{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.card img{transition:none}}
@@ -224,25 +226,30 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 </main>
 <footer><div class="wrap"><div><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></div><div><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy</a></div><p>&copy; AION Creative. All work shown is self-initiated concept work. No cookies. No tracking.</p></div></footer>
 
-<dialog id="dlg" aria-label="Work image viewer"><img id="di" alt=""></dialog>
+<dialog id="dlg" aria-label="Work image viewer"><div id="dt"></div></dialog>
 <script>
 const D=[{"n": "Food", "f": [{"id": "g-food-1", "w": 1122, "h": 1402, "t": "1. Pancakes, syrup frozen mid-pour"}, {"id": "g-food-2", "w": 1122, "h": 1402, "t": "2. Croissant tear"}, {"id": "g-food-3", "w": 1122, "h": 1402, "t": "3. Lime splash macro"}, {"id": "g-food-4", "w": 1122, "h": 1402, "t": "4. Honey drizzle"}]}, {"n": "Perfume", "f": [{"id": "g-perfume-1", "w": 1122, "h": 1402, "t": "5. Bottle in a water ring"}, {"id": "g-perfume-2", "w": 1122, "h": 1402, "t": "6. Petals frozen mid-air"}, {"id": "g-perfume-3", "w": 1122, "h": 1402, "t": "7. Bottle on red silk"}, {"id": "g-perfume-4", "w": 1122, "h": 1402, "t": "8. Caustics bottle"}]}, {"n": "Candles", "f": [{"id": "g-candles-1", "w": 1122, "h": 1402, "t": "9. Candle on a brass tray"}, {"id": "g-candles-2", "w": 1122, "h": 1402, "t": "10. Blown-out candle"}, {"id": "g-candles-3", "w": 1122, "h": 1402, "t": "11. Match-light moment"}, {"id": "g-candles-4", "w": 1122, "h": 1402, "t": "12. Candle on linen books"}]}, {"n": "Accessories", "f": [{"id": "g-accessories-1", "w": 1122, "h": 1402, "t": "13. Watch beside a silver tray"}, {"id": "g-accessories-2", "w": 1122, "h": 1402, "t": "14. Sunglasses on acrylic"}, {"id": "g-accessories-3", "w": 1122, "h": 1402, "t": "15. Hand-held handbag"}, {"id": "g-accessories-4", "w": 1122, "h": 1402, "t": "16. Gold on wet mirror"}]}, {"n": "Skincare", "f": [{"id": "g-skincare-1", "w": 1122, "h": 1402, "t": "17. Cream jar, swirl texture"}, {"id": "g-skincare-2", "w": 1122, "h": 1402, "t": "18. Serum drop frozen"}, {"id": "g-skincare-3", "w": 1122, "h": 1402, "t": "19. Cream scoop macro"}, {"id": "g-skincare-4", "w": 1122, "h": 1402, "t": "20. Bottle on a stone pedestal"}]}, {"n": "Homeware", "f": [{"id": "g-homeware-1", "w": 1122, "h": 1402, "t": "21. Vase with pampas grass"}, {"id": "g-homeware-2", "w": 1122, "h": 1402, "t": "22. Mug with frozen steam"}, {"id": "g-homeware-3", "w": 1122, "h": 1402, "t": "23. Knit throw stack"}, {"id": "g-homeware-4", "w": 1122, "h": 1402, "t": "24. Ribbed glassware caustics"}]}, {"n": "Fitness", "f": [{"id": "g-fitness-1", "w": 1122, "h": 1402, "t": "25. Kettlebell chalk burst"}, {"id": "g-fitness-2", "w": 1122, "h": 1402, "t": "26. Yoga mat and bottle"}, {"id": "g-fitness-3", "w": 1122, "h": 1402, "t": "27. Jump rope frozen arc"}, {"id": "g-fitness-4", "w": 1122, "h": 1402, "t": "28. Hand-held shaker bottle"}]}, {"n": "Pet", "f": [{"id": "g-pet-1", "w": 1122, "h": 1402, "t": "29. Kibble pour"}, {"id": "g-pet-2", "w": 1122, "h": 1402, "t": "30. Boucle pet bed"}, {"id": "g-pet-3", "w": 1122, "h": 1402, "t": "31. Hand-held braided leash"}, {"id": "g-pet-4", "w": 1122, "h": 1402, "t": "32. Treat jar hero"}]}, {"n": "Beauty tools", "f": [{"id": "g-beautytools-1", "w": 1122, "h": 1402, "t": "33. Jade roller on wet slate"}, {"id": "g-beautytools-2", "w": 1122, "h": 1402, "t": "34. Brush set in a cup"}, {"id": "g-beautytools-3", "w": 1122, "h": 1402, "t": "35. Silk scrunchie"}, {"id": "g-beautytools-4", "w": 1122, "h": 1402, "t": "36. Hair dryer with coiled cord"}]}, {"n": "Coffee", "f": [{"id": "g-coffee-1", "w": 1122, "h": 1402, "t": "SLOW poster"}, {"id": "g-coffee-2", "w": 1122, "h": 1402, "t": "Espresso in an ice cube"}, {"id": "g-coffee-3", "w": 1122, "h": 1402, "t": "Chestnut colour tile"}, {"id": "g-coffee-4", "w": 1122, "h": 1402, "t": "Cups on a snowy branch"}, {"id": "g-coffee-5", "w": 1122, "h": 1402, "t": "Espresso on a silver tray"}, {"id": "g-coffee-6", "w": 1122, "h": 1402, "t": "Hand-held iced coffee"}]}, {"n": "Sneakers", "f": [{"id": "g-sneakers-1", "w": 1122, "h": 1402, "t": "Shoe as a mountain"}, {"id": "g-sneakers-2", "w": 1122, "h": 1402, "t": "Sneaker on the green door"}, {"id": "g-sneakers-3", "w": 1122, "h": 1402, "t": "Sneaker in a terrarium"}, {"id": "g-sneakers-4", "w": 1122, "h": 1402, "t": "Sneaker in a water splash"}, {"id": "g-sneakers-5", "w": 1122, "h": 1402, "t": "Hand-held sneaker"}]}, {"n": "Supplements", "f": [{"id": "g-supplements-1", "w": 1122, "h": 1402, "t": "Supplement Christmas tree"}, {"id": "g-supplements-2", "w": 1122, "h": 1402, "t": "Powder scoop under glass"}, {"id": "g-supplements-3", "w": 1122, "h": 1402, "t": "Tub on a brass tray"}, {"id": "g-supplements-4", "w": 1122, "h": 1402, "t": "Powder pour with splash"}]}, {"n": "Furniture", "f": [{"id": "g-furniture-1", "w": 1122, "h": 1402, "t": "Styled living room"}, {"id": "g-furniture-2", "w": 1122, "h": 1402, "t": "Armchair under a bell jar"}, {"id": "g-furniture-3", "w": 1122, "h": 1402, "t": "Armchair in window light"}]}, {"n": "Tech", "f": [{"id": "g-tech-1", "w": 1122, "h": 1402, "t": "Speaker in ice"}, {"id": "g-tech-2", "w": 1122, "h": 1402, "t": "Onyx colour tile"}, {"id": "g-tech-3", "w": 1122, "h": 1402, "t": "Speaker on a Christmas mantel"}, {"id": "g-tech-4", "w": 1122, "h": 1402, "t": "Earbuds on a wet silver tray"}]}, {"n": "Drinks", "f": [{"id": "g-drinks-1", "w": 1122, "h": 1402, "t": "Contact sheet"}, {"id": "g-drinks-2", "w": 1122, "h": 1402, "t": "Can in a water-splash crown"}, {"id": "g-drinks-3", "w": 1122, "h": 1402, "t": "Can on a brass tray"}]}];
-const dlg=document.getElementById('dlg'),di=document.getElementById('di');let b=0,i=0;
-function show(dir){const f=D[b].f[i];di.alt=D[b].n+': '+f.t;
-if(dir){di.classList.remove('anim');di.style.transform='translateX('+(dir*90)+'px)';di.style.opacity='0'}
-di.src='img/'+f.id+'.webp';
-if(dir){requestAnimationFrame(()=>requestAnimationFrame(()=>{di.classList.add('anim');di.style.transform='';di.style.opacity=''}))}}
-function next(){i=(i+1)%D[b].f.length;show(1)}
-function prev(){i=(i-1+D[b].f.length)%D[b].f.length;show(-1)}
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{b=+c.dataset.b;i=0;show(0);dlg.showModal()}));
-let sx=0,sy=0,st=0,drag=false;
-dlg.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now();drag=true;try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
-dlg.addEventListener('pointerup',e=>{if(!drag)return;drag=false;const dx=e.clientX-sx,dy=e.clientY-sy,dt=Date.now()-st;
-if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){if(dx<0){next()}else{prev()}}
-else if(Math.abs(dy)>60){dlg.close()}
-else if(Math.abs(dx)<10&&Math.abs(dy)<10&&dt<500){dlg.close()}});
-dlg.addEventListener('pointercancel',()=>{drag=false});
-dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')prev();if(e.key==='ArrowRight')next()});
+const dlg=document.getElementById('dlg'),dt=document.getElementById('dt');let b=0,i=0,N=0;
+function build(){dt.innerHTML='';const fs=D[b].f;N=fs.length;for(let k=0;k<N;k++){const s=document.createElement('div');s.className='sl';const im=new Image();im.src='img/'+fs[k].id+'.webp';im.alt=D[b].n+': '+fs[k].t;s.appendChild(im);dt.appendChild(s)}}
+function go(anim){if(!anim){dt.classList.remove('anim')}dt.style.transform='translateX('+(-i*window.innerWidth)+'px)';if(!anim){requestAnimationFrame(()=>requestAnimationFrame(()=>dt.classList.add('anim')))}}
+function step(d){const j=Math.min(Math.max(i+d,0),N-1);if(j!==i){i=j}go(true)}
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{b=+c.dataset.b;i=0;build();dlg.showModal();go(false);document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}));
+dlg.addEventListener('close',()=>{document.body.style.overflow='';document.documentElement.style.overflow=''});
+let sx=0,sy=0,st=0,dx=0,dy=0,drag=false,axis=null;
+dlg.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st=Date.now();dx=0;dy=0;axis=null;drag=true;dt.classList.remove('anim');try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
+dlg.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY-sy;
+if(axis===null&&(Math.abs(dx)>8||Math.abs(dy)>8)){axis=Math.abs(dx)>Math.abs(dy)?'x':'y'}
+if(axis==='x'){const W=window.innerWidth;let off=-i*W+dx;
+if((i===0&&dx>0)||(i===N-1&&dx<0)){off=-i*W+dx/3}
+dt.style.transform='translateX('+off+'px)'}
+else if(axis==='y'&&dy>0){dt.style.transform='translateX('+(-i*window.innerWidth)+'px) translateY('+dy+'px)'}});
+dlg.addEventListener('pointerup',e=>{if(!drag)return;drag=false;dt.classList.add('anim');const el=Date.now()-st,v=dx/Math.max(el,1),W=window.innerWidth;
+if(axis==='x'){if(dx<-W*0.18||v<-0.4){i=Math.min(i+1,N-1)}else if(dx>W*0.18||v>0.4){i=Math.max(i-1,0)}go(true)}
+else if(axis==='y'){if(dy>70){dlg.close()}else{go(true)}}
+else if(Math.abs(dx)<10&&Math.abs(dy)<10&&el<500){dlg.close()}});
+dlg.addEventListener('pointercancel',()=>{if(drag){drag=false;dt.classList.add('anim');go(true)}});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+window.addEventListener('resize',()=>{if(dlg.open)go(false)});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:"0px 0px -4% 0px"}):null;
 document.querySelectorAll('.sec .wrap').forEach(el=>{if(io){el.classList.add('rv');io.observe(el)}});
 setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),3000);
