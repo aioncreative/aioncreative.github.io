@@ -497,12 +497,12 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   const bgc2 = document.createElement('canvas'), bx2 = bgc2.getContext('2d');
   function wash(im, a, tt){
     if (a <= 0.005 || !im.naturalWidth) return;
-    const tw = 20, th = Math.max(1, Math.round(tw * H / W));   // tiny source: no product shape survives upscale
+    const tw = 24, th = Math.max(1, Math.round(tw * H / W));   // tiny source: no product shape survives upscale
     if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; bgc2.width = tw; bgc2.height = th; }
     const r = Math.max(tw / im.naturalWidth, th / im.naturalHeight), sw = tw / r, sh2 = th / r;
-    bx.filter = 'saturate(1.6) contrast(1.03) blur(0.5px)';
+    bx.filter = 'saturate(1.75) contrast(1.05) blur(0.5px)';
     bx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, 0, 0, tw, th);
-    bx2.filter = 'blur(3px)';                         // second pass: at 20px scale this erases silhouettes
+    bx2.filter = 'blur(1.2px)';                       // light second pass: color stays defined, shapes still gone
     bx2.drawImage(bgc, 0, 0);
     // slow drift: time sway (alive during autoplay) + finger parallax, overscan hides edges
     const dx = (Math.sin(tt * .12) * .02 + ((state.pos % 1) - .5) * .05 - .06) * W;
@@ -536,10 +536,10 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     let pt = pf - Math.floor(pf); pt = pt * pt * (3 - 2 * pt);   // eased melt, no harsh midpoint
     const tt = gsap.globalTimeline.time();
     wash(imgs[pi], 1 - pt, tt); wash(imgs[pj], pt, tt);  // color wash crossfades with the swipe
-    sx.fillStyle = 'rgba(255,255,255,.24)'; sx.fillRect(0, 0, W, H);   // airy veil keeps it premium
+    sx.fillStyle = 'rgba(255,255,255,.16)'; sx.fillRect(0, 0, W, H);   // thin veil: color reads clear, stays premium
     const vg = sx.createLinearGradient(0, 0, 0, H);      // soft light top+bottom so text and CTA sit well
-    vg.addColorStop(0, 'rgba(255,255,255,.30)'); vg.addColorStop(.28, 'rgba(255,255,255,0)');
-    vg.addColorStop(.8, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(255,255,255,.22)');
+    vg.addColorStop(0, 'rgba(255,255,255,.22)'); vg.addColorStop(.28, 'rgba(255,255,255,0)');
+    vg.addColorStop(.8, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(255,255,255,.15)');
     sx.fillStyle = vg; sx.fillRect(0, 0, W, H);
     const g = sx.createRadialGradient(W/2, H*.52, 0, W/2, H*.52, W*.32);   // soft floor shadow
     g.addColorStop(0, 'rgba(0,0,0,.085)'); g.addColorStop(1, 'rgba(0,0,0,0)');
