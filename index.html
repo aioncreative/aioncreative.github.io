@@ -554,9 +554,8 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   if (reduced || !window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  // Lenis smooth scrolling, but never steal wheel gestures over the glass strip or the open viewer
-  const lenis = new Lenis({ smoothWheel:true, lerp:0.11,
-    prevent: node => !!(node.closest && (node.closest('.glass') || node.closest('#dlg'))) });
+  // Lenis for anchor glides + ScrollTrigger sync only; body wheel scrolling stays native (compositor-smooth)
+  const lenis = new Lenis({ smoothWheel:false, lerp:0.11 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t*1000));
   gsap.ticker.lagSmoothing(0);
