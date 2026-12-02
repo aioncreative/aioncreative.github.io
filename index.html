@@ -135,10 +135,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   .glass:active{cursor:grabbing}
   .glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .glass__head{position:absolute;left:0;right:0;top:9%;text-align:center;pointer-events:none}
-  .glass__title{font-size:clamp(15px,2.3vw,26px);font-weight:500;letter-spacing:-.02em;overflow:hidden;line-height:1.15;height:1.15em}
-  .glass__sub{margin-top:.35em;font:400 clamp(9px,1.05vw,12px)/1.2 "Space Mono",monospace;color:var(--muted);letter-spacing:.04em;overflow:hidden;height:1.25em}
+  .glass__title{font-size:clamp(15px,2.3vw,26px);font-weight:500;letter-spacing:-.02em;overflow:hidden;line-height:1.15;height:1.15em;color:#1A1410}
+  .glass__sub{margin-top:.35em;font:400 clamp(9px,1.05vw,12px)/1.2 "Space Mono",monospace;color:rgba(26,20,16,.62);letter-spacing:.04em;overflow:hidden;height:1.25em}
   .glass__title,.glass__sub{position:relative}.glass__line{position:absolute;left:0;right:0;top:0}.glass__line span{display:inline-block;white-space:pre}
-  .glass__cta{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);padding:.7em 1.4em;border-radius:999px;background:#f1f1f1;color:var(--ink);font:500 clamp(9px,1vw,12px)/1 "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .25s}
+  .glass__cta{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);padding:.7em 1.4em;border-radius:999px;background:#f1f1f1;color:#1A1410;font:500 clamp(9px,1vw,12px)/1 "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .25s;box-shadow:0 4px 14px -6px rgba(26,20,16,.35)}
   .glass__cta:hover{background:#e4e4e4}
   .glass__nav{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;z-index:2}
   .glass__nav--prev{left:16px}.glass__nav--next{right:16px}
@@ -492,6 +492,20 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     widths.forEach((w, i) => { if (i) c += widths[i-1]/2 + gap + w/2; centers.push(c); });
     period = c + widths[n-1]/2 + gap + widths[0]/2;
   }
+  // ---------- ambient backdrop: per-slide blur wash ----------
+  const bgc = document.createElement('canvas'), bx = bgc.getContext('2d');
+  function wash(im, a){
+    if (a <= 0.01 || !im.naturalWidth) return;
+    const tw = 48, th = Math.max(1, Math.round(tw * H / W));
+    if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; }
+    const r = Math.max(tw / im.naturalWidth, th / im.naturalHeight), sw = tw / r, sh2 = th / r;
+    bx.filter = 'saturate(1.35)';
+    bx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, 0, 0, tw, th);
+    sx.save(); sx.globalAlpha = a; sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
+    sx.drawImage(bgc, 0, 0, tw, th, 0, 0, W, H);
+    sx.restore();
+  }
+
   const camAt = (pos) => {                     // continuous slide index → strip x
     const f = Math.floor(pos), t = pos - f, i = ((f % n) + n) % n, j = (i + 1) % n;
     const loops = Math.floor(f / n) * period;
@@ -512,6 +526,9 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     if (lastPos !== null && now > lastT) vel = vel * .5 + ((state.pos - lastPos) / (now - lastT)) * .5;
     if (now !== lastT) { lastPos = state.pos; lastT = now; }
     sx.fillStyle = '#fff'; sx.fillRect(0, 0, W, H);
+    const pf = state.pos, pi = ((Math.floor(pf) % n) + n) % n, pj = (pi + 1) % n, pt = pf - Math.floor(pf);
+    wash(imgs[pi], 1 - pt); wash(imgs[pj], pt);          // color wash crossfades with the swipe
+    sx.fillStyle = 'rgba(255,255,255,.34)'; sx.fillRect(0, 0, W, H);   // airy veil keeps it premium
     const g = sx.createRadialGradient(W/2, H*.52, 0, W/2, H*.52, W*.32);   // soft floor shadow
     g.addColorStop(0, 'rgba(0,0,0,.085)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     sx.fillStyle = g; sx.fillRect(0, 0, W, H);
