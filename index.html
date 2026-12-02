@@ -494,15 +494,21 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   }
   // ---------- ambient backdrop: per-slide blur wash ----------
   const bgc = document.createElement('canvas'), bx = bgc.getContext('2d');
-  function wash(im, a){
-    if (a <= 0.01 || !im.naturalWidth) return;
-    const tw = 48, th = Math.max(1, Math.round(tw * H / W));
-    if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; }
+  const bgc2 = document.createElement('canvas'), bx2 = bgc2.getContext('2d');
+  function wash(im, a, tt){
+    if (a <= 0.005 || !im.naturalWidth) return;
+    const tw = 40, th = Math.max(1, Math.round(tw * H / W));
+    if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; bgc2.width = tw; bgc2.height = th; }
     const r = Math.max(tw / im.naturalWidth, th / im.naturalHeight), sw = tw / r, sh2 = th / r;
-    bx.filter = 'saturate(1.35)';
+    bx.filter = 'saturate(1.55) contrast(1.04) blur(1px)';
     bx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, 0, 0, tw, th);
+    bx2.filter = 'blur(1.5px)';                       // second pass: deeper, softer
+    bx2.drawImage(bgc, 0, 0);
+    // slow drift: time sway (alive during autoplay) + finger parallax, overscan hides edges
+    const dx = (Math.sin(tt * .12) * .02 + ((state.pos % 1) - .5) * .05 - .06) * W;
+    const dy = (Math.cos(tt * .09) * .015 - .06) * H;
     sx.save(); sx.globalAlpha = a; sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
-    sx.drawImage(bgc, 0, 0, tw, th, 0, 0, W, H);
+    sx.drawImage(bgc2, 0, 0, tw, th, dx, dy, W * 1.12, H * 1.12);
     sx.restore();
   }
 
@@ -526,9 +532,15 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     if (lastPos !== null && now > lastT) vel = vel * .5 + ((state.pos - lastPos) / (now - lastT)) * .5;
     if (now !== lastT) { lastPos = state.pos; lastT = now; }
     sx.fillStyle = '#fff'; sx.fillRect(0, 0, W, H);
-    const pf = state.pos, pi = ((Math.floor(pf) % n) + n) % n, pj = (pi + 1) % n, pt = pf - Math.floor(pf);
-    wash(imgs[pi], 1 - pt); wash(imgs[pj], pt);          // color wash crossfades with the swipe
-    sx.fillStyle = 'rgba(255,255,255,.34)'; sx.fillRect(0, 0, W, H);   // airy veil keeps it premium
+    const pf = state.pos, pi = ((Math.floor(pf) % n) + n) % n, pj = (pi + 1) % n;
+    let pt = pf - Math.floor(pf); pt = pt * pt * (3 - 2 * pt);   // eased melt, no harsh midpoint
+    const tt = gsap.globalTimeline.time();
+    wash(imgs[pi], 1 - pt, tt); wash(imgs[pj], pt, tt);  // color wash crossfades with the swipe
+    sx.fillStyle = 'rgba(255,255,255,.24)'; sx.fillRect(0, 0, W, H);   // airy veil keeps it premium
+    const vg = sx.createLinearGradient(0, 0, 0, H);      // soft light top+bottom so text and CTA sit well
+    vg.addColorStop(0, 'rgba(255,255,255,.30)'); vg.addColorStop(.28, 'rgba(255,255,255,0)');
+    vg.addColorStop(.8, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(255,255,255,.22)');
+    sx.fillStyle = vg; sx.fillRect(0, 0, W, H);
     const g = sx.createRadialGradient(W/2, H*.52, 0, W/2, H*.52, W*.32);   // soft floor shadow
     g.addColorStop(0, 'rgba(0,0,0,.085)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     sx.fillStyle = g; sx.fillRect(0, 0, W, H);
