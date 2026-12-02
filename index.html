@@ -111,7 +111,7 @@ dialog#dlg::backdrop{background:rgba(12,9,7,.62)}
 #dw.rise{animation:rise .32s cubic-bezier(.25,.9,.3,1) both}
 @keyframes rise{from{transform:translateY(56px);opacity:0}to{transform:translateY(0);opacity:1}}
 #dt{display:flex;gap:14px;width:100%;aspect-ratio:4/5;will-change:transform;touch-action:none}
-#dt.anim{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
+#dt.anim{transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .28s ease}
 #dt .sl{flex:0 0 100%;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#14100d}
 #dt .sl img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:center center}
 #dt .sl img.zanim{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
@@ -239,8 +239,13 @@ function build(){dt.innerHTML='';const fs=D[b].f;N=fs.length;for(let k=0;k<N;k++
 function stepPx(){const sl=dt.querySelector('.sl');return sl?sl.offsetWidth+14:0}
 function go(anim){if(!anim){dt.classList.remove('anim')}dt.style.transform='translateX('+(-i*stepPx())+'px)';if(!anim){requestAnimationFrame(()=>requestAnimationFrame(()=>dt.classList.add('anim')))}}
 function step(d){const j=Math.min(Math.max(i+d,0),N-1);if(j!==i){i=j}go(true)}
-let guardUntil=0;
-function safeClose(){guardUntil=Date.now()+450;dlg.close();window.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}
+let guardUntil=0,closing=false;
+function safeClose(){if(closing)return;closing=true;guardUntil=Date.now()+450;
+const swallow=ev=>{ev.stopPropagation();ev.preventDefault()};
+window.addEventListener('click',swallow,{capture:true});
+setTimeout(()=>window.removeEventListener('click',swallow,{capture:true}),450);
+dt.classList.add('anim');dt.style.transform='translateX('+(-i*stepPx())+'px) translateY('+window.innerHeight+'px)';dt.style.opacity='0';
+setTimeout(()=>{dlg.close();closing=false;dt.classList.remove('anim');dt.style.transform='';dt.style.opacity=''},300)}
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{if(dlg.open||Date.now()<guardUntil)return;b=+c.dataset.b;i=0;build();dlg.showModal();go(false);dw.classList.add('rise');document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}));
 dlg.addEventListener('close',()=>{document.body.style.overflow='';document.documentElement.style.overflow='';dw.classList.remove('rise');pts.clear();pinch=null});
 dw.addEventListener('animationend',()=>{dw.classList.remove('rise')});
@@ -248,7 +253,7 @@ let sx=0,sy=0,st=0,dx=0,dy=0,drag=false,axis=null,onCard=false;
 const pts=new Map();let pinch=null;
 function curImg(){const sl=dt.children[i];return sl?sl.querySelector('img'):null}
 function endPinch(){const im=curImg();if(im){im.classList.add('zanim');im.style.transform='';setTimeout(()=>im.classList.remove('zanim'),300)}pinch=null}
-dlg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+dlg.addEventListener('pointerdown',e=>{if(closing)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
 if(pts.size===2){const p=[...pts.values()];pinch={d0:Math.max(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),1),mx:(p[0].x+p[1].x)/2,my:(p[0].y+p[1].y)/2};axis='pinch';const im=curImg();if(im){im.classList.remove('zanim')}drag=false;try{dlg.setPointerCapture(e.pointerId)}catch(_){};return}
 sx=e.clientX;sy=e.clientY;st=Date.now();dx=0;dy=0;axis=null;drag=true;onCard=dt.contains(e.target);dt.classList.remove('anim');try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
 dlg.addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,{x:e.clientX,y:e.clientY})}
