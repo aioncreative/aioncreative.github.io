@@ -277,6 +277,16 @@ else if(Math.abs(dx)<10&&Math.abs(dy)<10&&el<500&&!onCard){safeClose()}
 else{go(true)}});
 dlg.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(axis==='pinch'){if(pts.size<2){endPinch();axis=null}return}if(drag){drag=false;dt.classList.add('anim');go(true)}});
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let wAcc=0,wLast=0,wCool=0;
+dlg.addEventListener('wheel',e=>{e.preventDefault();
+if(closing||axis==='pinch'||pinch)return;
+const f=e.deltaMode===1?16:1;const dx=e.deltaX*f,dy=e.deltaY*f;
+if(Math.abs(dx)<=Math.abs(dy))return;
+const now=Date.now();
+if(now<wCool)return;
+if(now-wLast>180)wAcc=0;
+wLast=now;wAcc+=dx;
+if(Math.abs(wAcc)>50){step(wAcc>0?1:-1);wAcc=0;wCool=now+350}},{passive:false});
 window.addEventListener('resize',()=>{if(dlg.open)go(false)});
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:"0px 0px -4% 0px"}):null;
 document.querySelectorAll('.sec .wrap').forEach(el=>{if(io){el.classList.add('rv');io.observe(el)}});
