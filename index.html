@@ -402,7 +402,7 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   // ---------- layout ----------
   let W = 0, H = 0, dpr = 1, ph = 0, gap = 0, widths = [], centers = [], period = 0;
   function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = Math.round(root.clientWidth * dpr); H = Math.round(root.clientHeight * dpr);
     canvas.width = strip.width = W; canvas.height = strip.height = H; gl.viewport(0, 0, W, H);
     ph = Math.min(H * .3, W * .175); gap = ph * .16;
@@ -494,7 +494,7 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     if (!dragging) return;
     const now = performance.now(); v = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
     const avgW = (period / n) / dpr;
-    state.pos = p0 - (e.clientX - x0) / avgW;
+    state.pos = p0 - (e.clientX - x0) / avgW; render();
   });const up = (e) => { if (!dragging) return; dragging = false; const avgW = (period / n) / dpr;
     // tap, not a drag: open the tapped pic full-screen in the site viewer
     if (e && e.type==='pointerup' && Math.abs(e.clientX-x0)<8 && Math.abs(e.clientY-y0)<8 && Math.abs(state.pos-p0)<0.08){
@@ -524,7 +524,8 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
 
   let auto; const every = parseFloat(root.dataset.autoplay) || 0;
   function stopAuto(){ auto && auto.kill(); }
-  function restartAuto(){ stopAuto(); if (every && !RECORD && !reduce) auto = gsap.delayedCall(every, next); }
+  let stripVis = false;
+  function restartAuto(){ stopAuto(); if (stripVis && every && !RECORD && !reduce) auto = gsap.delayedCall(every, next); }
   // desktop two-finger trackpad swipe between slides
   let gAcc=0, gLast=0, gCool=0;
   root.addEventListener('wheel', e => {
@@ -532,16 +533,16 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     const dx = e.deltaX*f, dy = e.deltaY*f;
     if (Math.abs(dx) <= Math.abs(dy)) return;   // horizontal-dominant only
     e.preventDefault();
-    const now = Date.now();
+    const now = e.timeStamp;   // event-creation time: immune to main-thread jank delivering events late
     if (now < gCool) return;
     if (now - gLast > 180) gAcc = 0;
     gLast = now; gAcc += dx;
     if (Math.abs(gAcc) > 50){ gAcc>0 ? next() : prev(); gAcc = 0; gCool = now + 1150; }
   }, { passive: false });
   root.addEventListener('pointerenter', stopAuto); root.addEventListener('pointerleave', restartAuto);
+  new IntersectionObserver(en => { stripVis = en[0].isIntersecting; stripVis ? restartAuto() : stopAuto(); }, {threshold: .15}).observe(root);
 
   const ready = Promise.all(imgs.map(i => i.decode().catch(()=>{}))).then(() => { resize(); render(); });
-  if (!RECORD) gsap.ticker.add(render);
   window.slider = { next, prev, intro, ready };
   if (!RECORD) ready.then(() => { intro(); gsap.delayedCall(1.8, restartAuto); });
 })();
