@@ -113,6 +113,7 @@ dialog#dlg::backdrop{background:rgba(12,9,7,.62)}
 #dt{display:flex;gap:14px;width:100%;aspect-ratio:4/5;will-change:transform;touch-action:none}
 #dt.anim{transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .28s ease}
 #dt .sl{flex:0 0 100%;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#14100d}
+#dt .sl.zooming{overflow:visible;border-radius:0;position:relative;z-index:5}
 #dt .sl img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:center center}
 #dt .sl img.zanim{transition:transform .28s cubic-bezier(.3,.8,.3,1)}
 .rv{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
@@ -252,9 +253,10 @@ dw.addEventListener('animationend',()=>{dw.classList.remove('rise')});
 let sx=0,sy=0,st=0,dx=0,dy=0,drag=false,axis=null,onCard=false;
 const pts=new Map();let pinch=null;
 function curImg(){const sl=dt.children[i];return sl?sl.querySelector('img'):null}
-function endPinch(){const im=curImg();if(im){im.classList.add('zanim');im.style.transform='';setTimeout(()=>im.classList.remove('zanim'),300)}pinch=null}
+let zt=0;
+function endPinch(){const im=curImg();const sl=dt.children[i];if(im){im.classList.add('zanim');im.style.transform='';clearTimeout(zt);zt=setTimeout(()=>{im.classList.remove('zanim');if(sl){sl.classList.remove('zooming')}},300)}pinch=null}
 dlg.addEventListener('pointerdown',e=>{if(closing)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-if(pts.size===2){const p=[...pts.values()];pinch={d0:Math.max(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),1),mx:(p[0].x+p[1].x)/2,my:(p[0].y+p[1].y)/2};axis='pinch';const im=curImg();if(im){im.classList.remove('zanim')}drag=false;try{dlg.setPointerCapture(e.pointerId)}catch(_){};return}
+if(pts.size===2){const p=[...pts.values()];pinch={d0:Math.max(Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),1),mx:(p[0].x+p[1].x)/2,my:(p[0].y+p[1].y)/2};axis='pinch';const im=curImg();const sl=dt.children[i];clearTimeout(zt);if(im){im.classList.remove('zanim')}if(sl){sl.classList.add('zooming')}drag=false;try{dlg.setPointerCapture(e.pointerId)}catch(_){};return}
 sx=e.clientX;sy=e.clientY;st=Date.now();dx=0;dy=0;axis=null;drag=true;onCard=dt.contains(e.target);dt.classList.remove('anim');try{dlg.setPointerCapture(e.pointerId)}catch(_){}});
 dlg.addEventListener('pointermove',e=>{if(pts.has(e.pointerId)){pts.set(e.pointerId,{x:e.clientX,y:e.clientY})}
 if(axis==='pinch'&&pinch&&pts.size>=2){const p=[...pts.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);const mx=(p[0].x+p[1].x)/2,my=(p[0].y+p[1].y)/2;
