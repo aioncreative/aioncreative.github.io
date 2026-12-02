@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AION — ring experiment (not live)</title>
+<title>AION — Work ring</title>
 <style>
+@font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/fraunces-600.woff2) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{
   background:#F1E8DB;
-  font-family:Georgia,'Times New Roman',serif;
+  font-family:'Helvetica Neue',Arial,sans-serif;
   color:#1A1410;
   overflow:hidden;
   -webkit-user-select:none;user-select:none;
@@ -20,13 +21,21 @@ body::after{ /* heavy grain, same as main site */
   animation:gr 1.2s steps(4) infinite;
 }
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(0,0)}}
-header{
+header.top{
   position:fixed;top:0;left:0;right:0;z-index:10;
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:20px 22px;pointer-events:none;
+  background:rgba(241,232,219,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(26,20,16,.16);
 }
-.brand{font-size:26px;font-weight:700;letter-spacing:.02em}
-.note{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+header.top .hin{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(20px,5vw,72px)}
+.logo{display:block;color:#1A1410}
+.lg{height:26px;width:auto;display:block}
+nav.m{display:flex;gap:28px;align-items:center}
+nav.m a{text-decoration:none;font-size:15px;font-weight:700;color:#1A1410}
+nav.m a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #1A1410}
+.btn.p{background:#FF6B4A;border-color:#FF6B4A;color:#1A1410}
+.btn.p:hover{background:#1A1410;border-color:#1A1410;color:#F1E8DB}
+@media (max-width:560px){nav.m a:not(.btn):not(.keep){display:none}}
 .stage{
   position:fixed;inset:0;
   perspective:1300px;
@@ -67,7 +76,10 @@ header{
 </style>
 </head>
 <body>
-<header><div class="brand">AION</div><div class="note">ring experiment · not live</div></header>
+<header class="top"><div class="hin">
+<a class="logo" href="/" aria-label="AION home"><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 114" role="img" aria-label="AION"><path fill="currentColor" fill-rule="evenodd" d="M8 8H116C116 33 101 45 78 56C101 67 116 79 116 106H8C8 79 23 67 46 56C23 45 8 33 8 8ZM84 29A14 14 0 1 0 56 29A14 14 0 1 0 84 29ZM31 89H93L62 65Z"/><g transform="translate(176 9)" fill="currentColor"><path fill-rule="evenodd" d="M0 88L34 8H58L92 88H68L62 71H29L23 88ZM36 52H55L46 27ZM107 8H130V88H107ZM190 6C220 6 237 22 237 48C237 74 220 90 190 90C160 90 143 74 143 48C143 22 160 6 190 6ZM190 26C175 26 167 34 167 48C167 62 175 70 190 70C205 70 213 62 213 48C213 34 205 26 190 26ZM251 88V8H272L311 53V8H334V88H314L274 42V88Z"/></g></svg></a>
+<nav class="m" aria-label="Main"><a class="keep" href="/#work">Work</a><a href="/#services">Services</a><a href="/#process">Process</a><a href="/#pricing">Pricing</a><a href="/#about">About</a><a class="btn p" href="/#contact">Contact</a></nav>
+</div></header>
 <div class="stage" id="stage">
   <div class="floor"></div>
   <div class="ring" id="ring"></div>
