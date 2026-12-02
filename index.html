@@ -497,12 +497,12 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   const bgc2 = document.createElement('canvas'), bx2 = bgc2.getContext('2d');
   function wash(im, a, tt){
     if (a <= 0.005 || !im.naturalWidth) return;
-    const tw = 40, th = Math.max(1, Math.round(tw * H / W));
+    const tw = 20, th = Math.max(1, Math.round(tw * H / W));   // tiny source: no product shape survives upscale
     if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; bgc2.width = tw; bgc2.height = th; }
     const r = Math.max(tw / im.naturalWidth, th / im.naturalHeight), sw = tw / r, sh2 = th / r;
-    bx.filter = 'saturate(1.55) contrast(1.04) blur(1px)';
+    bx.filter = 'saturate(1.6) contrast(1.03) blur(0.5px)';
     bx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, 0, 0, tw, th);
-    bx2.filter = 'blur(1.5px)';                       // second pass: deeper, softer
+    bx2.filter = 'blur(3px)';                         // second pass: at 20px scale this erases silhouettes
     bx2.drawImage(bgc, 0, 0);
     // slow drift: time sway (alive during autoplay) + finger parallax, overscan hides edges
     const dx = (Math.sin(tt * .12) * .02 + ((state.pos % 1) - .5) * .05 - .06) * W;
