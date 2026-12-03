@@ -539,7 +539,7 @@ if (!window.gsap) {
   // ---------- layout ----------
   let W = 0, H = 0, dpr = 1, ph = 0, gap = 0, widths = [], centers = [], period = 0;
   let surf = '#F1E8DB';
-  function readSurf(){ const c = getComputedStyle(document.body).backgroundColor; if (c) surf = c; }
+  function readSurf(){ const v = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim(); if (v) surf = v; }   // read the var, not body's transitioning background-color: a flip must resolve instantly
   function resize(){
     readSurf();
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -667,7 +667,7 @@ if (!window.gsap) {
   root.querySelector('.glass__nav--prev').onclick = prev;
   addEventListener('keydown', e => { const r=root.getBoundingClientRect(); if(r.top>innerHeight*.6||r.bottom<innerHeight*.4) return; if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
   addEventListener('resize', () => { resize(); render(); });
-  new MutationObserver(() => { resize(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });   // dark-mode flip repaints the surface
+  new MutationObserver(() => { resize(); render(); setTimeout(() => { readSurf(); render(); }, 500); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });   // dark-mode flip repaints the surface (now + after the 450ms CSS transition)
 
   let auto; const every = parseFloat(root.dataset.autoplay) || 0;
   function stopAuto(){ auto && auto.kill(); }
