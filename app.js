@@ -228,4 +228,69 @@
       });
     });
   }
+
+  /* ---------- contact form (Web3Forms, mailto fallback) ---------- */
+  var cf = document.getElementById("cf");
+  if (cf) {
+    var cfn = document.getElementById("cf-n"),
+        cfe = document.getElementById("cf-e"),
+        cft = document.getElementById("cf-t"),
+        cfm = document.getElementById("cf-m");
+    cf.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var em = cfe.value.trim(),
+          er = document.getElementById("cf-err"),
+          bt = ev.target.querySelector("button[type=submit]");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) {
+        er.textContent = "Please enter a valid email so we can reply.";
+        cfe.focus();
+        return;
+      }
+      er.textContent = "";
+      if (document.getElementById("cf-h").value) return;
+      var body = "Name: " + cfn.value + "\nEmail: " + em + "\nWhat I sell: " + cft.value + "\n\n" + cfm.value,
+          lab = bt.textContent;
+      var mail = function () {
+        location.href = "mailto:hello.aioncreative@gmail.com?subject=" + encodeURIComponent("New request from the site") + "&body=" + encodeURIComponent(body);
+      };
+      bt.disabled = true;
+      bt.textContent = "Sending...";
+      ev.target.setAttribute("aria-busy", "true");
+      var ok = false;
+      try {
+        var ac = new AbortController(),
+            t = setTimeout(function () { ac.abort(); }, 12000);
+        var r = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: "6242c006-7099-4b01-9bb8-267396b0e922",
+            subject: "New request from the site",
+            from_name: "AION website",
+            name: cfn.value,
+            email: em,
+            what_they_sell: cft.value,
+            message: cfm.value,
+            botcheck: false
+          }),
+          signal: ac.signal,
+          credentials: "omit",
+          referrerPolicy: "strict-origin-when-cross-origin"
+        });
+        clearTimeout(t);
+        var d = await r.json();
+        ok = r.ok && (d.success === true || d.success === "true");
+      } catch (e) { ok = false; }
+      bt.disabled = false;
+      bt.textContent = lab;
+      ev.target.removeAttribute("aria-busy");
+      if (ok) {
+        ev.target.reset();
+        AionThanks.show({ kind: "sent" });
+      } else {
+        AionThanks.show({ kind: "failed" });
+        setTimeout(mail, 1800);
+      }
+    });
+  }
 })();
