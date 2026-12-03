@@ -25,14 +25,11 @@ html[data-th=xmas]{--tl:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.
 html[data-th=xmas] .hero{background:var(--tl) 0 0/300px,var(--paper)}
 html[data-th=xmas] .sec{position:relative;background:var(--tl) 0 0/300px,var(--paper)}
 html[data-th=xmas] .sec.alt{background:var(--tl) 60px 40px/300px,var(--paper2)}
-html[data-th=xmas] .sec.contact{background:var(--td) 0 0/300px,var(--ink)}
 html[data-th=xmas] .sec::before,html[data-th=xmas] footer::before{content:"";position:absolute;left:0;right:0;top:-2px;height:30px;background:var(--tg) repeat-x 0 0/120px 30px;pointer-events:none;z-index:2}
 html[data-th=xmas] footer{position:relative}
 html[data-th=xmas] h2{color:var(--xg)}
 html[data-th=xmas] h2::after{content:"";display:block;width:90px;height:10px;margin-top:10px;background:var(--tq) no-repeat 0 0/90px 10px}
-html[data-th=xmas] .contact h2{color:var(--xc)}
 html[data-th=xmas] .eyebrow{color:var(--xr)}
-html[data-th=xmas] .contact .eyebrow{color:#EBC9C0}
 html[data-th=xmas] .steps .n{border-bottom-color:var(--xr)}
 html[data-th=xmas] .btn.p{background:var(--xr);border-color:var(--xr);color:var(--xc)}
 html[data-th=xmas] .btn.p:hover{background:var(--xg);border-color:var(--xg);color:var(--xc)}

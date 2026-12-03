@@ -90,17 +90,17 @@ summary::after{content:"+";font-size:22px;line-height:1}
 details[open] summary::after{content:"\2212"}
 details p{margin-top:10px;color:var(--mute);max-width:64ch}
 .faqw{max-width:820px;margin-top:36px}
-.contact{background:var(--ink);color:var(--paper)}
-.contact .eyebrow,.contact .lead{color:#D9CFC2}
-.contact .em{display:inline-block;margin-top:22px;font-family:Fraunces,serif;font-size:clamp(20px,3vw,30px);color:var(--paper);text-underline-offset:6px;word-break:break-all}
+.contact{background:var(--paper);color:var(--ink)}
+.contact .eyebrow,.contact .lead{color:var(--mute)}
+.contact .em{display:inline-block;margin-top:22px;font-family:Fraunces,serif;font-size:clamp(20px,3vw,30px);color:var(--ink);text-underline-offset:6px;word-break:break-all}
 .ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
 form{display:grid;gap:14px}
 label{font-size:14px;font-weight:700}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;border:1.5px solid #6d6258;background:#241c16;color:var(--paper)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
 .contact :focus-visible{outline-color:var(--coral)}
-#cf-err{color:#FFB4A3;font-size:14px;min-height:1em}
-.fine{font-size:13px;color:#D9CFC2}
+#cf-err{color:var(--coral);font-size:14px;min-height:1em}
+.fine{font-size:13px;color:var(--mute)}
 footer{padding:36px 0;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer a{margin-right:18px}
@@ -186,8 +186,6 @@ header.top{background:rgba(255,255,255,.48);backdrop-filter:blur(18px) saturate(
 .btn.s:hover{background:var(--ink);border-color:var(--ink)}
 /* contact: dark room, frosted dark glass form */
 .contact form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 30px 60px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
-.contact input,.contact select,.contact textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px}
-.contact input:focus,.contact select:focus,.contact textarea:focus{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
 /* footer divider keeps the glass line */
 footer{border-top:1px solid var(--g-brd)}
 /* ---- glass extras: cursor, tilt, designed footer ---- */
@@ -226,11 +224,8 @@ html.dark .btn.s{background:rgba(241,232,219,.07);border-color:rgba(241,232,219,
 html.dark .tags li{background:rgba(241,232,219,.07);box-shadow:inset 0 1px 0 rgba(241,232,219,.16),0 6px 16px -10px rgba(0,0,0,.5)}
 html.dark .faqw details{box-shadow:0 14px 34px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(241,232,219,.14)}
 html.dark footer{background:linear-gradient(180deg,rgba(241,232,219,.06),rgba(241,232,219,0) 30%)}
-html.dark .contact{background:#100C0A;color:#F1E8DB}
-html.dark .contact .em{color:#F1E8DB}
 html.dark body::after{mix-blend-mode:overlay;opacity:.09}
 html.dark[data-th=xmas]{--tl:var(--td);--tg:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 30%22%3E%3Cg fill=%22none%22 stroke=%22%23D8C9B2%22 stroke-width=%222.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 4Q30 24 60 4Q90 24 120 4%22/%3E%3Cpath d=%22M30 14v3M90 14v3%22 stroke-width=%221.5%22/%3E%3C/g%3E%3Ccircle cx=%2230%22 cy=%2222%22 r=%225.5%22 fill=%22%23C4231F%22/%3E%3Ccircle cx=%2290%22 cy=%2222%22 r=%225.5%22 fill=%22%23D8C9B2%22/%3E%3Cpath d=%22M28 18h4%22 stroke=%22%23F4ECDD%22 stroke-width=%221.5%22/%3E%3Ccircle cx=%2260%22 cy=%225%22 r=%222.6%22 fill=%22%23F4ECDD%22 stroke=%22%23D8C9B2%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%220%22 cy=%224%22 r=%222.6%22 fill=%22%23F4ECDD%22 stroke=%22%23D8C9B2%22 stroke-width=%221.4%22/%3E%3C/svg%3E")}
-html.dark[data-th=xmas] .sec.contact{background:var(--td) 0 0/300px,#100C0A}
 html.dark[data-th=xmas] h2{color:var(--xc)}
 html.dark[data-th=xmas] .btn.s{border-color:var(--xc);color:var(--xc)}
 html.dark[data-th=xmas] .btn.s:hover{background:var(--xc);color:#100C0A}
