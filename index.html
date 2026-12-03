@@ -135,17 +135,26 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
   .glass:active{cursor:grabbing}
   .glass canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .glass__head{position:absolute;left:0;right:0;top:9%;text-align:center;pointer-events:none}
-  .glass__title{font-size:clamp(15px,2.3vw,26px);font-weight:500;letter-spacing:-.02em;overflow:hidden;line-height:1.15;height:1.15em;color:#1A1410}
-  .glass__sub{margin-top:.35em;font:400 clamp(9px,1.05vw,12px)/1.2 "Space Mono",monospace;color:rgba(26,20,16,.62);letter-spacing:.04em;overflow:hidden;height:1.25em}
+  .glass__title{font-size:clamp(15px,2.3vw,26px);font-weight:500;letter-spacing:-.02em;overflow:hidden;line-height:1.15;height:1.15em;color:var(--ink)}
+  .glass__sub{margin-top:.35em;font:400 clamp(9px,1.05vw,12px)/1.2 "Space Mono",monospace;color:var(--mute);letter-spacing:.04em;overflow:hidden;height:1.25em}
   .glass__title,.glass__sub{position:relative}.glass__line{position:absolute;left:0;right:0;top:0}.glass__line span{display:inline-block;white-space:pre}
-  .glass__cta{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);padding:.7em 1.4em;border-radius:999px;background:#f1f1f1;color:#1A1410;font:500 clamp(9px,1vw,12px)/1 "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .25s;box-shadow:0 4px 14px -6px rgba(26,20,16,.35)}
-  .glass__cta:hover{background:#e4e4e4}
-  .glass__nav{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;z-index:2}
+  .glass__cta{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);display:inline-flex;align-items:center;padding:.7em 1.4em;border-radius:999px;background:var(--ink);color:var(--paper);font:500 clamp(9px,1vw,12px)/1 "Space Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .25s,color .25s,opacity .25s;box-shadow:0 4px 14px -6px rgba(26,20,16,.35)}
+  .glass__cta:hover{opacity:.85}
+  .glass__nav{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:1px solid var(--line);background:var(--paper2);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2;transition:background-color .45s ease,border-color .45s ease,color .3s ease}
   .glass__nav--prev{left:16px}.glass__nav--next{right:16px}
   .glass__nav svg{width:14px;height:14px}
   .embed .glass__nav{display:none}
   .glass__src{display:none}
-  .glasswrap{width:100vw;margin-left:calc(50% - 50vw);background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+  .glasswrap{width:100vw;margin-left:calc(50% - 50vw);background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px;transition:background-color .45s ease,border-color .45s ease}
+  @media (max-width:560px){
+    .glass{height:min(64vh,600px)}
+    .glass__head{top:8%}
+    .glass__title{font-size:clamp(20px,5.6vw,25px)}
+    .glass__sub{font-size:11px}
+    .glass__cta{min-height:44px;padding:.9em 1.7em;bottom:10%}
+    .glass__nav{width:42px;height:42px;margin-top:-21px}
+    .glass__nav svg{width:16px;height:16px}
+  }
 
 /* ---- AION glass elevation: the whole site shares the strip's frosted world ----
    Performance rule learned the hard way: real backdrop-blur only on the few elements that
@@ -529,41 +538,19 @@ if (!window.gsap) {
 
   // ---------- layout ----------
   let W = 0, H = 0, dpr = 1, ph = 0, gap = 0, widths = [], centers = [], period = 0;
+  let surf = '#F1E8DB';
+  function readSurf(){ const c = getComputedStyle(document.body).backgroundColor; if (c) surf = c; }
   function resize(){
+    readSurf();
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = Math.round(root.clientWidth * dpr); H = Math.round(root.clientHeight * dpr);
     canvas.width = strip.width = W; canvas.height = strip.height = H; if (glOK) gl.viewport(0, 0, W, H);
     ph = Math.min(H * .3, W * .175); gap = ph * .16;
-    if (W / dpr < 560) { ph = Math.min(H * .34, W * .30); gap = ph * .16; }   // phones: panels big enough to see
+    if (W / dpr < 560) { ph = Math.min(H * .58, W * .66); gap = ph * .18; }   // phones: one big panel, neighbors peeking
     widths = imgs.map((im, i) => ph * (im.dataset.ratio ? +im.dataset.ratio : [1.5, .78, .78][i % 3]));   // data-ratio overrides the rhythm
     centers = []; let c = 0;
     widths.forEach((w, i) => { if (i) c += widths[i-1]/2 + gap + w/2; centers.push(c); });
     period = c + widths[n-1]/2 + gap + widths[0]/2;
-  }
-  // ---------- ambient backdrop: per-slide blur wash ----------
-  const bgc = document.createElement('canvas'), bx = bgc.getContext('2d');
-  const bgc2 = document.createElement('canvas'), bx2 = bgc2.getContext('2d');
-  let washEver = false;
-  function wash(im, a, tt){
-    if (a <= 0.005) return;
-    if (!im.naturalWidth) {                    // image still loading or failed: keep the last good wash, never go white
-      if (washEver && bgc2.width) { sx.save(); sx.globalAlpha = a; sx.imageSmoothingEnabled = true; sx.drawImage(bgc2, 0, 0, bgc2.width, bgc2.height, 0, 0, W, H); sx.restore(); }
-      return;
-    }
-    washEver = true;
-    const tw = 24, th = Math.max(1, Math.round(tw * H / W));   // tiny source: no product shape survives upscale
-    if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; bgc2.width = tw; bgc2.height = th; }
-    const r = Math.max(tw / im.naturalWidth, th / im.naturalHeight), sw = tw / r, sh2 = th / r;
-    bx.filter = 'saturate(1.75) contrast(1.05) blur(0.5px)';
-    bx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, 0, 0, tw, th);
-    bx2.filter = 'blur(1.2px)';                       // light second pass: color stays defined, shapes still gone
-    bx2.drawImage(bgc, 0, 0);
-    // slow drift: time sway (alive during autoplay) + finger parallax, overscan hides edges
-    const dx = (Math.sin(tt * .12) * .02 + ((state.pos % 1) - .5) * .05 - .06) * W;
-    const dy = (Math.cos(tt * .09) * .015 - .06) * H;
-    sx.save(); sx.globalAlpha = a; sx.imageSmoothingEnabled = true; sx.imageSmoothingQuality = 'high';
-    sx.drawImage(bgc2, 0, 0, tw, th, dx, dy, W * 1.12, H * 1.12);
-    sx.restore();
   }
 
   const camAt = (pos) => {                     // continuous slide index → strip x
@@ -586,16 +573,7 @@ if (!window.gsap) {
     const now = gsap.globalTimeline.time();                  // time-based velocity (slides / s)
     if (lastPos !== null && now > lastT) vel = vel * .5 + ((state.pos - lastPos) / (now - lastT)) * .5;
     if (now !== lastT) { lastPos = state.pos; lastT = now; }
-    sx.fillStyle = washEver ? '#ffffff' : '#f4ede3'; sx.fillRect(0, 0, W, H);   // warm tint until the first wash lands: never stark blank white
-    const pf = state.pos, pi = ((Math.floor(pf) % n) + n) % n, pj = (pi + 1) % n;
-    let pt = pf - Math.floor(pf); pt = pt * pt * (3 - 2 * pt);   // eased melt, no harsh midpoint
-    const tt = gsap.globalTimeline.time();
-    wash(imgs[pi], 1 - pt, tt); wash(imgs[pj], pt, tt);  // color wash crossfades with the swipe
-    sx.fillStyle = 'rgba(255,255,255,.16)'; sx.fillRect(0, 0, W, H);   // thin veil: color reads clear, stays premium
-    const vg = sx.createLinearGradient(0, 0, 0, H);      // soft light top+bottom so text and CTA sit well
-    vg.addColorStop(0, 'rgba(255,255,255,.22)'); vg.addColorStop(.28, 'rgba(255,255,255,0)');
-    vg.addColorStop(.8, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(255,255,255,.15)');
-    sx.fillStyle = vg; sx.fillRect(0, 0, W, H);
+    sx.fillStyle = surf; sx.fillRect(0, 0, W, H);   // flat site surface: light in normal mode, dark in dark mode, never blank white
     const g = sx.createRadialGradient(W/2, H*.52, 0, W/2, H*.52, W*.32);   // soft floor shadow
     g.addColorStop(0, 'rgba(0,0,0,.085)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     sx.fillStyle = g; sx.fillRect(0, 0, W, H);
@@ -648,7 +626,7 @@ if (!window.gsap) {
     gsap.to(state, { intro: 0, duration: 1.4, ease: 'expo.out', onUpdate: render });
     gsap.to(state, { pos: 0, k: 1, duration: 1.8, ease: 'expo.inOut', onUpdate: render });
     label(1);
-    gsap.from(root.querySelector('.glass__cta'), { y: 20, opacity: 0, duration: 1, delay: .8, ease: 'expo.out' });
+    gsap.fromTo(root.querySelector('.glass__cta'), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1, delay: .8, ease: 'expo.out' });
   }
 
   // drag with momentum
@@ -689,6 +667,7 @@ if (!window.gsap) {
   root.querySelector('.glass__nav--prev').onclick = prev;
   addEventListener('keydown', e => { const r=root.getBoundingClientRect(); if(r.top>innerHeight*.6||r.bottom<innerHeight*.4) return; if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft') prev(); });
   addEventListener('resize', () => { resize(); render(); });
+  new MutationObserver(() => { resize(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });   // dark-mode flip repaints the surface
 
   let auto; const every = parseFloat(root.dataset.autoplay) || 0;
   function stopAuto(){ auto && auto.kill(); }
