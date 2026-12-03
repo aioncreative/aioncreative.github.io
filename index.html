@@ -231,9 +231,9 @@ html.dark[data-th=xmas] .btn.s:hover{background:var(--xc);color:#100C0A}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -431,6 +431,47 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
 <script src="thanks/thanks.js"></script><script>
 /* Liquid Glass Carousel — Thinking Gods (thinkingods.com/prompts)A 2D strip is drawn to an offscreen canvas, then bent through a WebGL "glass lens"
    shader: edges magnify and curve, RGB splits, and the bend gets stronger with speed. */
+/* Fallback shim: if the animation library failed to load, keep the carousel alive with
+   plain rAF tweens instead of letting the whole strip go blank. */
+if (!window.gsap) {
+  const easesOut = t => 1 - Math.pow(1 - t, 3);
+  const tweens = new Set();
+  const tickers = new Set();
+  let rafOn = false;
+  const pump = () => {
+    const now = performance.now();
+    tweens.forEach(tw => {
+      let t = (now - tw.start) / tw.dur; if (t > 1) t = 1;
+      const e = easesOut(t);
+      tw.props.forEach(p => { tw.target[p.k] = p.from + (p.to - p.from) * e; });
+      tw.onUpdate && tw.onUpdate();
+      if (t === 1) { tweens.delete(tw); tw.onComplete && tw.onComplete(); }
+    });
+    tickers.forEach(fn => fn(now / 1000));
+    if (tweens.size || tickers.size) requestAnimationFrame(pump); else rafOn = false;
+  };
+  const wake = () => { if (!rafOn) { rafOn = true; requestAnimationFrame(pump); } };
+  const kill = function () { tweens.delete(this); };
+  window.gsap = {
+    globalTimeline: { time: () => performance.now() / 1000 },
+    registerPlugin() {},
+    lagSmoothing() {},
+    ticker: { add(fn) { tickers.add(fn); wake(); }, lagSmoothing() {} },
+    delayedCall(sec, fn) { const id = setTimeout(fn, sec * 1000); return { kill() { clearTimeout(id); } }; },
+    to(target, vars) {
+      if (target && target.nodeType) { if (vars.onComplete) vars.onComplete(); return { kill() {} }; }
+      const props = [];
+      for (const k in vars) {
+        if (typeof vars[k] === 'number' && typeof target[k] === 'number') props.push({ k, from: target[k], to: vars[k] });
+      }
+      const tw = { target, props, dur: Math.max(1, (vars.duration || .5) * 1000), start: performance.now() + (vars.delay || 0) * 1000, onUpdate: vars.onUpdate, onComplete: vars.onComplete, kill };
+      tweens.add(tw); wake();
+      return tw;
+    },
+    fromTo(target, a, b) { return this.to(target, b); },
+    from(target, vars) { return { kill() {} }; }
+  };
+}
 (() => {
   const root   = document.querySelector('.glass');
   const canvas = root.querySelector('canvas');
@@ -442,9 +483,14 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   if (params.has('embed')) document.body.classList.add('embed');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- WebGL setup ----------
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+  // ---------- WebGL setup (with 2D fallback: if WebGL is unavailable, draw the strip straight to the canvas) ----------
+  let gl = null, glOK = false, c2 = null;
+  try { gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: true }); } catch (e) {}
+  glOK = !!gl;
+  if (!glOK) c2 = canvas.getContext('2d');
   const strip = document.createElement('canvas'), sx = strip.getContext('2d');
+  let uK = null, uCA = null, tex = null;
+  if (glOK) {
   const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p*.5+.5; v.y = 1.-v.y; gl_Position = vec4(p,0.,1.); }`;
   const fs = `precision highp float;
     varying vec2 v; uniform sampler2D t; uniform float k; uniform float ca; uniform float asp;
@@ -474,17 +520,19 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  const tex0 = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex0);
   [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE));
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  const uK = gl.getUniformLocation(prog, 'k'), uCA = gl.getUniformLocation(prog, 'ca');
+  const uK0 = gl.getUniformLocation(prog, 'k'), uCA0 = gl.getUniformLocation(prog, 'ca');
+  uK = uK0; uCA = uCA0; tex = tex0;
+  }
 
   // ---------- layout ----------
   let W = 0, H = 0, dpr = 1, ph = 0, gap = 0, widths = [], centers = [], period = 0;
   function resize(){
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = Math.round(root.clientWidth * dpr); H = Math.round(root.clientHeight * dpr);
-    canvas.width = strip.width = W; canvas.height = strip.height = H; gl.viewport(0, 0, W, H);
+    canvas.width = strip.width = W; canvas.height = strip.height = H; if (glOK) gl.viewport(0, 0, W, H);
     ph = Math.min(H * .3, W * .175); gap = ph * .16;
     if (W / dpr < 560) { ph = Math.min(H * .34, W * .30); gap = ph * .16; }   // phones: panels big enough to see
     widths = imgs.map((im, i) => ph * (im.dataset.ratio ? +im.dataset.ratio : [1.5, .78, .78][i % 3]));   // data-ratio overrides the rhythm
@@ -495,8 +543,14 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   // ---------- ambient backdrop: per-slide blur wash ----------
   const bgc = document.createElement('canvas'), bx = bgc.getContext('2d');
   const bgc2 = document.createElement('canvas'), bx2 = bgc2.getContext('2d');
+  let washEver = false;
   function wash(im, a, tt){
-    if (a <= 0.005 || !im.naturalWidth) return;
+    if (a <= 0.005) return;
+    if (!im.naturalWidth) {                    // image still loading or failed: keep the last good wash, never go white
+      if (washEver && bgc2.width) { sx.save(); sx.globalAlpha = a; sx.imageSmoothingEnabled = true; sx.drawImage(bgc2, 0, 0, bgc2.width, bgc2.height, 0, 0, W, H); sx.restore(); }
+      return;
+    }
+    washEver = true;
     const tw = 24, th = Math.max(1, Math.round(tw * H / W));   // tiny source: no product shape survives upscale
     if (bgc.width !== tw || bgc.height !== th) { bgc.width = tw; bgc.height = th; bgc2.width = tw; bgc2.height = th; }
     const r = Math.max(tw / im.naturalWidth, th / im.naturalHeight), sw = tw / r, sh2 = th / r;
@@ -522,6 +576,7 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   const state = { pos: 0, k: 1, ca: .004, intro: 0 };
   let lastPos = null, lastT = 0, vel = 0;
   function cover(im, x, y, w, h){
+    if (!im.naturalWidth) return;              // not loaded yet (or broken): skip the panel, wash carries the slide
     const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh2 = h / r;
     sx.drawImage(im, (im.naturalWidth - sw)/2, (im.naturalHeight - sh2)/2, sw, sh2, x, y, w, h);
   }
@@ -531,7 +586,7 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
     const now = gsap.globalTimeline.time();                  // time-based velocity (slides / s)
     if (lastPos !== null && now > lastT) vel = vel * .5 + ((state.pos - lastPos) / (now - lastT)) * .5;
     if (now !== lastT) { lastPos = state.pos; lastT = now; }
-    sx.fillStyle = '#fff'; sx.fillRect(0, 0, W, H);
+    sx.fillStyle = washEver ? '#ffffff' : '#f4ede3'; sx.fillRect(0, 0, W, H);   // warm tint until the first wash lands: never stark blank white
     const pf = state.pos, pi = ((Math.floor(pf) % n) + n) % n, pj = (pi + 1) % n;
     let pt = pf - Math.floor(pf); pt = pt * pt * (3 - 2 * pt);   // eased melt, no harsh midpoint
     const tt = gsap.globalTimeline.time();
@@ -551,11 +606,15 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
       const drop = state.intro * H * (.6 + .08 * Math.abs(x + w/2 - W/2) / W * 10);   // intro rise
       cover(imgs[i], x, top + drop, w, ph);
     }
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip);
-    const speed = Math.min(Math.abs(vel) * .22, .7);
-    gl.uniform1f(uK, state.k + speed);
-    gl.uniform1f(uCA, state.ca + speed * .007);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (glOK) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip);
+      const speed = Math.min(Math.abs(vel) * .22, .7);
+      gl.uniform1f(uK, state.k + speed);
+      gl.uniform1f(uCA, state.ca + speed * .007);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    } else {
+      c2.drawImage(strip, 0, 0);
+    }
   }
   window.__render = render;
 
@@ -651,7 +710,11 @@ const cfe=document.getElementById('cf-e'),cfn=document.getElementById('cf-n'),cf
   root.addEventListener('pointerenter', stopAuto); root.addEventListener('pointerleave', restartAuto);
   new IntersectionObserver(en => { stripVis = en[0].isIntersecting; stripVis ? restartAuto() : stopAuto(); }, {threshold: .15}).observe(root);
 
-  const ready = Promise.all(imgs.map(i => i.decode().catch(()=>{}))).then(() => { resize(); render(); });
+  const ready = Promise.all(imgs.map(i => {
+    if (i.decode) return i.decode().catch(() => {});
+    if (i.complete && i.naturalWidth) return Promise.resolve();
+    return new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); });
+  })).then(() => { resize(); render(); });
   window.slider = { next, prev, intro, ready };
   if (!RECORD) ready.then(() => { intro(); gsap.delayedCall(1.8, restartAuto); });
 })();
