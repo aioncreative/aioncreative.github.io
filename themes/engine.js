@@ -64,7 +64,7 @@ var b=d.body,r=d.documentElement;
 b.classList.add("th");b.setAttribute("data-theme",th.id);
 if(th.legacy){if(window.AION_LEGACY&&window.AION_LEGACY[th.id])window.AION_LEGACY[th.id]();return}
 var bar=d.createElement("div");bar.className="th-bar "+(th.kind==="offer"?"th-offer":"th-greet");
-bar.innerHTML=th.kind==="offer"?'<a href="#contact"><b>'+esc(th.lead)+'</b> First set free.</a>':'<span>'+esc(th.lead)+'</span>';
+bar.innerHTML=th.kind==="offer"?'<a href="#contact"><b>'+esc(th.lead)+'</b> Starter Scenes · $149.</a>':'<span>'+esc(th.lead)+'</span>';
 b.insertBefore(bar,b.firstChild);
 if(th.kind!=="offer")return;
 var hero=d.querySelector(".hero");
