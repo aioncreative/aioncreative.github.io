@@ -2,7 +2,7 @@ window.AION_THEMES=[{"id":"dayofdead","kind":"greeting","label":"Day of the Dead
 (function(){
 var d=document,b=d.body;b.classList.add("xm");
 var bar=d.createElement("div");bar.className="xm-bar";
-bar.innerHTML='<a href="#contact"><b>The Christmas deal.</b> Starter Scenes · $20 this December.</a>';
+bar.innerHTML='<a href="#contact"><b>The Christmas deal.</b> Starter Scenes · $35 this December.</a>';
 b.insertBefore(bar,b.firstChild);
 var hero=d.querySelector(".hero");
 var fig=d.querySelector(".hero .fig");
