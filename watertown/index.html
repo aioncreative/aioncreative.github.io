@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Watertown Smiles — Dr. Peter M. Virga, DDS</title>
+<title>Watertown Smiles: Dr. Peter M. Virga, DDS</title>
 <meta name="description" content="Restorative and esthetic dentistry on Commerce Park Drive in Watertown, New York. See what a visit involves, map what is bothering you, and book a time.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="theme-color" content="#000000">
@@ -11,7 +11,7 @@
 <link rel="preload" href="./assets/20-hero-portrait.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" href="./assets/19-hero-1600.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
 <style>
-/* Watertown Smiles — concept build, Apple-leaning presentation layer */
+/* Watertown Smiles concept build, Apple-leaning presentation layer */
 :root {
   --bg: #000000;
   --bg-soft: #0b0b0d;
@@ -681,6 +681,18 @@ button { font: inherit; color: inherit; }
 .inside-grid li:last-child:nth-child(even) { grid-column: 1 / -1; }
 .inside-grid li:last-child:nth-child(even) img { aspect-ratio: 16 / 9; object-fit: cover; }
 
+
+/* Reliability fallback: never hide reading content behind a scroll observer. */
+.reveal, .reveal.in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  visibility: visible !important;
+}
+/* Keep headings on white/light sections dark even if component styles change. */
+.light h1, .light h2, .light h3, .light .h2 {
+  color: var(--ink-dark);
+}
 </style>
 </head>
 <body>
@@ -729,14 +741,14 @@ button { font: inherit; color: inherit; }
         <span class="line"><span>Careful dentistry,</span></span>
         <span class="line"><span>explained properly.</span></span>
       </h1>
-      <p class="hero-lede">Dr. Peter M. Virga practices restorative and esthetic dentistry on Commerce Park Drive. Every plan starts with your goals, your questions, and the time to answer them.</p>
+      <p class="hero-lede">Dr. Peter M. Virga practices restorative and esthetic dentistry on Commerce Park Drive. We start by asking what matters to you, then take time to answer your questions.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#book">Book a visit</a>
         <a class="btn btn-ghost" href="tel:+13157881070">(315) 788-1070</a>
       </div>
       <ul class="hero-facts">
-        <li>Mon 8:30&nbsp;am&ndash;5&nbsp;pm</li>
-        <li>Tue&ndash;Fri 7:30&nbsp;am&ndash;5&nbsp;pm</li>
+        <li>Mon 8:30&nbsp;am to 5&nbsp;pm</li>
+        <li>Tue to Fri 7:30&nbsp;am to 5&nbsp;pm</li>
         <li>Emergencies seen the same day where possible</li>
       </ul>
     </div>
@@ -769,10 +781,10 @@ button { font: inherit; color: inherit; }
         <article class="panel" id="panel-checkup" hidden>
           <div class="panel-main">
             <h3>A check-up and a clean</h3>
-            <p class="panel-lead">The routine visit: your teeth cleaned, Dr. Virga examining them, and a straight answer about anything he finds.</p>
+            <p class="panel-lead">For a routine visit, the team cleans your teeth. Dr. Virga examines them and talks through anything he finds.</p>
             <ul class="panel-list">
               <li>A cleaning with the team, then an exam with Dr. Virga.</li>
-              <li>Digital X-rays only if you are due for them &mdash; they cut exposure by about 85%.</li>
+              <li>We take digital X-rays when you are due. They cut exposure by about 85%.</li>
               <li>Anything found gets explained on the chairside screen before it becomes a plan.</li>
             </ul>
           </div>
@@ -789,11 +801,11 @@ button { font: inherit; color: inherit; }
         <article class="panel" id="panel-pain" hidden>
           <div class="panel-main">
             <h3>Something hurts</h3>
-            <p class="panel-lead">A focused visit to find out why, and to get you out of pain where that is possible the same day.</p>
+            <p class="panel-lead">We look for the cause of the pain and discuss what can help. If possible, treatment starts the same day.</p>
             <ul class="panel-list">
               <li>An exam of the tooth and the gum around it, with an X-ray of that area.</li>
               <li>A clear explanation of the cause, and what can be done today versus what can wait.</li>
-              <li>If it is urgent, say so when you call &mdash; emergencies are worked in the same day where possible.</li>
+              <li>If it is urgent, say so when you call. We try to see emergencies the same day.</li>
             </ul>
           </div>
           <aside class="panel-meta">
@@ -809,7 +821,7 @@ button { font: inherit; color: inherit; }
         <article class="panel" id="panel-chip" hidden>
           <div class="panel-main">
             <h3>A chipped or broken tooth</h3>
-            <p class="panel-lead">Usually repairable, often in one visit. What matters first is whether the break has reached the nerve.</p>
+            <p class="panel-lead">Some breaks can be repaired in one visit. First, we need to see whether the break reaches the nerve.</p>
             <ul class="panel-list">
               <li>An exam and an X-ray of that tooth to see how deep the break goes.</li>
               <li>A bonded repair for a small chip; a crown where a cusp has gone.</li>
@@ -829,7 +841,7 @@ button { font: inherit; color: inherit; }
         <article class="panel" id="panel-missing" hidden>
           <div class="panel-main">
             <h3>Missing a tooth</h3>
-            <p class="panel-lead">There is more than one way to fill the gap, and the right one depends on the teeth either side and on the bone.</p>
+            <p class="panel-lead">There are a few ways to replace a missing tooth. The best choice depends on the teeth beside it and the bone underneath.</p>
             <ul class="panel-list">
               <li>An exam and imaging to see what the gap can take.</li>
               <li>An implant, a bridge or a partial denture, with the trade-offs of each explained plainly.</li>
@@ -869,7 +881,7 @@ button { font: inherit; color: inherit; }
         <article class="panel" id="panel-cosmetic" hidden>
           <div class="panel-main">
             <h3>Cosmetic work</h3>
-            <p class="panel-lead">Veneers, bonding and whitening, planned around your face rather than a shade card.</p>
+            <p class="panel-lead">Veneers, bonding and whitening can change your smile. We plan the work around your face and what you want to change.</p>
             <ul class="panel-list">
               <li>A conversation about what you actually want to change, and what you do not.</li>
               <li>Photographs and a plan; for veneers, a preview before anything is permanent.</li>
@@ -1002,7 +1014,7 @@ button { font: inherit; color: inherit; }
           <div class="pin-slides" id="pin-slides">
             <article class="pin-slide is-active" data-slide="0">
               <h3>It starts with a conversation</h3>
-              <p>What brought you in, what you would change if you could, and anything you have been putting off.</p>
+              <p>We ask what brought you in and what you would like to change. You can also tell us about anything you have been putting off.</p>
             </article>
             <article class="pin-slide" data-slide="1">
               <h3>Then we look closely</h3>
@@ -1025,11 +1037,11 @@ button { font: inherit; color: inherit; }
       <div class="section-head">
         <p class="eyebrow">What we do</p>
         <h2 class="h2">General dentistry, and the complex work.</h2>
-        <p class="lead">Dr. Virga's training is in reconstructive and esthetic dentistry: the everyday repairs, and the worn, broken or missing teeth that need a plan rather than a single appointment.</p>
+        <p class="lead">Dr. Virga focuses on restorative and esthetic dentistry. That includes routine repairs and more involved work for worn, broken or missing teeth.</p>
       </div>
       <ul class="service-list" data-stagger>
-        <li data-img="./assets/22-inside-room.webp" data-cap="A treatment room, X-ray up on the monitor."><span class="s-num">01</span><div><h3>Restorative and esthetic dentistry</h3><p>Fillings, crowns, bridges, veneers and implants that restore how a tooth works and how it looks.</p></div></li>
-        <li data-img="./assets/26-inside-team.webp" data-cap="Dr. Virga and an assistant mid-appointment."><span class="s-num">02</span><div><h3>Full mouth reconstruction</h3><p>A staged plan for extensive wear, damage or missing teeth, spread to fit your schedule and budget.</p></div></li>
+        <li data-img="./assets/22-inside-room.webp" data-cap="A treatment room, X-ray up on the monitor."><span class="s-num">01</span><div><h3>Restorative and esthetic dentistry</h3><p>We use fillings, crowns, bridges, veneers and implants to repair teeth and improve their appearance.</p></div></li>
+        <li data-img="./assets/26-inside-team.webp" data-cap="Dr. Virga and an assistant mid-appointment."><span class="s-num">02</span><div><h3>Full mouth reconstruction</h3><p>If several teeth are worn, damaged or missing, we can plan the work in stages around your schedule and budget.</p></div></li>
         <li data-img="./assets/27-tray-800.webp" data-cap="Instruments laid out on a tray."><span class="s-num">03</span><div><h3>Single-visit crowns (CEREC)</h3><p>Designed, milled and bonded in one appointment. No temporary, no second visit.</p></div></li>
         <li data-art="aligner"><span class="s-num">04</span><div><h3>Invisalign</h3><p>Dr. Virga is certified in Invisalign. Clear aligners, planned for your case and changed roughly every two weeks.</p></div></li>
         <li data-art="jaw"><span class="s-num">05</span><div><h3>TMJ and TMD care</h3><p>Diagnosis and treatment for jaw pain, clicking, morning headaches and limited opening.</p></div></li>
@@ -1183,8 +1195,8 @@ button { font: inherit; color: inherit; }
         <p class="va-phone"><a href="tel:+13157881070">(315) 788-1070</a></p>
         <p class="va-copy">Call us. We make every effort to see emergency patients the same day, and a call is faster than a form when something has just broken.</p>
         <dl class="va-hours">
-          <div><dt>Monday</dt><dd>8:30&nbsp;am &ndash; 5&nbsp;pm</dd></div>
-          <div><dt>Tuesday &ndash; Friday</dt><dd>7:30&nbsp;am &ndash; 5&nbsp;pm</dd></div>
+          <div><dt>Monday</dt><dd>8:30&nbsp;am to 5&nbsp;pm</dd></div>
+          <div><dt>Tuesday to Friday</dt><dd>7:30&nbsp;am to 5&nbsp;pm</dd></div>
           <div><dt>Second office</dt><dd>Carthage &middot; (315) 493-2002</dd></div>
         </dl>
         <a class="btn btn-primary va-btn" href="tel:+13157881070">Call now</a>
@@ -1202,12 +1214,12 @@ button { font: inherit; color: inherit; }
           <div class="walk-body">
             <article class="walk-step" data-w="0">
               <h3>Before you come</h3>
-              <p>Bring your insurance card and a list of any medications you take. If there is something you want to raise but would rather not start with, write it down &mdash; it is easy to forget in the chair.</p>
+              <p>Bring your insurance card and a list of any medications you take. If there is something you want to ask but find hard to bring up, write it down. It is easy to forget in the chair.</p>
               <p class="walk-note">Allow about an hour for a first visit.</p>
             </article>
             <article class="walk-step" data-w="1" hidden>
               <h3>We start with a conversation</h3>
-              <p>What brought you in, what you would change if you could, and anything you have been putting off. Nothing gets examined before that.</p>
+              <p>We ask what brought you in and what you would like to change. You can also tell us about anything you have been putting off. We talk before we examine anything.</p>
             </article>
             <article class="walk-step" data-w="2" hidden>
               <h3>We look closely</h3>
@@ -1215,7 +1227,7 @@ button { font: inherit; color: inherit; }
             </article>
             <article class="walk-step" data-w="3" hidden>
               <h3>We explain the options</h3>
-              <p>What each option involves, what happens if you wait, and what your insurance covers. You decide, and nothing is booked under pressure.</p>
+              <p>We explain each option, what can happen if you wait, and what insurance may cover. You decide what to do.</p>
             </article>
             <article class="walk-step" data-w="4" hidden>
               <h3>We plan it around you</h3>
@@ -1245,8 +1257,8 @@ button { font: inherit; color: inherit; }
         <blockquote class="pull">
           <p>"My purpose is to help people achieve the highest level of well-being appropriate for them and in so doing, to enhance the quality of their lives. I am passionate about patient education and committed to always act in the patient's best interests."</p>
         </blockquote>
-        <p>Dr. Virga graduated from Georgetown University School of Dentistry in 1988 and has spent his career in the same direction: learning to rebuild what is worn or broken, and learning to explain it. He studied extensively at the Scottsdale Center for Dentistry, and has been a Visiting Faculty member at Spear Education since 2010, mentoring other dentists.</p>
-        <p>He has completed well over <span data-count="1400">1,400</span> hours of continuing education over the past 10 years, and has trained with the world-class dentists Dr. Gordon Christensen, Dr. Frank Spear and Dr. Peter Dawson. His assistant Bea has worked here for more than three decades.</p>
+        <p>Dr. Virga graduated from Georgetown University School of Dentistry in 1988. Since then, he has focused on repairing worn or broken teeth and explaining each step to patients. He studied at the Scottsdale Center for Dentistry. Since 2010, he has been Visiting Faculty at Spear Education, where he mentors other dentists.</p>
+        <p>He has completed over <span data-count="1400">1,400</span> hours of continuing education over the past 10 years. He has also trained with Dr. Gordon Christensen, Dr. Frank Spear and Dr. Peter Dawson. His assistant Bea has worked here for over 30 years.</p>
         <ul class="cred-list">
           <li>DDS, Georgetown University School of Dentistry</li>
           <li>Visiting Faculty, Spear Education, since 2010</li>
@@ -1298,7 +1310,7 @@ button { font: inherit; color: inherit; }
       <div class="faq-list" id="faq-list" data-stagger>
         <div class="faq-item">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span>Does it hurt?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
-          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Most first visits are a clean, an exam and some X-rays, and they should not hurt. If you need treatment, the area is numbed first, and you can ask us to stop at any point by raising a hand. If you are nervous, say so when you book &mdash; it changes how the appointment is planned, not whether you get seen.</p></div></div>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Most first visits are a clean, an exam and some X-rays, and they should not hurt. If you need treatment, the area is numbed first, and you can ask us to stop at any point by raising a hand. If you are nervous, tell us when you book. We can plan the appointment to make it easier for you.</p></div></div>
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>What does a first visit cost?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
@@ -1306,11 +1318,11 @@ button { font: inherit; color: inherit; }
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>Do you take my insurance?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
-          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Ask us to check your plan before you book &mdash; we will tell you what is covered and what is not, and we submit the claims for you. Bring your card to the first visit. If you have no insurance, ask for the fee up front; you will get it before anything is done.</p></div></div>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Ask us to check your plan before you book. We will tell you what is covered and submit the claims for you. Bring your card to the first visit. If you have no insurance, ask for the fee up front; you will get it before anything is done.</p></div></div>
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span>How fast can I be seen?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
-          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>New patients are scheduled during office hours: Monday 8:30&nbsp;am to 5&nbsp;pm, Tuesday to Friday 7:30&nbsp;am to 5&nbsp;pm. Call <a href="tel:+13157881070">(315) 788-1070</a> and we will tell you the first opening &mdash; asking is faster than waiting on a form. Emergencies are worked into the day where possible.</p></div></div>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>New patients are scheduled during office hours: Monday 8:30&nbsp;am to 5&nbsp;pm, Tuesday to Friday 7:30&nbsp;am to 5&nbsp;pm. Call <a href="tel:+13157881070">(315) 788-1070</a> and we will tell you the first opening. Calling is faster than waiting on a form. We try to fit in emergencies.</p></div></div>
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span>What if it is an emergency?</span><span class="faq-sign" aria-hidden="true"></span></button></h3>
@@ -1338,11 +1350,11 @@ button { font: inherit; color: inherit; }
           <a class="btn btn-quiet" href="https://maps.apple.com/?daddr=1131+Commerce+Park+Drive+East+Watertown+NY+13601" target="_blank" rel="noopener">Apple Maps</a>
         </div>
         <dl class="hours">
-          <div><dt>Monday</dt><dd>8:30 am &ndash; 5:00 pm</dd></div>
-          <div><dt>Tuesday &ndash; Friday</dt><dd>7:30 am &ndash; 5:00 pm</dd></div>
+          <div><dt>Monday</dt><dd>8:30 am to 5:00 pm</dd></div>
+          <div><dt>Tuesday to Friday</dt><dd>7:30 am to 5:00 pm</dd></div>
           <div><dt>Saturday &amp; Sunday</dt><dd>Closed</dd></div>
         </dl>
-        <p class="fine">There is a second office in Carthage: 35426 New York State Route 126, (315) 493-2002.</p>
+        <p class="fine">There is also an office in Carthage: 35426 New York State Route 126, (315) 493-2002.</p>
       </div>
       <figure class="contact-photo">
         <div class="photo-frame">
@@ -1360,7 +1372,7 @@ button { font: inherit; color: inherit; }
     <div>
       <p class="footer-brand">Watertown Smiles</p>
       <p class="footer-addr">1131 Commerce Park Drive East<br>Watertown, NY 13601</p>
-      <p class="footer-addr"><a href="tel:+13157881070">(315) 788-1070</a><br>Mon 8:30&nbsp;am&ndash;5&nbsp;pm &middot; Tue&ndash;Fri 7:30&nbsp;am&ndash;5&nbsp;pm</p>
+      <p class="footer-addr"><a href="tel:+13157881070">(315) 788-1070</a><br>Mon 8:30&nbsp;am to 5&nbsp;pm &middot; Tue to Fri 7:30&nbsp;am to 5&nbsp;pm</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="#services">Services</a>
@@ -1384,7 +1396,7 @@ button { font: inherit; color: inherit; }
 </div>
 
 <noscript>
-  <p class="noscript">This page uses JavaScript for the visit picker, the tooth map and the booking steps. Our number is (315) 788-1070: Monday 8:30 am to 5 pm, Tuesday to Friday 7:30 am to 5 pm.</p>
+  <p class="noscript">This page uses JavaScript for the visit picker, tooth map and booking steps. Our number is (315) 788-1070: Monday 8:30 am to 5 pm, Tuesday to Friday 7:30 am to 5 pm.</p>
 </noscript>
 
 <script src="site.js" defer></script>
