@@ -4,10 +4,28 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cakes and Occasions by M, custom cakes in Austin</title>
-<meta name="description" content="Custom cakes, cake jars, cupcakes and wedding cakes by Cakes and Occasions by M. Austin and surrounding areas. Order on WhatsApp.">
+<title>Custom cakes in Austin | Cakes and Occasions by M</title>
+<meta name="description" content="Custom birthday cakes, wedding cakes, cake jars and cupcakes, made to order by Mercy in Austin, Texas. Send the date, the headcount and a photo, and get a quote on WhatsApp or by email.">
 <meta name="theme-color" content="#fbf7f1">
-<link rel="icon" href="./1-cake1.webp">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="canonical" href="https://aioncreative.work.gd/cakes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cakes and Occasions by M">
+<meta property="og:title" content="Custom cakes in Austin | Cakes and Occasions by M">
+<meta property="og:description" content="Custom cakes, cake jars and cupcakes made to order by Mercy in Austin, Texas. Send the date, the headcount and a photo for a quote.">
+<meta property="og:url" content="https://aioncreative.work.gd/cakes/">
+<meta property="og:image" content="https://aioncreative.work.gd/cakes/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gold leaf birthday cake with a happy birthday topper, pink and white flowers">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Custom cakes in Austin | Cakes and Occasions by M">
+<meta name="twitter:description" content="Custom cakes, cake jars and cupcakes made to order by Mercy in Austin, Texas.">
+<meta name="twitter:image" content="https://aioncreative.work.gd/cakes/og.jpg">
+<meta name="twitter:image:alt" content="A gold leaf birthday cake with a happy birthday topper, pink and white flowers">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -181,6 +199,57 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .rv.in{opacity:1;transform:none}
 
 /* ---------- responsive ---------- */
+
+/* ---------- email route ---------- */
+.contact .stack{display:grid;gap:clamp(16px,2.4vw,24px)}
+.contact .check{display:grid;gap:7px;margin:0 0 16px;font-size:.86rem;color:var(--ink2)}
+.contact .check li{display:flex;gap:9px;align-items:baseline}
+.contact .check li:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--berry);flex:none;transform:translateY(-2px)}
+.contact .wa.mail{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.contact .wa.mail:hover{background:var(--card);border-color:var(--berry);color:var(--berry)}
+/* ---------- questions ---------- */
+.faq{background:var(--cream2);border-top:1px solid var(--line)}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:44px;padding:18px 0;cursor:pointer;font-family:var(--display);font-size:clamp(1rem,1.5vw,1.1rem);font-weight:500;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";font-family:var(--text);font-weight:400;font-size:1.25rem;line-height:1;color:var(--berry);transition:transform .18s ease}
+.qa details[open] summary:after{transform:rotate(45deg)}
+.qa .a{padding:0 0 18px;max-width:68ch}
+.qa .a p{font-size:.9rem;color:var(--ink2)}
+/* ---------- touch targets ---------- */
+.hero-acts a,.mast .call,.contact .wa,.drawer .ask,.item .order{min-height:44px}
+.hero-acts a,.contact .wa,.drawer .ask{padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
+.chips button{min-height:44px;padding:12px 18px}
+.item .order{padding-top:12px;padding-bottom:12px}
+.socials a{min-height:44px;padding:10px 0}
+.brand{min-height:44px;align-items:center}
+.drawer .close{width:44px;height:44px}
+.contact dd a{display:inline-flex;align-items:center;min-height:44px}
+.hero-note .rule{flex:1;height:1px;background:var(--line)}
+/* ---------- focus on dark ---------- */
+.mast .call:focus-visible,.hero-acts a.primary:focus-visible,.contact .wa:focus-visible,.drawer .ask:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--berry)}
+
+/* ---------- mobile menu ---------- */
+.call .short{display:none}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);align-items:center;justify-content:center;flex:none}
+.menu-btn i{display:block;width:18px;height:2px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink);transition:box-shadow .18s ease,transform .18s ease}
+.mast.menu-open .menu-btn i{box-shadow:none;transform:rotate(45deg)}
+.mast.menu-open .menu-btn i:after{content:"";display:block;width:18px;height:2px;background:var(--ink);transform:rotate(90deg)}
+section[id],div[id="top"]{scroll-margin-top:82px}
+div[id="top"]{scroll-margin-top:0}
+@media (max-width:600px){
+  .mast .call .long{display:none}
+  .mast .call .short{display:inline}
+}
+@media (max-width:1023px){
+  .mast .call{margin-left:auto;padding:10px 14px;font-size:.74rem}
+  .menu-btn{display:inline-flex;margin-left:10px}
+  .mast nav{display:none}
+  .mast.menu-open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;padding:6px clamp(18px,4.5vw,64px) 14px;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(43,33,28,.10)}
+  .mast.menu-open nav a{display:flex;align-items:center;min-height:52px;font-size:.95rem;border-bottom:1px solid var(--line)}
+  .mast.menu-open nav a:last-child{border-bottom:0}
+}
 @media (min-width:760px){
   .wall{columns:3}
   .steps ol{grid-template-columns:repeat(4,1fr)}
@@ -196,7 +265,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .hero-in{grid-template-columns:1.05fr .95fr}
   .hero-cluster{grid-template-columns:1.15fr .85fr}
 }
-@media (min-width:1280px){ .wall{columns:4} }
 @media (max-width:600px){
   .brand span{display:none}
   .brand b{font-size:.95rem}
@@ -215,10 +283,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 </head>
 <body>
+<div id="top"></div>
 <header class="mast">
   <div class="mast-in">
     <a class="brand" href="#top"><b>Cakes and Occasions by M</b><span>Austin, TX</span></a>
-    <nav>
+    <nav id="nav">
       <a href="#cakes">Cakes</a>
       <a href="#who">The baker</a>
       <a href="#flavors">Flavors</a>
@@ -226,11 +295,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <a href="#order">How to order</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="call" href="https://wa.me/15128593737" target="_blank" rel="noopener"><span>Order on WhatsApp</span></a>
+    <a class="call" href="https://wa.me/15128593737" target="_blank" rel="noopener"><span class="long">Order on WhatsApp</span><span class="short">WhatsApp</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i></button>
   </div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
     <div class="hero-in">
       <div>
@@ -243,10 +313,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </div>
       </div>
       <div class="hero-cluster">
-        <figure class="tall"><img src="./1-cake1.webp" alt="A white birthday cake with a gold 60 topper and gold leaf on the stand" width="640" height="853"></figure>
-        <figure class="small"><img src="./2-cake2.webp" alt="A tall white cake covered in lilies, orchids and pink flowers" width="640" height="640" loading="lazy"></figure>
-        <figure class="small"><img src="./3-cake3.webp" alt="A Pikachu birthday cake on a Poké Ball base with a Happy Birthday message" width="640" height="640" loading="lazy"></figure>
-        <p class="hero-note"><span>Cakes from their own kitchen</span><s></s></p>
+        <figure class="tall"><img src="./1-cake1.webp" alt="A white birthday cake with a gold 60 topper and gold leaf on the stand" width="361" height="640" fetchpriority="high" decoding="async"></figure>
+        <figure class="small"><img src="./2-cake2.webp" srcset="./2-cake2-360.webp 360w, ./2-cake2.webp 520w" sizes="(min-width:1024px) 22vw, 44vw" alt="A tall white cake covered in lilies, orchids and pink flowers" width="520" height="640" loading="lazy" decoding="async"></figure>
+        <figure class="small"><img src="./3-cake3.webp" alt="A Pikachu birthday cake on a Poké Ball base with a Happy Birthday message" width="314" height="640" loading="lazy" decoding="async"></figure>
+        <p class="hero-note"><span>Cakes from their own kitchen</span><i class="rule"></i></p>
       </div>
     </div>
   </section>
@@ -350,8 +420,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
             <p>She reviews your request and sends an invoice with a secure payment link. Your order is confirmed once payment has been received and the details are finalised.</p>
           </li>
           <li>
-            <h3>Baked, delivered or collected</h3>
-            <p>Every dessert is made fresh, in small batches. Delivery and pickup are available, and any extra charge is confirmed before you order.</p>
+            <h3>Baked fresh, then delivered</h3>
+            <p>Every dessert is made fresh, in small batches. Delivery is available, and any additional charge is confirmed before you order.</p>
           </li>
         </ol>
     </div>
@@ -379,6 +449,37 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </section>
 
+
+    <section class="sec faq" id="questions">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2>Before you order</h2>
+          </div>
+          <p>Every answer here comes from her own site. Nothing is guessed.</p>
+        </div>
+        <div class="qa">
+          <details>
+            <summary>When is she open?</summary>
+            <div class="a"><p>Tuesday to Friday, 11am to 6pm. Saturday by appointment. Closed Sunday and Monday.</p></div>
+          </details>
+          <details>
+            <summary>What should I send first?</summary>
+            <div class="a"><p>The date, how many people, the flavour you want and a reference photo. Her site asks for the date, the number of people and a photo, and her flavour list is further up this page.</p></div>
+          </details>
+          <details>
+            <summary>Does she deliver?</summary>
+            <div class="a"><p>Yes. Her site says shipping and delivery options are available, and that additional charges may apply. You see the invoice before you pay it.</p></div>
+          </details>
+          <details>
+            <summary>How does payment work?</summary>
+            <div class="a"><p>She reviews your request and sends an invoice with a secure payment link. Your order is confirmed once payment has been received and the details are finalised.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
   <section class="contact" id="contact">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
@@ -393,12 +494,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
             <dt>Hours</dt>
             <dd>Tuesday to Friday, 11am to 6pm. Saturday by appointment. Closed Sunday and Monday.</dd>
             <dt>Area</dt>
-            <dd class="area">Austin and the surrounding areas, Texas. No storefront is published: everything is ordered by message.</dd>
+            <dd class="area">Austin and the surrounding areas, Texas. No storefront is published.</dd>
+            <dt>Her own site</dt>
+            <dd><a href="https://cakesandoccasions.com/" target="_blank" rel="noopener">cakesandoccasions.com</a> has her order form and her booking page. Orders also come in by WhatsApp and by email.</dd>
           </dl>
         </div>
-        <div class="card">
-          <p class="area" style="margin-bottom:16px">Send the date, the number of people and a reference photo, and they come back with the price.</p>
-          <a class="wa" href="https://wa.me/15128593737" target="_blank" rel="noopener"><span>Open WhatsApp</span></a>
+        <div class="stack">
+          <div class="card">
+            <p class="area" style="margin-bottom:16px">Send the date, the number of people and a reference photo, and they come back with the price.</p>
+            <a class="wa" href="https://wa.me/15128593737" target="_blank" rel="noopener"><span>Open WhatsApp</span></a>
+          </div>
+          <div class="card">
+            <p class="area" style="margin-bottom:14px">Email works too. This opens a message with the subject and the lines below already written. Attach a reference photo before you send it.</p>
+            <ul class="check">
+              <li>The date you need it</li>
+              <li>How many people</li>
+              <li>The flavour, from her list</li>
+              <li>A reference photo</li>
+            </ul>
+            <a class="wa mail" href="mailto:info@cakesandoccasions.com?subject=Cake%20enquiry%3A%20date%2C%20people%20and%20flavour&amp;body=Hi%20Mercy%2C%0A%0AI%20would%20like%20to%20order%20a%20cake.%0A%0ADate%20needed%3A%0ANumber%20of%20people%3A%0AFlavour%3A%0AReference%20photo%3A%20I%20will%20attach%20one%0AAnything%20else%3A%0A%0AThank%20you%2C%0A"><span>Open an email</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -421,7 +536,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </footer>
 </main>
 
-<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Cake">
+<div class="drawer" id="drawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Cake">
   <div class="scrim" data-close></div>
   <div class="panel">
     <button class="close" type="button" data-close aria-label="Close"><em>&times;</em></button>
@@ -442,17 +557,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   /* ---------- data: their own photographs ---------- */
   var CAKES=[
-    {f:"4-cake4.webp", t:"Black and gold 50th", c:"birthday", p:"Quoted per cake",
+    {f:"4-cake4.webp", t:"Black and gold 50th", c:"birthday", p:"Quoted per cake", w:480, h:640,
      d:"Four tiers in black and gold, lettered Legend, Leader, Warrior, with a modelled 50 and gold figures."},
-    {f:"5-cake5.webp", t:"Floral celebration cake", c:"wedding", p:"Quoted per cake",
+    {f:"5-cake5.webp", t:"Floral celebration cake", c:"wedding", p:"Quoted per cake", w:480, h:640,
      d:"A tall tier finished with sugar flowers and foliage."},
-    {f:"6-cake6.webp", t:"Cake jars for the holidays", c:"jars", p:"$35 for 4, $50 for 6",
+    {f:"6-cake6.webp", t:"Cake jars for the holidays", c:"jars", p:"$35 for 4, $50 for 6", w:620, h:640,
      d:"Layered cake in jars, finished with ribbon and berries. Their classic flavors."},
-    {f:"7-cake7.webp", t:"Gold 70th with a crown", c:"birthday", p:"Quoted per cake",
+    {f:"7-cake7.webp", t:"Gold 70th with a crown", c:"birthday", p:"Quoted per cake", w:360, h:640,
      d:"A pink and white cake with a gold crown and butterflies, the name in gold on the board and a gold 70."},
-    {f:"8-cake8.webp", t:"Birthday Queen cake", c:"birthday", p:"Quoted per cake",
+    {f:"8-cake8.webp", t:"Birthday Queen cake", c:"birthday", p:"Quoted per cake", w:480, h:410,
      d:"A single tier with Birthday Queen lettering in gold, a gold leaf edge and mint piped leaves."},
-    {f:"9-cake9.webp", t:"Ordination cake", c:"religious", p:"Quoted per cake",
+    {f:"9-cake9.webp", t:"Ordination cake", c:"religious", p:"Quoted per cake", w:512, h:640,
      d:"A celebration cake for a religious occasion, with a cross and the name across the base."}
   ];
 
@@ -464,7 +579,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     wall.innerHTML=list.map(function(k,i){
       return '<figure class="item" data-cat="'+k.c+'">'+
         '<button class="shot" type="button" data-i="'+CAKES.indexOf(k)+'" aria-label="'+esc(k.t)+'">'+
-          '<img src="./'+k.f+'" alt="'+esc(k.t)+'" loading="lazy" width="640" height="800">'+
+          '<img src="./'+k.f+'"'+(k.w>=480?' srcset="./'+k.f.replace(".webp","-360.webp")+' 360w, ./'+k.f+' '+k.w+'w" sizes="(min-width:760px) 31vw, 92vw"':'')+' alt="'+esc(k.t)+'" loading="lazy" decoding="async" width="'+k.w+'" height="'+k.h+'">'+
         '</button>'+
         '<figcaption class="cap">'+
           '<h3>'+esc(k.t)+'</h3>'+
@@ -482,9 +597,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   chips.forEach(function(c){
     c.addEventListener("click",function(){
       var f=c.getAttribute("data-filter");
+      var list=(f==="all")?CAKES:CAKES.filter(function(k){ return k.c===f; });
       chips.forEach(function(o){ o.setAttribute("aria-pressed", o===c?"true":"false"); });
-      render(f==="all"?CAKES:CAKES.filter(function(k){ return k.c===f; }));
+      render(list);
       bindShots();
+      var t=document.getElementById("toast");
+      if(t){
+        t.textContent=list.length+(list.length===1?" cake":" cakes")+" showing";
+        t.classList.add("on");
+        clearTimeout(window._toastTimer);
+        window._toastTimer=setTimeout(function(){ t.classList.remove("on"); },2000);
+      }
     });
   });
 
@@ -501,12 +624,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     var ask=document.getElementById("dAsk");
     if(ask){ ask.href="https://wa.me/15128593737?text="+encodeURIComponent("Hi, I would like to ask about the "+k.t+"."); ask.textContent="Ask about this cake on WhatsApp"; }
     lastFocus=document.activeElement;
+    drawer.removeAttribute("inert");
     drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false");
     document.body.style.overflow="hidden";
     var c=drawer.querySelector(".close"); if(c) c.focus();
   }
   function closeDrawer(){
-    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true");
+    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); drawer.setAttribute("inert","");
     document.body.style.overflow="";
     if(lastFocus) lastFocus.focus();
   }
@@ -516,9 +640,31 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     });
   }
   bindShots();
+
+  /* ---------- mobile menu ---------- */
+  var mast=document.querySelector(".mast"), menuBtn=document.getElementById("menuBtn"), nav=document.getElementById("nav");
+  function setMenu(open){
+    mast.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open?"true":"false");
+    menuBtn.setAttribute("aria-label", open?"Close menu":"Open menu");
+  }
+  if(menuBtn){
+    menuBtn.addEventListener("click",function(){ setMenu(!mast.classList.contains("menu-open")); });
+    [].slice.call(nav.querySelectorAll("a")).forEach(function(a){ a.addEventListener("click",function(){ setMenu(false); }); });
+    document.addEventListener("click",function(e){ if(mast.classList.contains("menu-open") && !mast.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape" && mast.classList.contains("menu-open")){ setMenu(false); menuBtn.focus(); } });
+  }
+
   [].slice.call(drawer.querySelectorAll("[data-close]")).forEach(function(b){ b.addEventListener("click",closeDrawer); });
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape" && drawer.classList.contains("open")) closeDrawer();
+    if(!drawer.classList.contains("open")) return;
+    if(e.key==="Escape"){ closeDrawer(); return; }
+    if(e.key!=="Tab") return;
+    var f=[].slice.call(drawer.querySelectorAll('a[href],button,[tabindex]:not([tabindex="-1"])')).filter(function(el){ return el.offsetParent!==null; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   });
 
 
