@@ -280,6 +280,29 @@ div[id="top"]{scroll-margin-top:0}
   .drawer .panel,.drawer .scrim,.item,.item button.shot img{transition:none}
 }
 
+
+/* ---------- subscribe ---------- */
+.sub{background:var(--cream2);border-top:1px solid var(--line);padding:clamp(40px,6vw,80px) 0}
+.sub .in{max-width:640px;margin-inline:auto;text-align:center}
+.sub .eyebrow{color:var(--berry)}
+.sub h2{margin:8px 0 12px}
+.sub .lede{color:var(--ink2);font-size:1rem;line-height:1.6;max-width:54ch;margin:0 auto}
+.sub form{display:grid;gap:0;margin-top:clamp(18px,2.6vw,26px)}
+.sub .row{display:grid;gap:10px}
+.sub label.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sub input{font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:13px 18px;min-height:48px;width:100%}
+.sub input::placeholder{color:var(--dim)}
+.sub input:focus-visible{outline:2px solid var(--berry);outline-offset:2px;border-color:var(--berry)}
+.sub input.bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.sub button{font:inherit;font-size:.9rem;font-weight:500;background:var(--berry);color:#fff;border:0;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer}
+.sub button:hover{background:var(--berry2)}
+.sub button:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--berry)}
+.sub .status{min-height:1.3em;margin:10px 0 0;font-size:.85rem;color:var(--berry);line-height:1.4}
+.sub .note{margin:14px auto 0;max-width:48ch;font-size:.82rem;line-height:1.55;color:var(--dim)}
+.sub .note a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.sub .note a:hover{color:var(--berry);border-color:var(--berry)}
+.sub .note a:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
+@media (min-width:560px){ .sub .row{grid-template-columns:1fr auto;align-items:center} }
 </style>
 </head>
 <body>
@@ -519,6 +542,26 @@ div[id="top"]{scroll-margin-top:0}
     </div>
   </section>
 
+  
+  <section class="sub" id="subscribe">
+    <div class="wrap">
+      <div class="in">
+        <p class="eyebrow">Stay in touch</p>
+        <h2>Subscribe</h2>
+        <p class="lede">Sign up to hear from Cakes and Occasions by M about specials, sales and events.</p>
+        <form id="subform" novalidate>
+          <div class="row">
+            <label class="vh" for="sub-email">Email</label>
+            <input id="sub-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-describedby="sub-note">
+            <button type="submit">Sign up</button>
+          </div>
+          <p class="status" id="sub-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="note" id="sub-note">This page keeps no list of its own. The button opens a message to her WhatsApp with your address already written, so she can add you. Prefer email? <a id="sub-mail" href="mailto:info@cakesandoccasions.com?subject=Add%20me%20to%20the%20email%20list">Send it to info@cakesandoccasions.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <footer class="foot">
     <div class="wrap foot-in">
       <div class="foot-top">
@@ -667,6 +710,32 @@ div[id="top"]{scroll-margin-top:0}
     else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
   });
 
+
+
+  /* ---------- subscribe ---------- */
+  var sf=document.getElementById("subform"), si=document.getElementById("sub-email"),
+      ss=document.getElementById("sub-status"), sm=document.getElementById("sub-mail");
+  function subMail(addr){
+    return "mailto:info@cakesandoccasions.com?subject="+encodeURIComponent("Add me to the email list")+
+      "&body="+encodeURIComponent("Please add this address to the Cakes and Occasions by M list: "+addr);
+  }
+  if(sf && si && ss){
+    si.addEventListener("input",function(){ si.classList.remove("bad"); ss.textContent=""; });
+    sf.addEventListener("submit",function(e){
+      e.preventDefault();
+      var v=(si.value||"").trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+        si.classList.add("bad");
+        ss.textContent="Type an email address so she can add you.";
+        si.focus();
+        return;
+      }
+      if(sm) sm.href=subMail(v);
+      var url="https://wa.me/15128593737?text="+encodeURIComponent("Hi Mercy, please add me to your email list: "+v);
+      window.open(url,"_blank","noopener");
+      ss.textContent="Opening WhatsApp with your address ready to send. If nothing opened, send it to 512-859-3737.";
+    });
+  }
 
   /* ---------- reveal ---------- */
   if("IntersectionObserver" in window){
