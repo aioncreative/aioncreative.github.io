@@ -19,7 +19,67 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="photos/fill-team.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="add.css">
+<style>
+/* additions: self-contained page shell, mobile nav and action bar, notices, FAQ, social row */
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+.file-card { margin: 0 auto; }
+body { font-family: var(--sans); color: var(--ink); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+img { display: block; height: auto; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 60; background: var(--ink); color: var(--paper); padding: 10px 16px; font-family: var(--sans); font-size: 14px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fd-top-cta { display: none; }
+@media (min-width: 1140px) { .fd-top-cta { display: inline-flex; min-height: 38px; padding: 0 16px; font-size: 13px; } }
+.fd-foot a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.fd-foot a:hover { color: var(--accent); border-color: var(--accent); }
+.fd-facts { margin-top: 28px; }
+.fd-sub { margin: 12px 0 0; max-width: 52ch; color: var(--ink-2); font-size: 16px; }
+.fd-band img { aspect-ratio: 2000 / 1164; object-fit: cover; }
+.fd-hero-facts dd a, .fd-visit-facts a { border-bottom: 1px solid var(--line); }
+/* notice */
+.fd-note { padding: clamp(32px, 4vw, 56px) clamp(20px, 4.5vw, 56px); border-top: 1px solid var(--line); background: var(--paper-2); }
+.fd-note h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.75rem); letter-spacing: -0.015em; }
+.fd-note p, .fd-note li { max-width: 60ch; font-size: 16px; }
+.fd-note ul { margin: 0 0 16px; padding-left: 20px; }
+.fd-note li { margin-bottom: 6px; }
+/* faq */
+.fd-faq { padding: clamp(44px, 6vw, 84px) clamp(20px, 4.5vw, 56px); border-top: 1px solid var(--line); }
+.fd-faq-list { display: grid; gap: 0; }
+.fd-faq details { border-top: 1px solid var(--line); }
+.fd-faq details:last-child { border-bottom: 1px solid var(--line); }
+.fd-faq summary { cursor: pointer; padding: 18px 34px 18px 0; position: relative; font-family: var(--serif); font-size: 19px; letter-spacing: -0.012em; list-style: none; }
+.fd-faq summary::-webkit-details-marker { display: none; }
+.fd-faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-family: var(--sans); font-size: 22px; line-height: 1; color: var(--accent); }
+.fd-faq details[open] summary::after { content: "\2212"; }
+.fd-faq details p { margin: 0 0 20px; max-width: 62ch; color: var(--ink-2); font-size: 16px; }
+.fd-faq a { color: var(--ink); }
+/* social row */
+.fd-social { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin-left: auto; }
+.fd-social a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 2px; min-height: 32px; }
+.fd-social a:hover { color: var(--accent); border-color: var(--accent); }
+/* mobile action bar */
+.mobilebar { display: none; }
+@media (max-width: 760px) {
+  .fd-top { flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 14px 18px; }
+  .fd-brand { flex: 0 1 auto; }
+  .fd-brand-name { font-size: 17px; white-space: nowrap; }
+  .fd-brand-place { font-size: 9px; letter-spacing: 0.15em; white-space: nowrap; }
+  .fd-phone { font-size: 13px; margin-left: auto; white-space: nowrap; }
+  .fd-nav { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 0 18px; border-top: 1px solid var(--line); padding-top: 2px; margin-top: 6px; }
+  .fd-nav a { min-height: 40px; display: inline-flex; align-items: center; white-space: nowrap; font-size: 13px; }
+  .fd-note, .fd-faq { padding: 32px 18px; }
+  .fd-faq summary { font-size: 17px; }
+  .fd-social { margin-left: 0; }
+  .fd-foot { padding: 26px 18px 30px; }
+  .mobilebar { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--ink); border-top: 1px solid rgba(255,255,255,0.12); }
+  .mobilebar a { color: var(--paper); text-decoration: none; text-align: center; padding: 14px 6px; font-size: 13px; letter-spacing: 0.04em; min-height: 48px; display: flex; align-items: center; justify-content: center; }
+  .mobilebar a + a { border-left: 1px solid rgba(255,255,255,0.16); }
+}
+/* concept disclosure */
+.concept { padding: 30px 22px 44px; font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.7; color: #6b6b6b; background: #fff; text-align: center; }
+.concept p { max-width: 76ch; margin: 0 auto; }
+@media (max-width: 760px) { .concept { padding-bottom: 92px; } }
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Dentist","name":"Fill Dental Group","image":"https://aioncreative.work.gd/fill-dental/photos/fill-team.jpg","url":"https://filldental.com/","telephone":"+1-619-223-8179","email":"filldentalgroup@gmail.com","address":{"@type":"PostalAddress","streetAddress":"2845 Nimitz Blvd. Ste. A","addressLocality":"San Diego","addressRegion":"CA","postalCode":"92106","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"17:00"}],"sameAs":["https://www.facebook.com/filldental","https://www.youtube.com/channel/UCVK2X8zNIBhWKxhF0MpDbsQ"]}
 </script>
@@ -58,7 +118,15 @@
   <figcaption>The team in the Nimitz Boulevard office.</figcaption>
 </figure>
 <section class="fd-split" id="practice">
-  <div class="fd-split-label"><p class="fd-kicker">The practice</p><h2>Opened in 1965. Still on the same street.</h2></div>
+  <div class="fd-split-label">
+    <p class="fd-kicker">The practice</p><h2>Opened in 1965. Still on the same street.</h2>
+    <dl class="fd-facts">
+      <div><dt>Established</dt><dd>1965, by Dr. Bill Sikes</dd></div>
+      <div><dt>Owner</dt><dd>Dr. Doris Fill</dd></div>
+      <div><dt>Hygienist</dt><dd>Imelda Robinson, since 2004</dd></div>
+      <div><dt>Office manager</dt><dd>Brenda Powell, since 1985</dd></div>
+    </dl>
+  </div>
   <div class="fd-split-body">
     <p>Dr. Bill Sikes opened the practice in 1965. His son-in-law, Dr. John Albe, carried it on until he retired in 2001. Dr. Doris Fill has led it since, and we now treat the grandchildren of some of our first patients.</p>
     <p>That continuity is the whole idea. Records run back decades. The hygienist who cleans your teeth may have cleaned your mother&rsquo;s. Nothing about your care starts over.</p>
@@ -91,15 +159,15 @@
   <ol class="fd-care-list">
     <li><span class="fd-num">01</span><h3>General and family dentistry</h3><p>Examinations, cleanings and small repairs, with anything that needs watching written down and explained.</p></li>
     <li><span class="fd-num">02</span><h3>Preventive dentistry</h3><p>The routine work that keeps a mouth out of the chair: checks, hygiene and early treatment of what a check finds.</p></li>
-    <li><span class="fd-num">03</span><h3>Cosmetic dentistry</h3><p>Whitening, bonding and veneers, planned conservatively and only where they will hold up.</p></li>
-    <li><span class="fd-num">04</span><h3>Veneers and tooth whitening</h3><p>Two cosmetic treatments the practice lists on their own, for colour and for the shape of the front teeth.</p></li>
-    <li><span class="fd-num">05</span><h3>Clear aligners</h3><p>Clear braces for straightening, for adults and older children, planned around the teeth you already have.</p></li>
-    <li><span class="fd-num">06</span><h3>Full restorative dentistry</h3><p>Crowns, bridges, implants and dentures, rebuilt in stages you agree to before we begin.</p></li>
+    <li><span class="fd-num">03</span><h3>Cosmetic dentistry</h3><p>Veneers, whitening and clear aligners, planned conservatively and only where they will hold up.</p></li>
+    <li><span class="fd-num">04</span><h3>Veneers</h3><p>Thin porcelain or composite fronts, for the shape and colour of the teeth people see first.</p></li>
+    <li><span class="fd-num">05</span><h3>Tooth whitening</h3><p>Brightening the shade of the teeth you have, without touching their shape.</p></li>
+    <li><span class="fd-num">06</span><h3>Clear aligners</h3><p>Clear braces for straightening, for adults and older children, planned around the teeth you already have.</p></li>
     <li><span class="fd-num">07</span><h3>Dental implants</h3><p>A replacement root for a missing tooth, and the crown that sits on it once it has settled.</p></li>
-    <li><span class="fd-num">08</span><h3>Endodontics</h3><p>Root canal treatment, for a tooth that is infected or badly broken and can still be saved.</p></li>
-    <li><span class="fd-num">09</span><h3>Periodontal treatment</h3><p>Care for the gums and the bone under them, which is where most adult tooth loss begins.</p></li>
-    <li><span class="fd-num">10</span><h3>Oral surgery</h3><p>Extractions and the surgical work that goes with them, done here rather than sent across town.</p></li>
-    <li><span class="fd-num">11</span><h3>Dentures and partials</h3><p>Full and partial replacements, fitted and adjusted in the practice as your mouth changes.</p></li>
+    <li><span class="fd-num">08</span><h3>Full restorative dentistry</h3><p>Crowns, bridges, dentures and partials, rebuilt in stages you agree to before we begin.</p></li>
+    <li><span class="fd-num">09</span><h3>Endodontics</h3><p>Root canal treatment, for a tooth that is infected or badly broken and can still be saved.</p></li>
+    <li><span class="fd-num">10</span><h3>Periodontal treatment</h3><p>Care for the gums and the bone under them, which is where most adult tooth loss begins.</p></li>
+    <li><span class="fd-num">11</span><h3>Oral surgery</h3><p>Extractions and the surgical work that goes with them, done here rather than sent across town.</p></li>
     <li><span class="fd-num">12</span><h3>TMJ treatment</h3><p>Treatment for the jaw joint, for clicking, locking and the headaches that come with clenching.</p></li>
   </ol>
 </section>
