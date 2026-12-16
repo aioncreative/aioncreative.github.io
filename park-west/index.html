@@ -8,6 +8,7 @@
 <meta name="description" content="General, cosmetic and implant dentistry at 315 Walnut Avenue, Bankers Hill, San Diego. Three dentists, open Monday to Friday 7:30 to 4:30. A concept site by AION Creative.">
 <meta name="theme-color" content="#efe9de">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="canonical" href="https://aioncreative.work.gd/park-west/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Park West Dental Group">
@@ -29,7 +30,7 @@ footer a{color:var(--ink)}
 .rail{padding:14px 18px;gap:10px 18px}
 .rail .mark{font-size:14px}
 .rail nav{gap:0 14px}
-.rail nav a{font-size:13px;padding:6px 0;min-height:36px;align-items:center}
+.rail nav a{font-size:13px;padding:8px 0;min-height:44px;align-items:center}
 .rail .foot{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:0;font-size:12px;flex-basis:100%;border-top:1px solid var(--line);padding-top:8px}
 .rail .foot b{display:inline}
 }
@@ -51,6 +52,12 @@ footer a{color:var(--ink)}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px}
 .social a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;text-decoration:none;min-height:34px;border-bottom:1px solid var(--line)}
 .social a:hover{border-color:var(--ox)}
+.team-more{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.team-more li{padding-top:10px;border-top:1px solid var(--line)}
+.team-more b{display:block;font-family:'Bricolage';font-size:14.5px}
+.team-more span{font-size:12.5px;color:var(--muted)}
+@media(max-width:1000px){.team-more{grid-template-columns:1fr}}
+.plate img{width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--bone)}
 .mobilebar{display:none}
 @media(max-width:1000px){
 .quotes{grid-template-columns:1fr}
@@ -130,8 +137,8 @@ body{padding-bottom:56px}
       <div>
         <h3>Dr. Thomas Bierman</h3>
         <p class="role">DDS</p>
-        <p>Dr. Bierman grew up in Iowa and practised in Northern Virginia after dental school before settling in San Diego, where he opened this practice with his friend Dr. Ma.</p>
-        <p>Twenty-plus years in, he still likes the work and the people it brings him. Away from the chair he is usually at a Padres game, travelling, or at home with his wife and dog.</p>
+        <p>Dr. Bierman grew up in Iowa and practiced in Northern Virginia after dental school before settling in San Diego, where he opened this practice with his friend Dr. Ma.</p>
+        <p>Twenty-plus years in, he still likes the work and the people it brings him. Away from the chair he is usually at a Padres game, traveling, or at home with his wife and dog.</p>
       </div>
     </article>
     <article class="doc">
@@ -151,19 +158,25 @@ body{padding-bottom:56px}
       <figure><img src="img/jenny.webp" width="604" height="400" loading="lazy" decoding="async" alt="Jenny, front desk coordinator"><b>Jenny</b><span>Front desk coordinator, in dentistry since 2005</span></figure>
       <figure><img src="img/michelle.jpg" width="600" height="400" loading="lazy" decoding="async" alt="Michelle, hygienist"><b>Michelle, RDH</b><span>Hygienist, in this practice since 1993</span></figure>
     </div>
+    <ul class="team-more">
+      <li><b>Fatima</b><span>Treatment coordinator, in dentistry for over 9 years</span></li>
+      <li><b>Christi</b><span>Treatment coordinator, in dentistry for over 21 years</span></li>
+      <li><b>Lourdes, RDA</b><span>Dental assistant for over 41 years, and a certified lab technician</span></li>
+      <li><b>Angelina, RDH</b><span>Hygienist, a graduate of Southwestern College</span></li>
+    </ul>
   </section>
   <section class="pad sec" id="services">
     <div class="sec-h"><h2>Services</h2><span class="k">Most of it in house</span></div>
     <div class="svc">
-      <article><h3>General</h3><ul><li>Exams and cleanings</li><li>Tooth coloured fillings</li><li>Crowns and bridges</li><li>Root canal treatment</li><li>Gum and periodontal care</li><li>TMJ treatment</li></ul></article>
+      <article><h3>General</h3><ul><li>Exams and cleanings</li><li>Tooth colored fillings</li><li>Crowns and bridges</li><li>Root canal treatment</li><li>Gum and periodontal care</li><li>TMJ treatment</li></ul></article>
       <article><h3>Cosmetic</h3><ul><li>Teeth whitening</li><li>Veneers</li><li>Bonding</li><li>Invisalign</li></ul></article>
       <article><h3>Implants</h3><ul><li>Single implants</li><li>Implant supported crowns and bridges</li><li>Dentures</li></ul></article>
     </div>
   </section>
   <section class="plate">
-    <img src="img/interior.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="An interior study of a treatment room in an older city building">
+    <img src="img/outreach.jpg" width="500" height="375" loading="lazy" decoding="async" alt="The Park West team on a community outreach build">
     <div class="pad" style="padding-top:14px;padding-bottom:0">
-      <p style="font-size:11.5px;color:var(--muted);margin:0">Interior study made for this layout, not a photograph of the Walnut Avenue office.</p>
+      <p style="font-size:11.5px;color:var(--muted);margin:0">Our team on a community outreach build.</p>
     </div>
   </section>
   <section class="pad sec" id="reviews" style="border-bottom:0">
@@ -215,7 +228,7 @@ body{padding-bottom:56px}
   </section>
   <footer><div class="pad">
     <span>Park West Dental Group <span class="dotsep">&middot;</span> <span class="nb addrline">315 Walnut Ave, San Diego, CA&nbsp;92103</span></span>
-    <span><a href="tel:+16192972954" style="text-decoration:none">619 297 2954</a></span>
+    <span><a href="tel:+16192972954" style="text-decoration:none">619 297 2954</a> &nbsp; <a href="https://www.facebook.com/parkwestdentalsd/" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="https://www.instagram.com/parkwestdentalgroup/" target="_blank" rel="noopener">Instagram</a></span>
   </div></footer>
 </main>
 </div>
